@@ -1,0 +1,26 @@
+Modelos de las páginas 9 a 13 (23 noviembre 2026)
+
+llantas: Kathrina Wheel 5 Spokes PL
+Autor: Pierre-Louis Baril
+Fuente: BlenderKit (gratis) https://www.blenderkit.com/asset-gallery-detail/c1c0d8a1-eeb3-49d4-b936-2d326ad2d8bc/
+Licencia: royalty_free
+
+frenos: brake caliper
+Autor: Amirreza Faraji
+Fuente: BlenderKit (gratis) https://www.blenderkit.com/asset-gallery-detail/99620fd5-eed3-4d16-b4d9-98424662faf0/
+Licencia: royalty_free
+
+suspension: Shock absorber
+Autor: Joachim Bornemann
+Fuente: BlenderKit (gratis) https://www.blenderkit.com/asset-gallery-detail/d05bc0e7-7bea-42ea-a750-a9cca5d62ffa/
+Licencia: royalty_free
+
+transmision: Animated planetary gears
+Autor: Hamid Bairouk
+Fuente: BlenderKit (gratis) https://www.blenderkit.com/asset-gallery-detail/0dece3a2-49ad-4ffa-b470-f3410e071fea/
+Licencia: royalty_free
+
+turbo: Turbocompresor modelado en Blender para AutoMundo AR, sin assets de terceros.
+
+Conversión: work/blendkit/convertir_piezas.py en Blender; importación: Assets/AutoMundo/Editor/ImportarPiezas.cs.
+Licencias: https://www.blenderkit.com/docs/licenses/

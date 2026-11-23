@@ -1,0 +1,75 @@
+{
+  "slot": "suspension",
+  "length_m": 0.16,
+  "objects": [
+    "Fijo_Teller_U_003",
+    "Arriba_Asiento",
+    "Fijo_Schaft_003",
+    "Fijo_H_lse_U_006",
+    "Arriba_Ojo",
+    "Resorte_Espiras",
+    "Arriba_Cuerpo"
+  ],
+  "routes": [],
+  "triangles": 19350,
+  "materials": [
+    {
+      "name": "suspension_Material_023",
+      "source": "Material.023",
+      "color": [
+        0.40700000524520874,
+        0.45100000500679016,
+        0.42899999022483826,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.23333334922790527,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "suspension_Material_021",
+      "source": "Material.021",
+      "color": [
+        0.02199999988079071,
+        0.02199999988079071,
+        0.02199999988079071,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7900000214576721,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "suspension_Gold_scratces",
+      "source": "Gold_scratces",
+      "color": [
+        0.9559999704360962,
+        0.7910000085830688,
+        0.3050000071525574,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.20000000298023224,
+      "paintable": false,
+      "textures": {
+        "normal": "suspension_Download_Normal_jpg.png"
+      }
+    },
+    {
+      "name": "Carroceria_suspension",
+      "source": "Material.022",
+      "color": [
+        0.0,
+        0.08299999684095383,
+        0.4569999873638153,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.25,
+      "paintable": true,
+      "textures": {}
+    }
+  ]
+}

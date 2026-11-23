@@ -1,0 +1,131 @@
+{
+  "slot": "llantas",
+  "length_m": 0.16,
+  "objects": [
+    "Gira_Neumatico",
+    "Gira_Rin",
+    "Gira_Maza",
+    "Gira_Tuerca",
+    "Gira_Disco",
+    "Fijo_Pinza"
+  ],
+  "routes": [],
+  "triangles": 62945,
+  "materials": [
+    {
+      "name": "llantas_Pneus_ecriture_001",
+      "source": "Pneus ecriture.001",
+      "color": [
+        0.014700028114020824,
+        0.014700028114020824,
+        0.014700028114020824,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.43714287877082825,
+      "paintable": false,
+      "textures": {
+        "baseColor": "llantas_pilot_tire_sidewall_blurred_png.png",
+        "normal": "llantas_pilot_tire_sidewall_blurred_png.png"
+      }
+    },
+    {
+      "name": "Carroceria_llantas",
+      "source": "Wheel Paint",
+      "color": [
+        0.5,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.55,
+      "paintable": true,
+      "textures": {}
+    },
+    {
+      "name": "llantas_Material_002",
+      "source": "Material.002",
+      "color": [
+        0.007193680386990309,
+        0.007193680386990309,
+        0.007193680386990309,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "llantas_Wheel_Paint_001",
+      "source": "Wheel Paint.001",
+      "color": [
+        0.05153411626815796,
+        0.050855547189712524,
+        0.052217960357666016,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.55,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "llantas_logo_001",
+      "source": "logo.001",
+      "color": [
+        0.6756961941719055,
+        0.6655255556106567,
+        0.6859572529792786,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.55,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "llantas_1_car_paint_001",
+      "source": "1 car paint.001",
+      "color": [
+        0.05882352590560913,
+        0.05882352590560913,
+        0.05882352590560913,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.55,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "llantas_ferrari_badge_wheels",
+      "source": "ferrari badge wheels",
+      "color": [
+        0.07657991349697113,
+        0.07657991349697113,
+        0.07657991349697113,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.0748792290687561,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "llantas_calipers",
+      "source": "calipers",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.55,
+      "paintable": false,
+      "textures": {}
+    }
+  ]
+}

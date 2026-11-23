@@ -1,0 +1,72 @@
+[
+  {
+    "nombre": "deportivo",
+    "modelo": "deportivo",
+    "pagina": 4,
+    "ancho_m": 0.18,
+    "activo": true
+  },
+  {
+    "nombre": "clasico",
+    "modelo": "clasico",
+    "pagina": 5,
+    "ancho_m": 0.18,
+    "activo": true
+  },
+  {
+    "nombre": "f1",
+    "modelo": "f1",
+    "pagina": 6,
+    "ancho_m": 0.18,
+    "activo": true
+  },
+  {
+    "nombre": "electrico",
+    "modelo": "electrico",
+    "pagina": 7,
+    "ancho_m": 0.18,
+    "activo": true
+  },
+  {
+    "nombre": "v8",
+    "modelo": "v8",
+    "pagina": 8,
+    "ancho_m": 0.18,
+    "activo": true
+  },
+  {
+    "nombre": "llantas",
+    "modelo": "llantas",
+    "pagina": 9,
+    "ancho_m": 0.18,
+    "activo": true
+  },
+  {
+    "nombre": "frenos",
+    "modelo": "frenos",
+    "pagina": 10,
+    "ancho_m": 0.18,
+    "activo": true
+  },
+  {
+    "nombre": "suspension",
+    "modelo": "suspension",
+    "pagina": 11,
+    "ancho_m": 0.18,
+    "activo": true
+  },
+  {
+    "nombre": "transmision",
+    "modelo": "transmision",
+    "pagina": 12,
+    "ancho_m": 0.18,
+    "activo": true
+  },
+  {
+    "nombre": "turbo",
+    "modelo": "turbo",
+    "pagina": 13,
+    "ancho_m": 0.18,
+    "activo": true
+  }
+]

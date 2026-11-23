@@ -1,0 +1,2 @@
+Auto deportivo "Sports Car" de Quaternius (poly.pizza/m/Gzj704DXdr), licencia CC0 (dominio público). Se separó la carrocería en el material "Carroceria" para poder cambiarle el color.
+Fuente Poppins: SIL Open Font License (ver Fuentes/OFL.txt).

@@ -1,0 +1,164 @@
+{
+  "slot": "deportivo",
+  "length_m": 0.16,
+  "objects": 8,
+  "triangles": 7596,
+  "materials": [
+    {
+      "name": "deportivo_Tire",
+      "source": "Tire",
+      "color": [
+        0.011454243212938309,
+        0.011454243212938309,
+        0.011454243212938309,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7590909004211426,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Rims",
+      "source": "Rims",
+      "color": [
+        0.34656915068626404,
+        0.34656915068626404,
+        0.34656915068626404,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.18533334136009216,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Interiror",
+      "source": "Interiror",
+      "color": [
+        0.010210731066763401,
+        0.010210731066763401,
+        0.010210731066763401,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.949999988079071,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_TailLight",
+      "source": "TailLight",
+      "color": [
+        0.8001892566680908,
+        0.017557797953486443,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "Carroceria_deportivo",
+      "source": "Paint",
+      "color": [
+        0.022173510864377022,
+        0.08437622338533401,
+        0.29613837599754333,
+        1.0
+      ],
+      "metallic": 0.45,
+      "roughness": 0.3,
+      "paintable": true,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Mirrors",
+      "source": "Mirrors",
+      "color": [
+        0.007498977240175009,
+        0.010329829528927803,
+        0.014443844556808472,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.07999999821186066,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Lamp",
+      "source": "Lamp",
+      "color": [
+        0.4470735490322113,
+        0.4470735490322113,
+        0.4470735490322113,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Carbon",
+      "source": "Carbon",
+      "color": [
+        0.010960021056234837,
+        0.010960102081298828,
+        0.010960097424685955,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Glass",
+      "source": "Glass",
+      "color": [
+        0.0,
+        0.001998806605115533,
+        0.014065172523260117,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.11818181723356247,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Plate",
+      "source": "Plate",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.6021220088005066,
+      "roughness": 0.3946298360824585,
+      "paintable": false,
+      "textures": {
+        "baseColor": "CarPlate.png"
+      }
+    },
+    {
+      "name": "deportivo_Indicator",
+      "source": "Indicator",
+      "color": [
+        0.8001892566680908,
+        0.017557797953486443,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {}
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+#!/bin/zsh
+exec unity --no-banner command --project-path "$HOME/AutoMundoAR" --caller plugin --skill app-ar-vuforia-unity "$@"

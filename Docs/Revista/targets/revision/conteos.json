@@ -1,0 +1,1002 @@
+[
+  {
+    "nombre": "deportivo",
+    "ancho_px": 1024,
+    "alto_px": 683,
+    "total_orb": 5380,
+    "conteos": [
+      [
+        136,
+        472,
+        116,
+        245,
+        404,
+        320
+      ],
+      [
+        156,
+        16,
+        49,
+        38,
+        120,
+        297
+      ],
+      [
+        74,
+        217,
+        147,
+        226,
+        196,
+        169
+      ],
+      [
+        402,
+        438,
+        217,
+        189,
+        645,
+        91
+      ]
+    ],
+    "minimo": 16,
+    "pobres": [],
+    "vacias": 0,
+    "regiones_lisas": [
+      {
+        "bloques": 18,
+        "area_aprox_pct": 10.54,
+        "caja_px": [
+          64,
+          192,
+          832,
+          384
+        ]
+      },
+      {
+        "bloques": 5,
+        "area_aprox_pct": 2.93,
+        "caja_px": [
+          384,
+          0,
+          576,
+          128
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          64,
+          448,
+          192,
+          512
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "clasico",
+    "ancho_px": 1024,
+    "alto_px": 683,
+    "total_orb": 6403,
+    "conteos": [
+      [
+        425,
+        59,
+        380,
+        267,
+        168,
+        456
+      ],
+      [
+        276,
+        141,
+        97,
+        106,
+        69,
+        56
+      ],
+      [
+        500,
+        538,
+        122,
+        178,
+        78,
+        246
+      ],
+      [
+        372,
+        208,
+        586,
+        280,
+        568,
+        227
+      ]
+    ],
+    "minimo": 56,
+    "pobres": [],
+    "vacias": 0,
+    "regiones_lisas": [
+      {
+        "bloques": 4,
+        "area_aprox_pct": 2.34,
+        "caja_px": [
+          256,
+          0,
+          512,
+          64
+        ]
+      },
+      {
+        "bloques": 4,
+        "area_aprox_pct": 2.34,
+        "caja_px": [
+          704,
+          384,
+          960,
+          448
+        ]
+      },
+      {
+        "bloques": 3,
+        "area_aprox_pct": 1.76,
+        "caja_px": [
+          832,
+          0,
+          1024,
+          64
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          704,
+          192,
+          768,
+          320
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          256,
+          384,
+          384,
+          448
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          192,
+          576,
+          320,
+          640
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "f1",
+    "ancho_px": 1024,
+    "alto_px": 683,
+    "total_orb": 7085,
+    "conteos": [
+      [
+        505,
+        475,
+        527,
+        480,
+        747,
+        355
+      ],
+      [
+        302,
+        26,
+        302,
+        18,
+        210,
+        160
+      ],
+      [
+        421,
+        221,
+        210,
+        62,
+        66,
+        114
+      ],
+      [
+        360,
+        464,
+        109,
+        164,
+        741,
+        46
+      ]
+    ],
+    "minimo": 18,
+    "pobres": [],
+    "vacias": 0,
+    "regiones_lisas": [
+      {
+        "bloques": 15,
+        "area_aprox_pct": 8.78,
+        "caja_px": [
+          192,
+          320,
+          896,
+          512
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "electrico",
+    "ancho_px": 1024,
+    "alto_px": 683,
+    "total_orb": 6290,
+    "conteos": [
+      [
+        53,
+        130,
+        259,
+        183,
+        122,
+        239
+      ],
+      [
+        688,
+        104,
+        513,
+        78,
+        53,
+        399
+      ],
+      [
+        105,
+        290,
+        207,
+        132,
+        183,
+        167
+      ],
+      [
+        443,
+        185,
+        549,
+        293,
+        549,
+        366
+      ]
+    ],
+    "minimo": 53,
+    "pobres": [],
+    "vacias": 0,
+    "regiones_lisas": [
+      {
+        "bloques": 5,
+        "area_aprox_pct": 2.93,
+        "caja_px": [
+          704,
+          0,
+          1024,
+          64
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          64,
+          512,
+          192,
+          576
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "v8",
+    "ancho_px": 1024,
+    "alto_px": 683,
+    "total_orb": 8000,
+    "conteos": [
+      [
+        605,
+        284,
+        255,
+        214,
+        605,
+        256
+      ],
+      [
+        543,
+        110,
+        577,
+        586,
+        284,
+        304
+      ],
+      [
+        487,
+        212,
+        360,
+        392,
+        288,
+        292
+      ],
+      [
+        332,
+        179,
+        278,
+        241,
+        113,
+        203
+      ]
+    ],
+    "minimo": 110,
+    "pobres": [],
+    "vacias": 0,
+    "regiones_lisas": [
+      {
+        "bloques": 13,
+        "area_aprox_pct": 7.61,
+        "caja_px": [
+          192,
+          512,
+          640,
+          683
+        ]
+      },
+      {
+        "bloques": 12,
+        "area_aprox_pct": 7.03,
+        "caja_px": [
+          256,
+          0,
+          768,
+          192
+        ]
+      },
+      {
+        "bloques": 5,
+        "area_aprox_pct": 2.93,
+        "caja_px": [
+          960,
+          192,
+          1024,
+          512
+        ]
+      },
+      {
+        "bloques": 4,
+        "area_aprox_pct": 2.34,
+        "caja_px": [
+          704,
+          576,
+          832,
+          683
+        ]
+      },
+      {
+        "bloques": 3,
+        "area_aprox_pct": 1.76,
+        "caja_px": [
+          128,
+          256,
+          256,
+          384
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          192,
+          448,
+          320,
+          512
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "llantas",
+    "ancho_px": 1024,
+    "alto_px": 683,
+    "total_orb": 5460,
+    "conteos": [
+      [
+        650,
+        138,
+        263,
+        205,
+        403,
+        123
+      ],
+      [
+        167,
+        92,
+        281,
+        84,
+        393,
+        39
+      ],
+      [
+        227,
+        151,
+        270,
+        64,
+        298,
+        97
+      ],
+      [
+        341,
+        248,
+        377,
+        98,
+        360,
+        91
+      ]
+    ],
+    "minimo": 39,
+    "pobres": [],
+    "vacias": 0,
+    "regiones_lisas": [
+      {
+        "bloques": 9,
+        "area_aprox_pct": 5.27,
+        "caja_px": [
+          256,
+          640,
+          832,
+          683
+        ]
+      },
+      {
+        "bloques": 7,
+        "area_aprox_pct": 4.1,
+        "caja_px": [
+          0,
+          256,
+          192,
+          448
+        ]
+      },
+      {
+        "bloques": 5,
+        "area_aprox_pct": 2.93,
+        "caja_px": [
+          448,
+          0,
+          768,
+          64
+        ]
+      },
+      {
+        "bloques": 5,
+        "area_aprox_pct": 2.93,
+        "caja_px": [
+          960,
+          192,
+          1024,
+          512
+        ]
+      },
+      {
+        "bloques": 4,
+        "area_aprox_pct": 2.34,
+        "caja_px": [
+          64,
+          512,
+          320,
+          576
+        ]
+      },
+      {
+        "bloques": 3,
+        "area_aprox_pct": 1.76,
+        "caja_px": [
+          640,
+          448,
+          768,
+          576
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          256,
+          0,
+          320,
+          128
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          832,
+          512,
+          960,
+          576
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "frenos",
+    "ancho_px": 1024,
+    "alto_px": 683,
+    "total_orb": 5511,
+    "conteos": [
+      [
+        690,
+        117,
+        21,
+        24,
+        22,
+        158
+      ],
+      [
+        19,
+        453,
+        426,
+        190,
+        118,
+        141
+      ],
+      [
+        225,
+        223,
+        309,
+        296,
+        696,
+        36
+      ],
+      [
+        367,
+        394,
+        99,
+        18,
+        427,
+        42
+      ]
+    ],
+    "minimo": 18,
+    "pobres": [],
+    "vacias": 0,
+    "regiones_lisas": [
+      {
+        "bloques": 16,
+        "area_aprox_pct": 9.37,
+        "caja_px": [
+          0,
+          192,
+          256,
+          576
+        ]
+      },
+      {
+        "bloques": 14,
+        "area_aprox_pct": 8.2,
+        "caja_px": [
+          320,
+          512,
+          832,
+          683
+        ]
+      },
+      {
+        "bloques": 12,
+        "area_aprox_pct": 7.03,
+        "caja_px": [
+          256,
+          0,
+          768,
+          128
+        ]
+      },
+      {
+        "bloques": 9,
+        "area_aprox_pct": 5.27,
+        "caja_px": [
+          832,
+          320,
+          1024,
+          640
+        ]
+      },
+      {
+        "bloques": 4,
+        "area_aprox_pct": 2.34,
+        "caja_px": [
+          640,
+          128,
+          768,
+          320
+        ]
+      },
+      {
+        "bloques": 4,
+        "area_aprox_pct": 2.34,
+        "caja_px": [
+          832,
+          128,
+          1024,
+          256
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "suspension",
+    "ancho_px": 1024,
+    "alto_px": 683,
+    "total_orb": 6208,
+    "conteos": [
+      [
+        585,
+        199,
+        49,
+        24,
+        246,
+        163
+      ],
+      [
+        397,
+        73,
+        621,
+        187,
+        557,
+        155
+      ],
+      [
+        380,
+        240,
+        382,
+        339,
+        237,
+        66
+      ],
+      [
+        430,
+        367,
+        32,
+        29,
+        413,
+        37
+      ]
+    ],
+    "minimo": 24,
+    "pobres": [],
+    "vacias": 0,
+    "regiones_lisas": [
+      {
+        "bloques": 10,
+        "area_aprox_pct": 5.86,
+        "caja_px": [
+          320,
+          576,
+          640,
+          683
+        ]
+      },
+      {
+        "bloques": 7,
+        "area_aprox_pct": 4.1,
+        "caja_px": [
+          256,
+          0,
+          704,
+          64
+        ]
+      },
+      {
+        "bloques": 7,
+        "area_aprox_pct": 4.1,
+        "caja_px": [
+          0,
+          448,
+          256,
+          576
+        ]
+      },
+      {
+        "bloques": 6,
+        "area_aprox_pct": 3.51,
+        "caja_px": [
+          896,
+          192,
+          1024,
+          512
+        ]
+      },
+      {
+        "bloques": 3,
+        "area_aprox_pct": 1.76,
+        "caja_px": [
+          704,
+          64,
+          896,
+          128
+        ]
+      },
+      {
+        "bloques": 3,
+        "area_aprox_pct": 1.76,
+        "caja_px": [
+          576,
+          192,
+          704,
+          320
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          0,
+          128,
+          128,
+          192
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          256,
+          192,
+          384,
+          256
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          256,
+          320,
+          384,
+          384
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          832,
+          576,
+          960,
+          640
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "transmision",
+    "ancho_px": 1024,
+    "alto_px": 683,
+    "total_orb": 7894,
+    "conteos": [
+      [
+        764,
+        227,
+        236,
+        291,
+        269,
+        223
+      ],
+      [
+        130,
+        457,
+        286,
+        412,
+        496,
+        97
+      ],
+      [
+        85,
+        754,
+        305,
+        557,
+        953,
+        128
+      ],
+      [
+        313,
+        325,
+        40,
+        144,
+        315,
+        87
+      ]
+    ],
+    "minimo": 40,
+    "pobres": [],
+    "vacias": 0,
+    "regiones_lisas": [
+      {
+        "bloques": 12,
+        "area_aprox_pct": 7.03,
+        "caja_px": [
+          320,
+          576,
+          704,
+          683
+        ]
+      },
+      {
+        "bloques": 7,
+        "area_aprox_pct": 4.1,
+        "caja_px": [
+          448,
+          0,
+          768,
+          128
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          256,
+          0,
+          320,
+          128
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          896,
+          192,
+          1024,
+          256
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          896,
+          320,
+          1024,
+          384
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          64,
+          512,
+          192,
+          576
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          896,
+          512,
+          960,
+          640
+        ]
+      }
+    ]
+  },
+  {
+    "nombre": "turbo",
+    "ancho_px": 1024,
+    "alto_px": 683,
+    "total_orb": 7229,
+    "conteos": [
+      [
+        781,
+        167,
+        408,
+        243,
+        18,
+        45
+      ],
+      [
+        44,
+        437,
+        72,
+        86,
+        626,
+        131
+      ],
+      [
+        36,
+        730,
+        152,
+        164,
+        450,
+        245
+      ],
+      [
+        433,
+        483,
+        320,
+        357,
+        666,
+        135
+      ]
+    ],
+    "minimo": 18,
+    "pobres": [],
+    "vacias": 0,
+    "regiones_lisas": [
+      {
+        "bloques": 22,
+        "area_aprox_pct": 12.88,
+        "caja_px": [
+          256,
+          0,
+          768,
+          320
+        ]
+      },
+      {
+        "bloques": 9,
+        "area_aprox_pct": 5.27,
+        "caja_px": [
+          896,
+          192,
+          1024,
+          512
+        ]
+      },
+      {
+        "bloques": 9,
+        "area_aprox_pct": 5.27,
+        "caja_px": [
+          0,
+          256,
+          128,
+          576
+        ]
+      },
+      {
+        "bloques": 6,
+        "area_aprox_pct": 3.51,
+        "caja_px": [
+          320,
+          576,
+          640,
+          683
+        ]
+      },
+      {
+        "bloques": 3,
+        "area_aprox_pct": 1.76,
+        "caja_px": [
+          832,
+          512,
+          960,
+          640
+        ]
+      },
+      {
+        "bloques": 2,
+        "area_aprox_pct": 1.17,
+        "caja_px": [
+          448,
+          384,
+          576,
+          448
+        ]
+      }
+    ]
+  }
+]

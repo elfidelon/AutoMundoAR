@@ -1,0 +1,141 @@
+{
+  "slot": "frenos",
+  "length_m": 0.16,
+  "objects": [
+    "Fijo_Plane_012",
+    "Fijo_Plane_011",
+    "Fijo_Plane_010",
+    "Fijo_Plane_009",
+    "Fijo_Plane_008",
+    "Fijo_Nut_001",
+    "Fijo_Circle_032",
+    "Fijo_Circle_031",
+    "Fijo_Circle_030",
+    "Fijo_Circle_029",
+    "Fijo_Circle_028",
+    "Gira_Centro",
+    "Gira_Disco.001",
+    "Gira_Campana",
+    "Fijo_bmw_logo_001",
+    "Fijo_BezierCurve_003",
+    "Fijo_BezierCurve_002"
+  ],
+  "routes": [],
+  "triangles": 69001,
+  "materials": [
+    {
+      "name": "frenos_mesi",
+      "source": "mesi",
+      "color": [
+        0.8000000715255737,
+        0.4367501437664032,
+        0.2503714859485626,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.2781818211078644,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "frenos_metal",
+      "source": "metal",
+      "color": [
+        0.8000000715255737,
+        0.31465527415275574,
+        0.2039075791835785,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.55,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "Carroceria_frenos",
+      "source": "caliper",
+      "color": [
+        0.4487200975418091,
+        0.4487200975418091,
+        0.4487200975418091,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.36113622784614563,
+      "paintable": true,
+      "textures": {}
+    },
+    {
+      "name": "frenos_Material_001",
+      "source": "Material.001",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.55,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "frenos_caliper_plastic",
+      "source": "caliper plastic",
+      "color": [
+        0.004044854547828436,
+        0.004044854547828436,
+        0.004044854547828436,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "frenos_lent",
+      "source": "lent",
+      "color": [
+        0.030523112043738365,
+        0.030523112043738365,
+        0.030523112043738365,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 1.0,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "frenos_Disco",
+      "source": "brake disk",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.42000001668930054,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "frenos_bmw_logo",
+      "source": "bmw logo",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.33454498648643494,
+      "roughness": 0.21454545855522156,
+      "paintable": false,
+      "textures": {
+        "baseColor": "frenos_bmw_logo02_png.png"
+      }
+    }
+  ]
+}

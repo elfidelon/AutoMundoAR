@@ -1,0 +1,41 @@
+{
+  "orden": "Unity Sprite.border: left, bottom, right, top",
+  "sprites": {
+    "ui_r24": {
+      "left": 24,
+      "bottom": 24,
+      "right": 24,
+      "top": 24
+    },
+    "ui_r40": {
+      "left": 40,
+      "bottom": 40,
+      "right": 40,
+      "top": 40
+    },
+    "ui_r40_contorno": {
+      "left": 40,
+      "bottom": 40,
+      "right": 40,
+      "top": 40
+    },
+    "ui_pildora": {
+      "left": 64,
+      "bottom": 64,
+      "right": 64,
+      "top": 64
+    },
+    "ui_hoja": {
+      "left": 56,
+      "bottom": 0,
+      "right": 56,
+      "top": 56
+    },
+    "ui_sombra": {
+      "left": 56,
+      "bottom": 56,
+      "right": 56,
+      "top": 56
+    }
+  }
+}

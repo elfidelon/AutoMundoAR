@@ -1,0 +1,19 @@
+Modelos incorporados desde Blendkit (18 noviembre 2026)
+
+deportivo: Low Poly JDM Sports Car (Skyline)
+Autor: Sachin H
+Fuente: https://www.blendkit.com/asset-gallery-detail/ab0b231a-8351-422f-b55f-108faa77641d/
+Licencia: royalty_free
+
+clasico: Ford Mustang 1968 Cabrio car
+Autor: AIR3D
+Fuente: https://www.blendkit.com/asset-gallery-detail/c11f19c9-f1b1-428e-a148-33abd28381c0/
+Licencia: royalty_free
+
+electrico: Stylized Tesla Cybertruck
+Autor: 3D Nation
+Fuente: https://www.blendkit.com/asset-gallery-detail/222db187-dca5-4ba6-b097-65d6ffcc0ecd/
+Licencia: royalty_free
+
+Modelos usados como parte del proyecto AutoMundo AR; no se venden como una biblioteca de assets.
+Licencias: https://www.blendkit.com/docs/licenses/

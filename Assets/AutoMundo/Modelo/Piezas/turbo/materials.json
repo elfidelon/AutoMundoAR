@@ -1,0 +1,139 @@
+{
+  "slot": "turbo",
+  "length_m": 0.16,
+  "objects": [
+    "Fijo_CaracolCompresor.001",
+    "Fijo_BocaCompresor.001",
+    "Fijo_TapaCompresor.001",
+    "Fijo_BridaSalida.001",
+    "Fijo_CaracolTurbina.001",
+    "Fijo_Escape.001",
+    "Fijo_TapaTurbina.001",
+    "Fijo_BridaGases.001",
+    "Fijo_Cuerpo.001",
+    "Fijo_Aleta.003",
+    "Fijo_Aleta.004",
+    "Fijo_Aleta.005",
+    "Fijo_TomaAceite.001",
+    "Fijo_Actuador.001",
+    "Fijo_Varilla.001",
+    "Gira_Eje.001",
+    "Gira_RuedaCompresor.001",
+    "Gira_RuedaTurbina.001",
+    "Gira_Tuerca.002",
+    "Fijo_Base.001",
+    "Fijo_PataCompresor.001",
+    "Fijo_PataTurbina.001"
+  ],
+  "routes": [
+    "RutaAire_0.001",
+    "RutaAire_1.001",
+    "RutaAire_2.001",
+    "RutaAire_3.001",
+    "RutaGases_0.001",
+    "RutaGases_1.001",
+    "RutaGases_2.001",
+    "RutaGases_3.001"
+  ],
+  "triangles": 7696,
+  "materials": [
+    {
+      "name": "Carroceria_turbo",
+      "source": "Carroceria_turbo",
+      "color": [
+        0.11999999731779099,
+        0.33000001311302185,
+        0.7200000286102295,
+        1.0
+      ],
+      "metallic": 0.20000000298023224,
+      "roughness": 0.3499999940395355,
+      "paintable": true,
+      "textures": {}
+    },
+    {
+      "name": "turbo_turbo_Acero",
+      "source": "turbo_Acero",
+      "color": [
+        0.550000011920929,
+        0.5699999928474426,
+        0.6000000238418579,
+        1.0
+      ],
+      "metallic": 0.6000000238418579,
+      "roughness": 0.30000001192092896,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "turbo_turbo_Hierro",
+      "source": "turbo_Hierro",
+      "color": [
+        0.1599999964237213,
+        0.15000000596046448,
+        0.15000000596046448,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.6000000238418579,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "turbo_turbo_Ambar",
+      "source": "turbo_Ambar",
+      "color": [
+        0.9599999785423279,
+        0.7599999904632568,
+        0.07000000029802322,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.44999998807907104,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "turbo_turbo_Alabes",
+      "source": "turbo_Alabes",
+      "color": [
+        0.8199999928474426,
+        0.8399999737739563,
+        0.8799999952316284,
+        1.0
+      ],
+      "metallic": 0.699999988079071,
+      "roughness": 0.20000000298023224,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "turbo_turbo_Inconel",
+      "source": "turbo_Inconel",
+      "color": [
+        0.550000011920929,
+        0.41999998688697815,
+        0.2800000011920929,
+        1.0
+      ],
+      "metallic": 0.6000000238418579,
+      "roughness": 0.3499999940395355,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "turbo_turbo_Base",
+      "source": "turbo_Base",
+      "color": [
+        0.07000000029802322,
+        0.10999999940395355,
+        0.20000000298023224,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6000000238418579,
+      "paintable": false,
+      "textures": {}
+    }
+  ]
+}

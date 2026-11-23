@@ -1,0 +1,130 @@
+{
+  "slot": "clasico",
+  "length_m": 0.16,
+  "objects": 6,
+  "triangles": 65391,
+  "materials": [
+    {
+      "name": "clasico_Wheels",
+      "source": "Wheels",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {
+        "baseColor": "Wheels_BaseColor_jpg_001.png",
+        "normal": "Wheels_Normal_jpg_001.png",
+        "roughness": "Wheels_Roughness_jpg_001.png",
+        "metallic": "Wheels_Metallic_jpg_001.png",
+        "packedMetallic": "clasico_Wheels_MetallicSmoothness.png"
+      }
+    },
+    {
+      "name": "clasico_MainTextures",
+      "source": "MainTextures",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {
+        "baseColor": "MainTextures_BaseColor_jpg.png",
+        "normal": "Main_Normal_jpg.png",
+        "roughness": "Main_Roughness_jpg.png",
+        "metallic": "Main_Metallic_jpg.png",
+        "packedMetallic": "clasico_MainTextures_MetallicSmoothness.png"
+      }
+    },
+    {
+      "name": "Carroceria_clasico",
+      "source": "Procedural Car Paint",
+      "color": [
+        0.55,
+        0.018,
+        0.012,
+        1.0
+      ],
+      "metallic": 0.55,
+      "roughness": 0.26,
+      "paintable": true,
+      "textures": {}
+    },
+    {
+      "name": "clasico_Glass",
+      "source": "Glass",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {
+        "baseColor": "Glass_BaseColor_jpg_001.png",
+        "normal": "Glass_Normal_jpg_001.png",
+        "roughness": "Glass_Roughness_jpg_001.png",
+        "metallic": "Glass_Metallic_jpg_001.png",
+        "packedMetallic": "clasico_Glass_MetallicSmoothness.png"
+      }
+    },
+    {
+      "name": "clasico_Leather_Base_01_Holes",
+      "source": "Leather Base 01 Holes",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {
+        "baseColor": "Leather_Base_01_basecolor_jpg_001.png",
+        "normal": "Leather_Base_01_normal_jpg_001.png",
+        "roughness": "Leather_Base_01_roughness_jpg_001.png",
+        "metallic": "Leather_Base_01_metallic_jpg_001.png",
+        "packedMetallic": "clasico_Leather_Base_01_Holes_MetallicSmoothness.png"
+      }
+    },
+    {
+      "name": "clasico_Material_002",
+      "source": "Material.002",
+      "color": [
+        0.014862779527902603,
+        0.014862779527902603,
+        0.014862779527902603,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "clasico_Material_001",
+      "source": "Material.001",
+      "color": [
+        0.01936180889606476,
+        0.01936180889606476,
+        0.01936180889606476,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8089430928230286,
+      "paintable": false,
+      "textures": {}
+    }
+  ]
+}

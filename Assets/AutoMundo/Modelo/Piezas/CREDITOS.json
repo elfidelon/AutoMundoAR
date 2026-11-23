@@ -1,0 +1,41 @@
+[
+  {
+    "id": "llantas",
+    "name": "Kathrina Wheel 5 Spokes PL",
+    "author": "Pierre-Louis Baril",
+    "source": "https://www.blenderkit.com/asset-gallery-detail/c1c0d8a1-eeb3-49d4-b936-2d326ad2d8bc/",
+    "license": "royalty_free",
+    "free_at_download": true
+  },
+  {
+    "id": "frenos",
+    "name": "brake caliper",
+    "author": "Amirreza Faraji",
+    "source": "https://www.blenderkit.com/asset-gallery-detail/99620fd5-eed3-4d16-b4d9-98424662faf0/",
+    "license": "royalty_free",
+    "free_at_download": true
+  },
+  {
+    "id": "suspension",
+    "name": "Shock absorber",
+    "author": "Joachim Bornemann",
+    "source": "https://www.blenderkit.com/asset-gallery-detail/d05bc0e7-7bea-42ea-a750-a9cca5d62ffa/",
+    "license": "royalty_free",
+    "free_at_download": true
+  },
+  {
+    "id": "transmision",
+    "name": "Animated planetary gears",
+    "author": "Hamid Bairouk",
+    "source": "https://www.blenderkit.com/asset-gallery-detail/0dece3a2-49ad-4ffa-b470-f3410e071fea/",
+    "license": "royalty_free",
+    "free_at_download": true
+  },
+  {
+    "id": "turbo",
+    "name": "Turbocompresor",
+    "author": "AutoMundo AR (hecho en Blender)",
+    "source": "turbo_blender.py",
+    "license": "propio"
+  }
+]

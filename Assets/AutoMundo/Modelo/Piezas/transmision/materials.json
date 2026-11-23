@@ -1,0 +1,118 @@
+{
+  "slot": "transmision",
+  "length_m": 0.16,
+  "objects": [
+    "Portador_Tornillos",
+    "Fijo_Nut",
+    "Portador_Tapa",
+    "Planeta3_Engrane",
+    "Planeta2_Engrane",
+    "Planeta1_Engrane",
+    "Fijo_gear1_004",
+    "Sol_Eje",
+    "Fijo_Corona",
+    "Sol_Engrane",
+    "Portador_Placa",
+    "Fijo_Bolt_002"
+  ],
+  "routes": [],
+  "triangles": 107989,
+  "materials": [
+    {
+      "name": "transmision_gear_Material_001",
+      "source": "gear Material.001",
+      "color": [
+        0.27782759070396423,
+        0.27782759070396423,
+        0.27782759070396423,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.23454546928405762,
+      "paintable": false,
+      "textures": {
+        "normal": "transmision_Untitled_001.png"
+      }
+    },
+    {
+      "name": "transmision_Material_003",
+      "source": "Material.003",
+      "color": [
+        0.01660100184381008,
+        0.01660100184381008,
+        0.01660100184381008,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.9872727394104004,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "transmision_Material_005",
+      "source": "Material.005",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {
+        "baseColor": "transmision_gear2_Color_png_001.png",
+        "normal": "transmision_gear2_Normal_png_001.png"
+      }
+    },
+    {
+      "name": "transmision_Material_004",
+      "source": "Material.004",
+      "color": [
+        0.568688690662384,
+        0.29885587096214294,
+        0.00650448864325881,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.22363638877868652,
+      "paintable": false,
+      "textures": {
+        "normal": "transmision_cccc.png"
+      }
+    },
+    {
+      "name": "transmision_gear_Material",
+      "source": "gear Material",
+      "color": [
+        0.27782759070396423,
+        0.27782759070396423,
+        0.27782759070396423,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.23454546928405762,
+      "paintable": false,
+      "textures": {
+        "normal": "transmision_Untitled_001.png"
+      }
+    },
+    {
+      "name": "Carroceria_transmision",
+      "source": "Material.007",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": true,
+      "textures": {
+        "baseColor": "transmision_Circle_Color_png.png",
+        "normal": "transmision_Circle_Normal_png.png"
+      }
+    }
+  ]
+}

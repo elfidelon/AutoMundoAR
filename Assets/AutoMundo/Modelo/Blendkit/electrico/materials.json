@@ -1,0 +1,50 @@
+{
+  "slot": "electrico",
+  "length_m": 0.16,
+  "objects": 9,
+  "triangles": 10822,
+  "materials": [
+    {
+      "name": "electrico_tyre",
+      "source": "tyre",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {
+        "baseColor": "tesla_car_model_tyre_BaseColor_png.png",
+        "normal": "tesla_car_model_tyre_Normal_png.png",
+        "roughness": "tesla_car_model_tyre_Roughness_png.png",
+        "metallic": "tesla_car_model_tyre_Metallic_png.png",
+        "emission": "tesla_car_model_tyre_Emissive_png.png",
+        "packedMetallic": "electrico_tyre_MetallicSmoothness.png"
+      }
+    },
+    {
+      "name": "Carroceria_electrico",
+      "source": "carbody",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": true,
+      "textures": {
+        "baseColor": "tesla_car_model_carbody_BaseColor_png.png",
+        "normal": "tesla_car_model_carbody_Normal_png.png",
+        "roughness": "tesla_car_model_carbody_Roughness_png.png",
+        "metallic": "tesla_car_model_carbody_Metallic_png.png",
+        "emission": "tesla_car_model_carbody_Emissive_png.png",
+        "packedMetallic": "Carroceria_electrico_MetallicSmoothness.png"
+      }
+    }
+  ]
+}
