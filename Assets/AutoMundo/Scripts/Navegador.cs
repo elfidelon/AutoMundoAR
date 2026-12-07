@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Cambia de pantalla con un fundido y recuerda el camino para el botón regresar y el atrás de Android.
+// Cambia de pantalla dentro de una escena con un fundido y recuerda el camino para el botón
+// regresar y el atrás de Android. Si ya no hay a dónde regresar, vuelve a la escena anterior.
 public class Navegador : MonoBehaviour
 {
     private const float duracionEntrada = 0.26f;
@@ -15,6 +16,8 @@ public class Navegador : MonoBehaviour
     [SerializeField] private Pantalla inicial;
     [SerializeField] private Pantalla menu;
     [SerializeField] private Pantalla[] pantallas;
+    [SerializeField] private string escenaAnterior;
+    [SerializeField] private string pantallaAnterior;
 
     private readonly Stack<Pantalla> historial = new Stack<Pantalla>();
     private Pantalla actual;
@@ -23,8 +26,6 @@ public class Navegador : MonoBehaviour
     private void Awake()
     {
         Instancia = this;
-        Application.targetFrameRate = 60;
-        Usuario.AplicarSonido();
         foreach (Pantalla pantalla in pantallas)
         {
             pantalla.gameObject.SetActive(false);
@@ -33,7 +34,12 @@ public class Navegador : MonoBehaviour
 
     private void Start()
     {
-        actual = inicial;
+        // Otra escena puede pedir una pantalla (por ejemplo, Logros desde la revista).
+        actual = Buscar(Escenas.TomarPantallaPedida()) ?? inicial;
+        if (actual != inicial && actual != menu && menu != null)
+        {
+            historial.Push(menu);
+        }
         Colocar(actual, 1f, 0f);
         actual.gameObject.SetActive(true);
         actual.AlEntrar();
@@ -68,7 +74,7 @@ public class Navegador : MonoBehaviour
 
     public void Regresar()
     {
-        if (cambiando || actual == null || actual.AlRegresar())
+        if (Global.CerrarVentana() || cambiando || actual == null || actual.AlRegresar())
         {
             return;
         }
@@ -76,15 +82,26 @@ public class Navegador : MonoBehaviour
         {
             StartCoroutine(Cambiar(historial.Pop(), -1f));
         }
+        else if (!string.IsNullOrEmpty(escenaAnterior))
+        {
+            Escenas.Cargar(escenaAnterior, string.IsNullOrEmpty(pantallaAnterior) ? null : pantallaAnterior);
+        }
     }
 
-    public void IrAlMenu()
+    private Pantalla Buscar(string nombre)
     {
-        if (!cambiando && actual != menu)
+        if (string.IsNullOrEmpty(nombre))
         {
-            historial.Clear();
-            StartCoroutine(Cambiar(menu, -1f));
+            return null;
         }
+        foreach (Pantalla pantalla in pantallas)
+        {
+            if (pantalla.name == nombre)
+            {
+                return pantalla;
+            }
+        }
+        return null;
     }
 
     private IEnumerator Cambiar(Pantalla destino, float sentido)

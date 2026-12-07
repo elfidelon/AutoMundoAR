@@ -1,0 +1,203 @@
+{
+  "slot": "v8",
+  "length_m": 0.16,
+  "objects": [
+    "Fijo_BloqueCarcasa.001",
+    "Fijo_BancoIzq.001",
+    "Fijo_CostillaIzq.004",
+    "Fijo_CostillaIzq.005",
+    "Fijo_CostillaIzq.006",
+    "Fijo_CostillaIzq.007",
+    "Fijo_BancoDer.001",
+    "Fijo_CostillaDer.004",
+    "Fijo_CostillaDer.005",
+    "Fijo_CostillaDer.006",
+    "Fijo_CostillaDer.007",
+    "Fijo_TapaDistribucion.001",
+    "Fijo_Soporte.003",
+    "Fijo_PataIzq.001",
+    "Fijo_PataDer.001",
+    "CabezaIzq_Culata.001",
+    "CabezaIzq_Tapa.001",
+    "CabezaIzq_Aleta.003",
+    "CabezaIzq_Aleta.004",
+    "CabezaIzq_Aleta.005",
+    "CabezaIzq_Tapon.001",
+    "BujiasIzq_1.001",
+    "BujiasIzq_Capuchon1.001",
+    "PistonesIzq_Piston1.001",
+    "PistonesIzq_Biela1.001",
+    "BujiasIzq_2.001",
+    "BujiasIzq_Capuchon2.001",
+    "PistonesIzq_Piston2.001",
+    "PistonesIzq_Biela2.001",
+    "BujiasIzq_3.001",
+    "BujiasIzq_Capuchon3.001",
+    "PistonesIzq_Piston3.001",
+    "PistonesIzq_Biela3.001",
+    "BujiasIzq_4.001",
+    "BujiasIzq_Capuchon4.001",
+    "PistonesIzq_Piston4.001",
+    "PistonesIzq_Biela4.001",
+    "EscapeIzq_Multiple.001",
+    "CabezaDer_Culata.001",
+    "CabezaDer_Tapa.001",
+    "CabezaDer_Aleta.003",
+    "CabezaDer_Aleta.004",
+    "CabezaDer_Aleta.005",
+    "CabezaDer_Tapon.001",
+    "BujiasDer_1.001",
+    "BujiasDer_Capuchon1.001",
+    "PistonesDer_Piston1.001",
+    "PistonesDer_Biela1.001",
+    "BujiasDer_2.001",
+    "BujiasDer_Capuchon2.001",
+    "PistonesDer_Piston2.001",
+    "PistonesDer_Biela2.001",
+    "BujiasDer_3.001",
+    "BujiasDer_Capuchon3.001",
+    "PistonesDer_Piston3.001",
+    "PistonesDer_Biela3.001",
+    "BujiasDer_4.001",
+    "BujiasDer_Capuchon4.001",
+    "PistonesDer_Piston4.001",
+    "PistonesDer_Biela4.001",
+    "EscapeDer_Multiple.001",
+    "Ciguenal_Eje.001",
+    "Carter_Charola.001",
+    "Carter_Tapon.001",
+    "Multiple_Cuerpo.001",
+    "Multiple_Runner.008",
+    "Multiple_Runner.009",
+    "Multiple_Runner.010",
+    "Multiple_Runner.011",
+    "Multiple_Runner.012",
+    "Multiple_Runner.013",
+    "Multiple_Runner.014",
+    "Multiple_Runner.015",
+    "Multiple_Mariposa.001",
+    "Multiple_Filtro.001",
+    "Multiple_Tuerca.001",
+    "Polea_Damper.001",
+    "Polea_Banda.001",
+    "Polea_Alternador.001",
+    "Volante_Disco.001",
+    "Volante_Centro.001"
+  ],
+  "routes": [],
+  "triangles": 10388,
+  "materials": [
+    {
+      "name": "v8_v8_Bloque",
+      "source": "v8_Bloque",
+      "color": [
+        0.41999998688697815,
+        0.4399999976158142,
+        0.4699999988079071,
+        1.0
+      ],
+      "metallic": 0.44999998807907104,
+      "roughness": 0.44999998807907104,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "v8_v8_Oscuro",
+      "source": "v8_Oscuro",
+      "color": [
+        0.09000000357627869,
+        0.09000000357627869,
+        0.10000000149011612,
+        1.0
+      ],
+      "metallic": 0.20000000298023224,
+      "roughness": 0.6000000238418579,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "Carroceria_v8",
+      "source": "Carroceria_v8",
+      "color": [
+        0.7799999713897705,
+        0.09000000357627869,
+        0.07000000029802322,
+        1.0
+      ],
+      "metallic": 0.15000000596046448,
+      "roughness": 0.3499999940395355,
+      "paintable": true,
+      "textures": {}
+    },
+    {
+      "name": "v8_v8_Ambar",
+      "source": "v8_Ambar",
+      "color": [
+        0.9599999785423279,
+        0.7599999904632568,
+        0.07000000029802322,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.4000000059604645,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "v8_v8_Ceramica",
+      "source": "v8_Ceramica",
+      "color": [
+        0.949999988079071,
+        0.949999988079071,
+        0.9200000166893005,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.30000001192092896,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "v8_v8_Piston",
+      "source": "v8_Piston",
+      "color": [
+        0.8199999928474426,
+        0.800000011920929,
+        0.7400000095367432,
+        1.0
+      ],
+      "metallic": 0.6000000238418579,
+      "roughness": 0.30000001192092896,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "v8_v8_Acero",
+      "source": "v8_Acero",
+      "color": [
+        0.7200000286102295,
+        0.7400000095367432,
+        0.7699999809265137,
+        1.0
+      ],
+      "metallic": 0.800000011920929,
+      "roughness": 0.25,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "v8_v8_Escape",
+      "source": "v8_Escape",
+      "color": [
+        0.3499999940395355,
+        0.23999999463558197,
+        0.17000000178813934,
+        1.0
+      ],
+      "metallic": 0.5,
+      "roughness": 0.550000011920929,
+      "paintable": false,
+      "textures": {}
+    }
+  ]
+}

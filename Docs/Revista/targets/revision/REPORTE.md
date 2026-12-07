@@ -21,10 +21,12 @@ aproximada y caja). Esto también detecta fondos intencionalmente planos.
 | suspension | 6208 | 24 | 0 | 0 | 5.86 % |
 | transmision | 7894 | 40 | 0 | 0 | 7.03 % |
 | turbo | 7229 | 18 | 0 | 0 | 12.88 % |
+| secreto | 8000 | 121 | 0 | 0 | 1.17 % |
 
 La caja violeta en las láminas marca la mayor región lisa detectada.
 El marco exterior, los sellos y los folios quedan fuera del análisis y del target.
-Pendiente: calificación en Target Manager y prueba de seguimiento con Android.
+Pendiente: prueba de reconocimiento y seguimiento con iPhone y hojas impresas.
+ORB es un diagnóstico local; no sustituye la calificación de Vuforia ni la prueba física.
 
 ## deportivo
 
@@ -165,3 +167,17 @@ Celdas pobres: ninguna.
 Regiones lisas de al menos dos bloques: 6; mayor: 12.88 %, caja [256, 0, 768, 320].
 
 ![Gris y puntos ORB](turbo-gris-orb.png)
+
+## secreto
+
+| | C1 | C2 | C3 | C4 | C5 | C6 |
+|---|---:|---:|---:|---:|---:|---:|
+| F1 | 471 | 490 | 353 | 364 | 924 | 410 |
+| F2 | 491 | 233 | 462 | 303 | 457 | 396 |
+| F3 | 407 | 137 | 244 | 262 | 361 | 147 |
+| F4 | 133 | 217 | 121 | 130 | 270 | 217 |
+
+Celdas pobres: ninguna.
+Regiones lisas de al menos dos bloques: 2; mayor: 1.17 %, caja [448, 448, 512, 576].
+
+![Gris y puntos ORB](secreto-gris-orb.png)

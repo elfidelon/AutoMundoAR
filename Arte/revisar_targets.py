@@ -86,7 +86,8 @@ def revisar():
    for r,row in enumerate(rec['conteos']):wr.writerow([rec['nombre'],r+1,*row])
  md+=['','La caja violeta en las láminas marca la mayor región lisa detectada.',
       'El marco exterior, los sellos y los folios quedan fuera del análisis y del target.',
-      'Pendiente: calificación en Target Manager y prueba de seguimiento con Android.',*tables]
+      'Pendiente: prueba de reconocimiento y seguimiento con iPhone y hojas impresas.',
+      'ORB es un diagnóstico local; no sustituye la calificación de Vuforia ni la prueba física.',*tables]
  (OUT/'REPORTE.md').write_text('\n'.join(md)+'\n')
  for rec in report:
   print(rec['nombre'],rec['total_orb'],'mínimo',rec['minimo'],'pobres',len(rec['pobres']),'vacías',rec['vacias'],rec['conteos'],flush=True)

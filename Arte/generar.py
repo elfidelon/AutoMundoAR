@@ -197,6 +197,12 @@ def mechanical_cars():
 MECHANICAL_CARS=mechanical_cars()
 CARS.update(MECHANICAL_CARS)
 ICONS={
+'nueva':'M 28 111 V 17 H 73 L 100 44 V 66 M 73 17 V 44 H 100 M 47 64 H 65 M 47 84 H 58 M 88 80 V 112 M 72 96 H 104',
+'continuar':'M 43 22 L 103 64 L 43 106 Z',
+'salir':'M 59 18 H 23 V 110 H 59 M 59 64 H 111 M 91 42 L 113 64 L 91 86',
+'musica':'M 49 88 V 30 L 102 18 V 76 M 49 47 L 102 35 M 49 88 C 49 109 19 116 19 98 C 19 84 37 79 49 88 M 102 76 C 102 97 72 104 72 86 C 72 72 90 67 102 76',
+'efectos':'M 18 22 H 69 V 106 H 18 Z M 34 42 H 53 M 85 48 Q 98 64 85 80 M 101 34 Q 123 64 101 94',
+'huevo':'M 64 15 C 47 15 25 52 25 79 C 25 123 103 123 103 79 C 103 52 81 15 64 15 Z',
 'configuracion':'M 53 14 H 75 L 79 29 L 90 35 L 105 31 L 116 50 L 105 61 V 73 L 116 84 L 105 103 L 90 99 L 79 105 L 75 118 H 53 L 49 105 L 38 99 L 23 103 L 12 84 L 23 73 V 61 L 12 50 L 23 31 L 38 35 L 49 29 Z M 83 66 A 19 19 0 1 1 45 66 A 19 19 0 1 1 83 66',
 'creditos':'M 20 48 H 108 V 111 H 20 Z M 20 48 L 15 26 L 101 10 L 106 32 Z M 39 22 L 54 42 M 69 16 L 84 36 M 36 69 H 40 M 55 69 H 91 M 36 90 H 40 M 55 90 H 80',
 'usuario':'M 84 36 A 20 20 0 1 1 44 36 A 20 20 0 1 1 84 36 M 24 111 V 98 Q 24 72 64 72 Q 104 72 104 98 V 111 Z',
@@ -239,8 +245,10 @@ def icon(name,color=W):
     if name=='frenar': s=circle(58,64,44,'none',color,10)+circle(58,64,15,'none',color,10)+s
     if name=='marcha': s+=circle(64,66,22,'none',color,10)
     if name=='desarmar': s+=circle(91,100,8,'none',color,6)
+    if name=='efectos': s+=circle(43.5,77,13,'none',color,8)
+    if name=='huevo': s+=circle(50,49,6,color)+circle(76,73,9,color)+circle(47,91,7,color)
     return s
-BADGES=('primera','coleccionista','curioso','mecanico','piloto','claxon')
+BADGES=('primera','coleccionista','curioso','mecanico','piloto','claxon','copa','oro')
 def badge(kind,muted=False):
     gold='#9AAAC1' if muted else A; navy=GR if muted else N
     s=path('M 256 28 L 439 99 V 263 Q 431 383 256 477 Q 81 383 73 263 V 99 Z',gold,navy,16)
@@ -261,6 +269,16 @@ def badge(kind,muted=False):
         s+=path('M 200 225 A 34 34 0 0 1 234 191',stroke=navy,sw=10)
     elif kind=='claxon':
         s+=group('simbolo',icon('claxon',navy),'translate(132 140) scale(1.85)')
+    elif kind=='copa':
+        # Asas abiertas, cáliz y pedestal: legible incluso en miniatura.
+        s+=path('M 189 165 H 144 V 204 Q 144 253 205 257 M 323 165 H 368 V 204 Q 368 253 307 257',stroke=navy,sw=16)
+        s+=path('M 184 139 H 328 L 317 228 Q 313 270 268 284 V 319 H 310 V 346 H 202 V 319 H 244 V 284 Q 199 270 195 228 Z',navy,navy,8)
+        s+=path('M 211 163 H 301 L 295 211 Q 291 239 267 250',stroke=H,sw=12)
+    elif kind=='oro':
+        # Una gota de pintura y un destello; distinta de copa y bandera.
+        s+=path('M 238 132 C 215 172 165 220 165 266 A 79 79 0 0 0 323 266 C 323 222 267 166 238 132 Z',navy,navy,8)
+        s+=path('M 194 266 Q 192 301 225 313',stroke=H,sw=13)
+        s+=path('M 335 147 L 346 177 L 377 188 L 346 199 L 335 230 L 324 199 L 294 188 L 324 177 Z',H,navy,7)
     else:
         raise ValueError(f'Insignia desconocida: {kind}')
     s+=circle(256,392,12,navy)
@@ -386,13 +404,18 @@ def screen_inicio():
     s+=text(540,2270,'Universidad La Salle Bajío',34,W,500,anchor='middle')+home_indicator(True)
     return s
 def screen_menu():
-    s=rect(0,0,1080,2400,W)+rect(0,0,1080,1100,M)+logop(56,116,590)+points()+title(56,418,'DE LA PÁGINA',116,W)+title(56,540,'A LA PISTA.',116,W)
-    s+=cuts(790,382,.7)+placed_car('auto_deportivo',-50,310,1180)
-    s+=text(56,997,'Autos descubiertos',40,W,500)+text(1024,997,'3/5',48,W,600,anchor='end')+progress(56,1033,968,.6)
-    s+=title(56,1200,'¿QUÉ VAMOS A DESCUBRIR?',56)
-    s+=button(1264,'Escanear revista','escanear',True)
-    s+=button(1472,'Galería 3D','galeria',secondary=True,h=152)+button(1656,'Examen AR','examen',secondary=True,h=152)+button(1840,'Logros','logros',secondary=True,h=152)
-    s+=rule(2120)+text(56,2210,'5 páginas. Un mundo por descubrir.',40,GR)+home_indicator()
+    s=rect(0,0,1080,2400,W)+rect(0,0,1080,970,M)+logop(56,116,670)
+    s+=circle(970,170,54,L)+placed_icon('configuracion',934,134,72)
+    s+=title(56,411,'¡HOLA, FIDEL!',106,W)+text(56,481,'Tu próxima vuelta empieza aquí.',40,H)
+    s+=placed_car('auto_deportivo',230,429,820)+cuts(56,628,.55)
+    s+=text(56,865,'Páginas descubiertas',40,W,500)+text(1024,865,'3/10',48,W,600,anchor='end')+progress(56,907,968,.3)
+    s+=button(1034,'Iniciar nueva experiencia','nueva',True)
+    s+=button(1242,'Continuar','continuar')
+    for i,(label_,ic) in enumerate([('Logros','logros'),('Configuración','configuracion'),('Créditos','creditos'),('Salir','salir')]):
+        x=56+(i%2)*500;y=1482+(i//2)*348
+        s+=rect(x,y,468,316,H,40)+placed_icon(ic,x+190,y+46,88,B)
+        s+=text(x+234,y+228,label_,46,M,600,anchor='middle')
+    s+=text(540,2250,'10 páginas. Un mundo por descubrir.',36,GR,anchor='middle')+home_indicator()
     return s
 def screen_camera(found=False,color=False):
     s=camera_scene(found)+camera_chrome()+demo_chip()
@@ -674,9 +697,11 @@ Regenerar todo: `.tools/venv/bin/python Arte/generar.py`
 Sólo assets: agregar `--solo-assets`. Omitir PDF: `--sin-pdf`.
 Sólo los tres íconos nuevos: `.tools/venv/bin/python Arte/generar.py --solo-assets --solo-iconos configuracion creditos usuario`.
 Sólo el arte del encargo 7: `.tools/venv/bin/python Arte/generar.py --solo-encargo7`. Genera cuatro ilustraciones mecánicas, sus siluetas y cuatro íconos nuevos, sin reescribir los sprites anteriores. Vista de revisión: `revision-encargo7.png`.
+Sólo los seis íconos del encargo 9: `.tools/venv/bin/python Arte/generar.py --solo-encargo9`. Exporta nueva, continuar, salir, musica, efectos y huevo, sin reescribir otros sprites.
+Sólo las insignias del encargo 10: `.tools/venv/bin/python Arte/generar.py --solo-assets --solo-insignias copa oro`. Escudos de 512 × 512, transparentes, en color y gris. Vista de revisión: `revision-insignias-encargo10.png`.
 Dependencias: Python 3.10+, resvg_py, Pillow, PyMuPDF. Fuentes Barlow incluidas bajo OFL.
 
-- `png/`: 81 sprites con nombres estables; `svg/`: originales editables.
+- `png/`: 91 sprites con nombres estables; `svg/`: originales editables.
 - Autos 1200 × 700, a la derecha; no recortar automáticamente el padding si se alternan con siluetas. Contorno 10 px. Pivote recomendado (0.5, 0.5).
 - Importar como Sprite (2D and UI), sRGB, alpha is transparency, mip maps off para UI; Filter Mode Bilinear, Wrap Clamp. Usar compresión None al revisar y luego verificar compresión Android.
 - Iconos y UI son blancos para teñir. Las siluetas conservan el mismo registro y alpha que su ilustración. Los fondos oscuros están sólo en previews, nunca en sprites transparentes.
@@ -705,10 +730,16 @@ La cámara, los modelos y las recompensas se representan estáticamente para rev
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--solo-assets',action='store_true');ap.add_argument('--sin-pdf',action='store_true')
     selection=ap.add_mutually_exclusive_group()
+    selection.add_argument('--solo-encargo9',action='store_true',help='Sólo los seis íconos del menú y audio nuevos; conserva todos los sprites anteriores.')
     selection.add_argument('--solo-encargo7',action='store_true',help='Sólo las cuatro piezas de galería, sus siluetas y cuatro íconos nuevos; conserva el resto del arte.')
     selection.add_argument('--solo-iconos',nargs='+',choices=sorted(ICONS),help='Exportar únicamente los íconos indicados; usar con --solo-assets.')
     selection.add_argument('--solo-insignias',nargs='+',choices=BADGES,help='Exportar únicamente las insignias indicadas y sus versiones grises; usar con --solo-assets.')
     args=ap.parse_args()
+    if args.solo_encargo9:
+        names=('nueva','continuar','salir','musica','efectos','huevo')
+        for name in names: save_asset('iconos','ic_'+name,128,128,icon(name))
+        print('Íconos listos: '+', '.join(names),flush=True)
+        return
     if args.solo_encargo7:
         save_mechanical_assets()
         return

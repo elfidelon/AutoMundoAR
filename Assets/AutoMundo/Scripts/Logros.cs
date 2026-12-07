@@ -11,6 +11,8 @@ public static class Logros
     public const string Mecanico = "mecanico";
     public const string Piloto = "piloto";
     public const string Claxon = "claxon";
+    public const string Copa = "copa";
+    public const string Oro = "oro";
 
     public class Logro
     {
@@ -19,6 +21,7 @@ public static class Logros
         public string condicion;
         public string insignia;
         public bool secreto;
+        public string pista;
     }
 
     public static readonly Logro[] Todos =
@@ -32,15 +35,30 @@ public static class Logros
             id = Piloto, nombre = "Piloto", insignia = "ins_piloto",
             condicion = "Aprueba el Examen AR con " + Revista.MinimoAprobar + "/" + Revista.Preguntas.Length + ".",
         },
+        // Los tres easter eggs. Hasta ganarlos se ven como «Logro secreto» con su pista,
+        // la misma que viene escondida en la revista impresa.
         new Logro
         {
             id = Claxon, nombre = "Claxon secreto", insignia = "ins_claxon", secreto = true,
-            condicion = "Toca 5 veces seguidas el claxon del clásico.",
+            condicion = "Tocaste 5 veces seguidas el claxon del clásico.",
+            pista = "Hay un secreto escondido en los clásicos.",
+        },
+        new Logro
+        {
+            id = Copa, nombre = "Copa escondida", insignia = "ins_copa", secreto = true,
+            condicion = "Escaneaste la contraportada: era un marcador secreto.",
+            pista = "La última página también se mira de cerca.",
+        },
+        new Logro
+        {
+            id = Oro, nombre = "Pintura de oro", insignia = "ins_oro", secreto = true,
+            condicion = "15 de 15 en el examen: ya tienes el color dorado.",
+            pista = "Una vuelta sin errores brilla en dorado.",
         },
     };
 
     public const string NombreSecreto = "Logro secreto";
-    public const string PistaSecreta = "Hay un secreto escondido en los clásicos.";
+    public const int TotalSecretos = 3;
 
     public static int Ganados
     {

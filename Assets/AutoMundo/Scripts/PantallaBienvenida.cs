@@ -1,7 +1,8 @@
 using TMPro;
 using UnityEngine;
 
-// Bienvenida: pide el nombre del lector antes de entrar al menú.
+// Bienvenida: pide el nombre del lector. La primera vez lleva al menú principal;
+// después de "Iniciar nueva experiencia" entra directo a la revista.
 public class PantallaBienvenida : Pantalla
 {
     private const string textoAyuda = "Lo usaremos para saludarte en toda la app.";
@@ -9,6 +10,8 @@ public class PantallaBienvenida : Pantalla
 
     private static readonly Color colorAyuda = new Color32(0xE8, 0xEE, 0xF8, 0xFF);
     private static readonly Color colorFalta = new Color32(0xF5, 0xC2, 0x11, 0xFF);
+
+    public static bool DespuesALaRevista;
 
     [SerializeField] private TMP_InputField campoNombre;
     [SerializeField] private TMP_Text ayuda;
@@ -31,7 +34,16 @@ public class PantallaBienvenida : Pantalla
             return;
         }
         Usuario.GuardarNombre(nombre);
-        Navegador.Instancia.Reemplazar(menu);
+        AvisoPuntos.Instancia.Mostrar("¡Hola, " + Usuario.NombreCorto + "! Te damos la bienvenida.");
+        if (DespuesALaRevista)
+        {
+            DespuesALaRevista = false;
+            Escenas.Cargar(Escenas.Revista);
+        }
+        else
+        {
+            Navegador.Instancia.Reemplazar(menu);
+        }
     }
 
     // Tecla "Listo" del teclado del teléfono.

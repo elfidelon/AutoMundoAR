@@ -2,13 +2,15 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-// Logo con barra de carga. Avanza sola a los 2 segundos o con un toque, a la bienvenida.
+// Logo con barra de carga. Avanza sola a los 2 segundos (o con un toque):
+// la primera vez pide el nombre; si ya hay nombre, va directo al menú principal.
 public class PantallaInicio : Pantalla, IPointerClickHandler
 {
     private const float duracion = 2f;
 
     [SerializeField] private Barra carga;
-    [SerializeField] private Pantalla siguiente;
+    [SerializeField] private Pantalla bienvenida;
+    [SerializeField] private Pantalla menu;
 
     public override void AlEntrar()
     {
@@ -33,6 +35,7 @@ public class PantallaInicio : Pantalla, IPointerClickHandler
     private void Avanzar()
     {
         StopAllCoroutines();
-        Navegador.Instancia.Reemplazar(siguiente);
+        PantallaBienvenida.DespuesALaRevista = false;
+        Navegador.Instancia.Reemplazar(Usuario.TieneNombre ? menu : bienvenida);
     }
 }

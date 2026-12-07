@@ -15,56 +15,9 @@ public static partial class ConstructorAutoMundo
     private const float panelBusqueda = 560f;
     private const float fueraDePantalla = 600f;
 
-    private static void ConstruirUI(ControladorModelo modeloTarget, ControladorModelo modeloSimulado, ControladorModelo modeloVisor,
-        GameObject escenario, DefaultObserverEventHandler[] manejadores)
-    {
-        var objetoCanvas = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-        objetoCanvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-        var escalador = objetoCanvas.GetComponent<CanvasScaler>();
-        escalador.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        escalador.referenceResolution = new Vector2(1080f, 1920f);
-        escalador.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-
-        RectTransform contenedor = Nuevo("Pantallas", objetoCanvas.transform);
-        Estirar(contenedor);
-        var inicio = NuevaPantalla<PantallaInicio>("PantallaInicio", contenedor);
-        var bienvenida = NuevaPantalla<PantallaBienvenida>("PantallaBienvenida", contenedor);
-        var menu = NuevaPantalla<PantallaMenu>("PantallaMenu", contenedor);
-        var camara = NuevaPantalla<PantallaCamara>("PantallaCamara", contenedor);
-        var galeria = NuevaPantalla<PantallaGaleria>("PantallaGaleria", contenedor);
-        var visor = NuevaPantalla<PantallaVisor>("PantallaVisor", contenedor);
-        var examen = NuevaPantalla<PantallaExamen>("PantallaExamen", contenedor);
-        var resultado = NuevaPantalla<PantallaResultado>("PantallaResultado", contenedor);
-        var logros = NuevaPantalla<PantallaLogros>("PantallaLogros", contenedor);
-        var instrucciones = NuevaPantalla<PantallaLista>("PantallaComoUsar", contenedor);
-        var configuracion = NuevaPantalla<PantallaConfiguracion>("PantallaConfiguracion", contenedor);
-        var creditos = NuevaPantalla<PantallaLista>("PantallaCreditos", contenedor);
-
-        Asignar(navegador, "inicial", inicio);
-        Asignar(navegador, "menu", menu);
-        AsignarLista(navegador, "pantallas", new Object[]
-        {
-            inicio, bienvenida, menu, camara, galeria, visor, examen, resultado, logros, instrucciones, configuracion, creditos,
-        });
-
-        ConstruirInicio(inicio, bienvenida);
-        ConstruirBienvenida(bienvenida, menu);
-        ConstruirMenu(menu, new Pantalla[] { camara, galeria, examen, logros, instrucciones, configuracion, creditos });
-        ConstruirInstrucciones(instrucciones, camara);
-        ConstruirConfiguracion(configuracion);
-        ConstruirCreditos(creditos);
-        ConstruirCamara(camara, modeloTarget, modeloSimulado, manejadores);
-        ConstruirGaleria(galeria, visor);
-        ConstruirVisor(visor, modeloVisor, escenario);
-        ConstruirExamen(examen, resultado);
-        ConstruirResultado(resultado, logros, examen);
-        ConstruirLogros(logros);
-        ConstruirAviso(objetoCanvas.transform);
-    }
-
     // ---------- 01 Inicio ----------
 
-    private static void ConstruirInicio(PantallaInicio pantalla, Pantalla siguiente)
+    private static void ConstruirInicio(PantallaInicio pantalla, Pantalla bienvenida, Pantalla menu)
     {
         Transform raizPantalla = pantalla.transform;
         RectTransform fondo = Nuevo("Fondo", raizPantalla);
@@ -106,15 +59,94 @@ public static partial class ConstructorAutoMundo
         Texto(pie, "Universidad La Salle Bajío", media, 34f, Color.white, TextAlignmentOptions.Center);
 
         Asignar(pantalla, "carga", barra);
-        Asignar(pantalla, "siguiente", siguiente);
+        Asignar(pantalla, "bienvenida", bienvenida);
+        Asignar(pantalla, "menu", menu);
     }
 
-    // ---------- 02 Menú principal ----------
+    // ---------- 02 Menú principal (escena Menu) ----------
 
-    // destinos: cámara, galería, examen, logros, cómo usar, configuración, créditos.
-    private static void ConstruirMenu(PantallaMenu pantalla, Pantalla[] destinos)
+    private static void ConstruirMenuPrincipal(PantallaMenu pantalla, Pantalla bienvenida, Pantalla logros, Pantalla creditos)
     {
         Transform raizPantalla = pantalla.transform;
+        RectTransform area = EncabezadoMenu(raizPantalla, false, "¡HOLA, {NOMBRE}!", "Te damos la bienvenida a AutoMundo AR.",
+            out TMP_Text textoContador, out Barra barra, out TMP_Text textoResumen);
+
+        RectTransform pregunta = Nuevo("Encabezado", area);
+        FranjaAbajo(pregunta, margen, margen, 792f, 64f);
+        Texto(pregunta, "MENÚ PRINCIPAL", titular, 56f, marino);
+
+        Button nueva = BotonGrande(area, "BotonNuevaExperiencia", "Iniciar nueva experiencia", Clave("ic_nueva", "ic_reiniciar"), Estilo.Principal);
+        FranjaAbajo((RectTransform)nueva.transform, margen, margen, 592f, 176f);
+        UnityEventTools.AddPersistentListener(nueva.onClick, pantalla.NuevaExperiencia);
+
+        Button continuar = BotonGrande(area, "BotonContinuar", "Continuar", Clave("ic_continuar", "ic_flecha"), Estilo.Contorno);
+        FranjaAbajo((RectTransform)continuar.transform, margen, margen, 408f, 160f);
+        var grupoContinuar = continuar.gameObject.AddComponent<CanvasGroup>();
+        UnityEventTools.AddPersistentListener(continuar.onClick, pantalla.Continuar);
+
+        Button botonLogros = BotonMosaico(area, "BotonLogros", "Logros", "ic_logros");
+        Mitad((RectTransform)botonLogros.transform, false, 224f, 152f);
+        Ir(botonLogros, logros);
+        Button botonAjustes = BotonMosaico(area, "BotonConfiguracion", "Configuración", Clave("ic_configuracion", "ic_reiniciar"));
+        Mitad((RectTransform)botonAjustes.transform, true, 224f, 152f);
+        UnityEventTools.AddPersistentListener(botonAjustes.onClick, pantalla.Configuracion);
+        Button botonCreditos = BotonMosaico(area, "BotonCreditos", "Créditos", Clave("ic_creditos", "ic_estrella"));
+        Mitad((RectTransform)botonCreditos.transform, false, 40f, 152f);
+        Ir(botonCreditos, creditos);
+        Button botonSalir = BotonMosaico(area, "BotonSalir", "Salir", Clave("ic_salir", "ic_cerrar"));
+        Mitad((RectTransform)botonSalir.transform, true, 40f, 152f);
+        UnityEventTools.AddPersistentListener(botonSalir.onClick, pantalla.Salir);
+
+        Asignar(pantalla, "contador", textoContador);
+        Asignar(pantalla, "barra", barra);
+        Asignar(pantalla, "resumen", textoResumen);
+        Asignar(pantalla, "botonContinuar", grupoContinuar);
+        Asignar(pantalla, "etiquetaContinuar", continuar.transform.Find("Etiqueta").GetComponent<TMP_Text>());
+        Asignar(pantalla, "bienvenida", bienvenida);
+    }
+
+    // ---------- Portada de la revista en la app (escena Revista) ----------
+
+    private static void ConstruirPortadaRevista(PantallaRevista pantalla, Pantalla camara, Pantalla galeria, Pantalla instrucciones)
+    {
+        Transform raizPantalla = pantalla.transform;
+        RectTransform area = EncabezadoMenu(raizPantalla, true, "¡A LA PISTA, {NOMBRE}!", "Tu revista en realidad aumentada.",
+            out TMP_Text textoContador, out Barra barra, out TMP_Text textoExamen);
+
+        RectTransform pregunta = Nuevo("Encabezado", area);
+        FranjaAbajo(pregunta, margen, margen, 792f, 64f);
+        Texto(pregunta, "¿QUÉ VAMOS A DESCUBRIR?", titular, 56f, marino);
+
+        Button escanear = BotonGrande(area, "BotonEscanear", "Escanear revista", "ic_escanear", Estilo.Principal);
+        FranjaAbajo((RectTransform)escanear.transform, margen, margen, 592f, 176f);
+        Ir(escanear, camara);
+
+        Button botonGaleria = BotonMosaico(area, "BotonGaleria", "Galería 3D", "ic_galeria");
+        Mitad((RectTransform)botonGaleria.transform, false, 408f, 152f);
+        Ir(botonGaleria, galeria);
+        Button botonExamen = BotonMosaico(area, "BotonExamen", "Examen", "ic_examen");
+        Mitad((RectTransform)botonExamen.transform, true, 408f, 152f);
+        IrA(botonExamen, Escenas.Examen);
+        Button botonComoUsar = BotonMosaico(area, "BotonComoUsar", "Cómo usar", "ic_info");
+        Mitad((RectTransform)botonComoUsar.transform, false, 224f, 152f);
+        Ir(botonComoUsar, instrucciones);
+        Button botonLogros = BotonMosaico(area, "BotonLogros", "Logros", "ic_logros");
+        Mitad((RectTransform)botonLogros.transform, true, 224f, 152f);
+        IrA(botonLogros, Escenas.Menu, Escenas.PantallaLogros);
+
+        Button alMenu = BotonGrande(area, "BotonMenuPrincipal", "Menú principal", "ic_regresar", Estilo.Claro);
+        FranjaAbajo((RectTransform)alMenu.transform, margen, margen, 40f, 152f);
+        IrA(alMenu, Escenas.Menu, Escenas.PantallaMenu);
+
+        Asignar(pantalla, "contador", textoContador);
+        Asignar(pantalla, "barra", barra);
+        Asignar(pantalla, "examen", textoExamen);
+    }
+
+    // Parte de arriba del menú y de la portada: fondo marino, saludo con el nombre, auto y progreso.
+    private static RectTransform EncabezadoMenu(Transform raizPantalla, bool conRegreso, string saludo, string lema,
+        out TMP_Text contador, out Barra barra, out TMP_Text resumen)
+    {
         RectTransform fondo = Nuevo("Fondo", raizPantalla);
         Estirar(fondo);
         Plano(fondo, Color.white);
@@ -124,61 +156,51 @@ public static partial class ConstructorAutoMundo
         Estirar(heroe, 0f, 0f, bloqueMenu, -fueraDePantalla);
         Plano(heroe, marino);
 
-        RectTransform logo = Nuevo("Logo", area);
-        Arriba(logo, margen, 24f, 590f, AltoDe("logo_blanco", 590f));
-        Imagen(logo, "logo_blanco", Color.white);
-        PastillaPuntos(area);
+        if (conRegreso)
+        {
+            BarraSuperior(area, "", true);
+        }
+        else
+        {
+            RectTransform logo = Nuevo("Logo", area);
+            Arriba(logo, margen, 30f, 470f, AltoDe("logo_blanco", 470f));
+            Imagen(logo, "logo_blanco", Color.white);
+            BotonAjustes(area, true);
+            PastillaPuntos(area, margen + 124f);
+        }
 
         RectTransform titulo = Nuevo("Titulo", area);
-        Arriba(titulo, margen, 168f, 760f, 256f);
-        var textoTitulo = Ajustar(ConNombre(Texto(titulo, "", titular, 116f, Color.white), "¡HOLA, {NOMBRE}!\nA LA PISTA."), 64f);
-        textoTitulo.lineSpacing = -14f;
+        FranjaArriba(titulo, margen, margen, 160f, 140f);
+        Ajustar(ConNombre(Texto(titulo, "", titular, 116f, Color.white), saludo), 60f);
+
+        RectTransform subtitulo = Nuevo("Lema", area);
+        FranjaArriba(subtitulo, margen, 260f, 300f, 60f);
+        Texto(subtitulo, lema, regular, 42f, hielo);
 
         RectTransform cortes = Nuevo("Cortes", area);
-        ArribaDerecha(cortes, 70f, 262f, 210f, 112f);
+        ArribaDerecha(cortes, 70f, 304f, 160f, 86f);
         Imagen(cortes, "ui_cortes", ambar);
 
         RectTransform auto = Nuevo("Auto", area);
-        Estirar(auto, 0f, 0f, bloqueMenu + 110f, 420f);
+        Estirar(auto, 0f, 0f, bloqueMenu + 156f, 380f);
         Imagen(auto, "auto_deportivo", Color.white);
 
-        RectTransform etiqueta = Nuevo("AutosDescubiertos", area);
-        FranjaAbajo(etiqueta, margen, 220f, bloqueMenu + 56f, 60f);
+        RectTransform etiqueta = Nuevo("PaginasDescubiertas", area);
+        FranjaAbajo(etiqueta, margen, 220f, bloqueMenu + 96f, 56f);
         Texto(etiqueta, "Páginas descubiertas", media, 40f, Color.white);
 
-        RectTransform contador = Nuevo("Contador", area);
-        AbajoDerecha(contador, margen, bloqueMenu + 56f, 160f, 60f);
-        var textoContador = Texto(contador, "0/" + Revista.TotalTargets, fuerte, 48f, Color.white, TextAlignmentOptions.Right);
+        RectTransform rectContador = Nuevo("Contador", area);
+        AbajoDerecha(rectContador, margen, bloqueMenu + 96f, 160f, 56f);
+        contador = Texto(rectContador, "0/" + Revista.TotalTargets, fuerte, 48f, Color.white, TextAlignmentOptions.Right);
 
         RectTransform progreso = Nuevo("Progreso", area);
-        FranjaAbajo(progreso, margen, margen, bloqueMenu + 32f, 12f);
-        Barra barra = CrearBarra(progreso, ambar, azulClaro);
+        FranjaAbajo(progreso, margen, margen, bloqueMenu + 76f, 12f);
+        barra = CrearBarra(progreso, ambar, azulClaro);
 
-        RectTransform pregunta = Nuevo("Encabezado", area);
-        FranjaAbajo(pregunta, margen, margen, 792f, 64f);
-        Texto(pregunta, "¿QUÉ VAMOS A DESCUBRIR?", titular, 56f, marino);
-
-        // Vista AR en grande y, debajo, el resto de secciones en dos columnas.
-        Button escanear = BotonGrande(area, "BotonEscanear", "Escanear revista", "ic_escanear", Estilo.Principal);
-        FranjaAbajo((RectTransform)escanear.transform, margen, margen, 592f, 176f);
-        Ir(escanear, destinos[0]);
-
-        string[] nombres = { "Galeria", "Examen", "Logros", "ComoUsar", "Configuracion", "Creditos" };
-        string[] etiquetas = { "Galería 3D", "Examen AR", "Logros", "Cómo usar", "Configuración", "Créditos" };
-        string[] iconos =
-        {
-            "ic_galeria", "ic_examen", "ic_logros", "ic_info",
-            Clave("ic_configuracion", "ic_reiniciar"), Clave("ic_creditos", "ic_estrella"),
-        };
-        for (int i = 0; i < nombres.Length; i++)
-        {
-            Button boton = BotonMosaico(area, "Boton" + nombres[i], etiquetas[i], iconos[i]);
-            Mitad((RectTransform)boton.transform, i % 2 == 1, 408f - (i / 2) * 184f, 152f);
-            Ir(boton, destinos[i + 1]);
-        }
-
-        Asignar(pantalla, "contador", textoContador);
-        Asignar(pantalla, "barra", barra);
+        RectTransform rectResumen = Nuevo("Resumen", area);
+        FranjaAbajo(rectResumen, margen, margen, bloqueMenu + 20f, 46f);
+        resumen = Ajustar(Texto(rectResumen, "Examen: aún no lo presentas", regular, 32f, hielo), 24f);
+        return area;
     }
 
     // ---------- 03 y 04 Cámara AR ----------
@@ -187,7 +209,6 @@ public static partial class ConstructorAutoMundo
         DefaultObserverEventHandler[] manejadores)
     {
         Transform raizPantalla = pantalla.transform;
-        ZonaGestos zona = CrearZonaGestos(raizPantalla);
 
         RectTransform area = Area(raizPantalla);
         RectTransform franja = Nuevo("FranjaSuperior", area);
@@ -270,7 +291,7 @@ public static partial class ConstructorAutoMundo
         UnityEventTools.AddPersistentListener(botonInfo.onClick, pantalla.AbrirFicha);
         UnityEventTools.AddPersistentListener(accion.onClick, pantalla.AccionDelModelo);
         UnityEventTools.AddPersistentListener(botonSimular.onClick, pantalla.Simular);
-        // Cada página avisa con su índice de modelo (0 deportivo … 9 turbo).
+        // Cada página avisa con su índice de modelo (0 deportivo … 9 turbo; 10 la copa secreta de la contraportada).
         var paginasRevista = new Object[manejadores.Length];
         for (int i = 0; i < manejadores.Length; i++)
         {
@@ -280,7 +301,6 @@ public static partial class ConstructorAutoMundo
         }
         AsignarLista(pantalla, "targets", paginasRevista);
 
-        Asignar(zona, "controles", controles);
         Asignar(pantalla, "capaBusqueda", busqueda.gameObject);
         Asignar(pantalla, "capaModelo", capaModelo.gameObject);
         Asignar(pantalla, "mensaje", textoMensaje);
@@ -294,19 +314,12 @@ public static partial class ConstructorAutoMundo
         {
             sprites["ic_puertas"], sprites["ic_claxon"], sprites["ic_arrancar"], sprites["ic_bateria"], sprites["ic_desarmar"],
             sprites["ic_llanta"], sprites["ic_frenar"], sprites["ic_resorte"], sprites["ic_marcha"], sprites["ic_aire"],
+            sprites["ic_logros"],
         });
         Asignar(pantalla, "controles", controles);
         Asignar(pantalla, "ficha", ficha);
         Asignar(pantalla, "modeloTarget", modeloTarget);
         Asignar(pantalla, "modeloSimulado", modeloSimulado);
-    }
-
-    private static ZonaGestos CrearZonaGestos(Transform padre)
-    {
-        RectTransform rect = Nuevo("ZonaGestos", padre);
-        Estirar(rect);
-        Plano(rect, Color.clear).raycastTarget = true;
-        return rect.gameObject.AddComponent<ZonaGestos>();
     }
 
     private static Button BotonInfo(RectTransform padre, Color color)
@@ -339,18 +352,19 @@ public static partial class ConstructorAutoMundo
         Icono(panelZoom, "ic_zoom", marino, 40f, 56f);
         RectTransform rectDeslizador = Nuevo("Deslizador", panelZoom);
         Estirar(rectDeslizador, 120f, 56f, 32f, 32f);
-        Slider deslizador = CrearDeslizador(rectDeslizador);
+        Slider deslizador = CrearDeslizador(rectDeslizador, ControladorModelo.ZoomMinimo, ControladorModelo.ZoomMaximo, 1f);
         UnityEventTools.AddPersistentListener(deslizador.onValueChanged, controles.AjustarZoom);
 
-        // Tira de color.
-        Color[] pintura = { rojo, azul, Color.white, nocturno, verde };
+        // Tira de color. El sexto, oro, es el premio secreto del examen (15 de 15) y lleva candado hasta ganarlo.
+        Color[] pintura = { rojo, azul, Color.white, nocturno, verde, oro };
         RectTransform panelColor = Nuevo("PanelColor", rect);
         FranjaAbajo(panelColor, 110f, 110f, alturaPaneles, 128f);
         Imagen(panelColor, "ui_pildora", Color.white);
+        GameObject candadoOro = null;
         for (int i = 0; i < pintura.Length; i++)
         {
             RectTransform muestra = Nuevo("Muestra" + (i + 1), panelColor);
-            Colocar(muestra, new Vector2(0.1f + 0.2f * i, 0.5f), Vector2.zero, Vector2.one * 112f);
+            Colocar(muestra, new Vector2((i + 0.5f) / pintura.Length, 0.5f), Vector2.zero, Vector2.one * 112f);
             muestra.pivot = new Vector2(0.5f, 0.5f);
             Button boton = Boton(muestra, Plano(muestra, Color.clear));
             RectTransform circulo = Nuevo("Circulo", muestra);
@@ -360,6 +374,14 @@ public static partial class ConstructorAutoMundo
             Centro(relleno, 0f, 0f, 76f, 76f);
             Imagen(relleno, "ui_circulo", pintura[i]);
             UnityEventTools.AddIntPersistentListener(boton.onClick, controles.ElegirColor, i);
+            if (i == pintura.Length - 1)
+            {
+                RectTransform candado = Nuevo("Candado", muestra);
+                Centro(candado, 0f, 0f, 76f, 76f);
+                Imagen(candado, "ui_circulo", new Color(hielo.r, hielo.g, hielo.b, 0.92f));
+                Icono(candado, "ic_candado", gris, 18f, 40f);
+                candadoOro = candado.gameObject;
+            }
         }
         panelZoom.gameObject.SetActive(false);
         panelColor.gameObject.SetActive(false);
@@ -378,6 +400,7 @@ public static partial class ConstructorAutoMundo
         Asignar(controles, "panelColor", panelColor.gameObject);
         Asignar(controles, "deslizadorZoom", deslizador);
         AsignarColores(controles, "pintura", pintura);
+        Asignar(controles, "candadoOro", candadoOro);
         return controles;
     }
 
@@ -412,7 +435,7 @@ public static partial class ConstructorAutoMundo
         return fondo;
     }
 
-    private static Slider CrearDeslizador(RectTransform rect)
+    private static Slider CrearDeslizador(RectTransform rect, float minimo, float maximo, float valor)
     {
         RectTransform pista = Nuevo("Pista", rect);
         pista.anchorMin = new Vector2(0f, 0.5f);
@@ -440,9 +463,9 @@ public static partial class ConstructorAutoMundo
         deslizador.handleRect = manija;
         deslizador.targetGraphic = imagenManija;
         deslizador.direction = Slider.Direction.LeftToRight;
-        deslizador.minValue = ControladorModelo.ZoomMinimo;
-        deslizador.maxValue = ControladorModelo.ZoomMaximo;
-        deslizador.value = 1f;
+        deslizador.minValue = minimo;
+        deslizador.maxValue = maximo;
+        deslizador.value = valor;
         var navegacion = deslizador.navigation;
         navegacion.mode = Navigation.Mode.None;
         deslizador.navigation = navegacion;
@@ -515,7 +538,7 @@ public static partial class ConstructorAutoMundo
 
         RectTransform consejo = Nuevo("Consejo", hoja);
         FranjaArriba(consejo, margen, margen, 720f, 60f);
-        Texto(consejo, "Arrastra el modelo para verlo de cada ángulo.", regular, 38f, tinta);
+        Texto(consejo, "Usa Rotar y Zoom para verlo de cada ángulo.", regular, 38f, tinta);
 
         Button volver = BotonGrande(hoja, "Volver", "Volver al modelo", "ic_regresar", Estilo.Principal);
         FranjaAbajo((RectTransform)volver.transform, margen, margen, 96f, 152f);
@@ -666,7 +689,6 @@ public static partial class ConstructorAutoMundo
     private static void ConstruirVisor(PantallaVisor pantalla, ControladorModelo modelo, GameObject escenario)
     {
         Transform raizPantalla = pantalla.transform;
-        ZonaGestos zona = CrearZonaGestos(raizPantalla);
 
         RectTransform area = Area(raizPantalla);
         BarraSuperior(area, "Visor 3D", true);
@@ -685,7 +707,7 @@ public static partial class ConstructorAutoMundo
 
         RectTransform consejo = Nuevo("Consejo", area);
         FranjaAbajo(consejo, margen, margen, 478f, 112f);
-        Texto(consejo, "Arrastra para girar\nPellizca para zoom", regular, 40f, hielo, TextAlignmentOptions.Center);
+        Texto(consejo, "Rotar, Zoom, Color y Sonido:\ntodo con los botones.", regular, 40f, hielo, TextAlignmentOptions.Center);
 
         RectTransform dato = Nuevo("Dato", area);
         FranjaAbajo(dato, margen, 200f, 362f, 96f);
@@ -703,7 +725,6 @@ public static partial class ConstructorAutoMundo
         Ficha ficha = CrearFicha(raizPantalla);
 
         UnityEventTools.AddPersistentListener(botonInfo.onClick, pantalla.AbrirFicha);
-        Asignar(zona, "controles", controles);
         Asignar(pantalla, "escenario", escenario);
         Asignar(pantalla, "modelo", modelo);
         Asignar(pantalla, "controles", controles);
@@ -854,7 +875,7 @@ public static partial class ConstructorAutoMundo
 
     // ---------- 09 Resultado ----------
 
-    private static void ConstruirResultado(PantallaResultado pantalla, Pantalla logros, Pantalla examen)
+    private static void ConstruirResultado(PantallaResultado pantalla, Pantalla examen)
     {
         Transform raizPantalla = pantalla.transform;
         RectTransform fondo = Nuevo("Fondo", raizPantalla);
@@ -866,44 +887,48 @@ public static partial class ConstructorAutoMundo
 
         RectTransform encabezado = Nuevo("Titular", area);
         FranjaArriba(encabezado, margen, margen, 140f, 110f);
-        var textoTitular = Texto(encabezado, "¡A TODA MÁQUINA!", titular, 90f, Color.white, TextAlignmentOptions.Center);
+        var textoTitular = Ajustar(Texto(encabezado, "¡A TODA MÁQUINA!", titular, 92f, Color.white, TextAlignmentOptions.Center), 56f);
 
-        RectTransform calificacion = Nuevo("Calificacion", area);
-        FranjaArriba(calificacion, margen, margen, 236f, 330f);
-        var textoCalificacion = Texto(calificacion, Revista.MinimoAprobar + "/" + Revista.Preguntas.Length, titular, 300f, Color.white, TextAlignmentOptions.Center);
+        RectTransform porcentaje = Nuevo("Porcentaje", area);
+        FranjaArriba(porcentaje, margen, margen, 250f, 250f);
+        var textoPorcentaje = Texto(porcentaje, "80 %", titular, 230f, ambar, TextAlignmentOptions.Center);
 
-        RectTransform etiqueta = Nuevo("Etiqueta", area);
-        FranjaArriba(etiqueta, margen, margen, 566f, 56f);
-        Texto(etiqueta, "respuestas correctas", regular, 40f, hielo, TextAlignmentOptions.Center);
+        TMP_Text textoCorrectas = Marcador(area, "Correctas", "respuestas correctas", verde, false);
+        TMP_Text textoIncorrectas = Marcador(area, "Incorrectas", "respuestas incorrectas", rojo, true);
 
         RectTransform insignia = Nuevo("Insignia", area);
-        Estirar(insignia, 240f, 240f, 790f, 640f);
+        Estirar(insignia, 300f, 300f, 780f, 730f);
         Image imagenInsignia = Imagen(insignia, "ins_piloto", Color.white);
 
-        RectTransform subtitulo = Nuevo("Subtitulo", area);
-        FranjaAbajo(subtitulo, margen, margen, 672f, 100f);
-        var textoSubtitulo = Texto(subtitulo, "INSIGNIA PILOTO", titular, 80f, Color.white, TextAlignmentOptions.Center);
-
         RectTransform pastilla = Nuevo("PastillaPuntos", area);
-        Colocar(pastilla, new Vector2(0.5f, 0f), new Vector2(0f, 556f), new Vector2(396f, 104f));
+        Colocar(pastilla, new Vector2(0.5f, 0f), new Vector2(0f, 672f), new Vector2(360f, 96f));
         pastilla.pivot = new Vector2(0.5f, 0f);
         Imagen(pastilla, "ui_pildora", ambar);
         RectTransform puntos = Nuevo("Etiqueta", pastilla);
         Estirar(puntos);
-        var textoPuntos = Texto(puntos, "+50 pts", fuerte, 60f, nocturno, TextAlignmentOptions.Center);
+        var textoPuntos = Texto(puntos, "+50 pts", fuerte, 54f, nocturno, TextAlignmentOptions.Center);
+
+        RectTransform subtitulo = Nuevo("Subtitulo", area);
+        FranjaAbajo(subtitulo, margen, margen, 584f, 76f);
+        var textoSubtitulo = Ajustar(Texto(subtitulo, "APROBADO  ·  INSIGNIA PILOTO", titular, 64f, Color.white, TextAlignmentOptions.Center), 40f);
 
         RectTransform detalle = Nuevo("Detalle", area);
-        FranjaAbajo(detalle, margen, margen, 432f, 120f);
-        var textoDetalle = Texto(detalle, "Ya conoces lo que mueve al mundo.", regular, 40f, Color.white, TextAlignmentOptions.Center);
+        FranjaAbajo(detalle, margen, margen, 432f, 140f);
+        var textoDetalle = Texto(detalle, "Ya sabes lo que mueve a un auto.", regular, 40f, hielo, TextAlignmentOptions.Top);
 
-        Button principal = BotonGrande(area, "Principal", "Ver logros", "ic_logros", Estilo.Principal);
-        FranjaAbajo((RectTransform)principal.transform, margen, margen, 224f, 176f);
-        Button alMenu = BotonGrande(area, "VolverMenu", "Volver al menú", "ic_regresar", Estilo.Claro);
-        FranjaAbajo((RectTransform)alMenu.transform, margen, margen, 40f, 152f);
-        UnityEventTools.AddPersistentListener(principal.onClick, pantalla.AccionPrincipal);
-        UnityEventTools.AddPersistentListener(alMenu.onClick, navegador.IrAlMenu);
+        Button revista = BotonGrande(area, "VolverRevista", "Volver a la revista", "ic_regresar", Estilo.Principal);
+        FranjaAbajo((RectTransform)revista.transform, margen, margen, 224f, 176f);
+        IrA(revista, Escenas.Revista);
+        Button repetir = BotonMosaico(area, "Repetir", "Repetir examen", "ic_reiniciar");
+        Mitad((RectTransform)repetir.transform, false, 40f, 152f);
+        UnityEventTools.AddPersistentListener(repetir.onClick, pantalla.Repetir);
+        Button verLogros = BotonMosaico(area, "VerLogros", "Ver logros", "ic_logros");
+        Mitad((RectTransform)verLogros.transform, true, 40f, 152f);
+        IrA(verLogros, Escenas.Menu, Escenas.PantallaLogros);
 
-        Asignar(pantalla, "calificacion", textoCalificacion);
+        Asignar(pantalla, "porcentaje", textoPorcentaje);
+        Asignar(pantalla, "correctas", textoCorrectas);
+        Asignar(pantalla, "incorrectas", textoIncorrectas);
         Asignar(pantalla, "titular", textoTitular);
         Asignar(pantalla, "subtitulo", textoSubtitulo);
         Asignar(pantalla, "detalle", textoDetalle);
@@ -912,9 +937,29 @@ public static partial class ConstructorAutoMundo
         Asignar(pantalla, "spritePendiente", sprites["ins_piloto_gris"]);
         Asignar(pantalla, "pastillaPuntos", pastilla.gameObject);
         Asignar(pantalla, "etiquetaPuntos", textoPuntos);
-        Asignar(pantalla, "etiquetaPrincipal", principal.transform.Find("Etiqueta").GetComponent<TMP_Text>());
-        Asignar(pantalla, "logros", logros);
         Asignar(pantalla, "examen", examen);
+    }
+
+    // Número grande con su etiqueta, en la mitad izquierda o derecha.
+    private static TMP_Text Marcador(RectTransform area, string nombre, string etiqueta, Color color, bool derecha)
+    {
+        RectTransform rect = Nuevo(nombre, area);
+        rect.anchorMin = new Vector2(derecha ? 0.5f : 0f, 1f);
+        rect.anchorMax = new Vector2(derecha ? 1f : 0.5f, 1f);
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.offsetMin = new Vector2(derecha ? 16f : margen, -720f);
+        rect.offsetMax = new Vector2(derecha ? -margen : -16f, -520f);
+        Imagen(rect, "ui_r40", Alfa(nocturno, 0.7f));
+        RectTransform punto = Nuevo("Punto", rect);
+        Arriba(punto, 36f, 44f, 28f, 28f);
+        Imagen(punto, "ui_circulo", color);
+        RectTransform valor = Nuevo("Valor", rect);
+        FranjaArriba(valor, 84f, 24f, 14f, 104f);
+        var texto = Texto(valor, "0", titular, 96f, Color.white);
+        RectTransform nombreEtiqueta = Nuevo("Etiqueta", rect);
+        FranjaArriba(nombreEtiqueta, 36f, 24f, 128f, 48f);
+        Ajustar(Texto(nombreEtiqueta, etiqueta, media, 34f, hielo), 26f);
+        return texto;
     }
 
     // ---------- 10 Logros ----------
@@ -993,6 +1038,13 @@ public static partial class ConstructorAutoMundo
         FranjaAbajo(progresoLogros, 0f, 0f, 12f, 12f);
         Barra barraLogros = CrearBarra(progresoLogros, ambar, hielo);
         Fila(contenido, "Separacion", 16f);
+        RectTransform filaExamen = Fila(contenido, "Examen", 120f);
+        Imagen(filaExamen, "ui_r40", hielo);
+        Icono(filaExamen, "ic_examen", marino, 32f, 56f);
+        RectTransform rectExamen = Nuevo("Etiqueta", filaExamen);
+        Estirar(rectExamen, 112f, 24f);
+        var textoExamen = Ajustar(Texto(rectExamen, "Examen: aún no lo presentas", fuerte, 36f, marino), 26f);
+        Fila(contenido, "Separacion", 16f);
 
         int total = Logros.Todos.Length;
         var insignias = new Object[total];
@@ -1019,7 +1071,7 @@ public static partial class ConstructorAutoMundo
             nombres[i] = Texto(nombre, logro.secreto ? Logros.NombreSecreto : logro.nombre, titular, 58f, marino);
             RectTransform requisito = Nuevo("Requisito", fila);
             FranjaArriba(requisito, 274f, 0f, 112f, 96f);
-            condiciones[i] = Texto(requisito, logro.secreto ? Logros.PistaSecreta : logro.condicion, regular, 36f, tinta, TextAlignmentOptions.TopLeft);
+            condiciones[i] = Texto(requisito, logro.secreto ? logro.pista : logro.condicion, regular, 36f, tinta, TextAlignmentOptions.TopLeft);
             RectTransform estado = Nuevo("Estado", fila);
             FranjaArriba(estado, 274f, 0f, 214f, 48f);
             estados[i] = Texto(estado, "Pendiente", media, 34f, gris);
@@ -1038,13 +1090,6 @@ public static partial class ConstructorAutoMundo
         FilaPuntos(contenido, "+" + Revista.PuntosInteraccion, "Interacción nueva");
         FilaPuntos(contenido, "+" + Revista.PuntosAprobar, "Aprobar el examen");
 
-        Fila(contenido, "Separacion", 24f);
-        RectTransform reiniciar = Fila(contenido, "Reiniciar", 132f);
-        Button botonReiniciar = Boton(reiniciar, Imagen(reiniciar, "ui_r40", hielo));
-        RectTransform etiquetaReiniciar = Nuevo("Etiqueta", reiniciar);
-        Estirar(etiquetaReiniciar);
-        var textoReiniciar = Texto(etiquetaReiniciar, "Reiniciar progreso", fuerte, 38f, marino, TextAlignmentOptions.Center);
-        UnityEventTools.AddPersistentListener(botonReiniciar.onClick, pantalla.Reiniciar);
 
         Asignar(pantalla, "puntos", textoPuntos);
         Asignar(pantalla, "contador", textoContador);
@@ -1060,7 +1105,7 @@ public static partial class ConstructorAutoMundo
         AsignarLista(pantalla, "marcas", marcas);
         Asignar(pantalla, "spriteGanada", sprites["ic_check"]);
         Asignar(pantalla, "spritePendiente", sprites["ic_candado"]);
-        Asignar(pantalla, "etiquetaReiniciar", textoReiniciar);
+        Asignar(pantalla, "examen", textoExamen);
     }
 
     private static RectTransform Fila(Transform padre, string nombre, float alto)

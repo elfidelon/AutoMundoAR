@@ -2,12 +2,9 @@ using TMPro;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
-// Puntos, autos descubiertos y los logros con su estado. El logro secreto no se revela hasta ganarlo.
+// Puntos, páginas descubiertas, último examen y la tabla de logros con su estado. Los logros secretos no se revelan hasta ganarlos.
 public class PantallaLogros : Pantalla
 {
-    private const string textoReiniciar = "Reiniciar progreso";
-    private const string textoConfirmar = "Toca otra vez para borrar todo";
-
     private static readonly Color colorGanada = new Color32(0x1F, 0xA9, 0x71, 0xFF);
     private static readonly Color colorPendiente = new Color32(0x5B, 0x6B, 0x88, 0xFF);
 
@@ -25,18 +22,15 @@ public class PantallaLogros : Pantalla
     [SerializeField] private Image[] marcas;
     [SerializeField] private Sprite spriteGanada;
     [SerializeField] private Sprite spritePendiente;
-    [SerializeField] private TMP_Text etiquetaReiniciar;
-
-    private bool confirmando;
+    [SerializeField] private TMP_Text examen;
 
     public override void AlEntrar()
     {
-        confirmando = false;
-        etiquetaReiniciar.text = textoReiniciar;
         int descubiertos = Progreso.Descubiertos;
         puntos.text = Progreso.Puntos.ToString();
         contador.text = descubiertos + "/" + Revista.TotalTargets;
         barra.Fijar((float)descubiertos / Revista.TotalTargets);
+        examen.text = Progreso.ResumenExamen();
 
         int ganados = Logros.Ganados;
         contadorLogros.text = ganados + "/" + Logros.Todos.Length;
@@ -47,25 +41,13 @@ public class PantallaLogros : Pantalla
         }
     }
 
-    public void Reiniciar()
-    {
-        if (!confirmando)
-        {
-            confirmando = true;
-            etiquetaReiniciar.text = textoConfirmar;
-            return;
-        }
-        Progreso.Reiniciar();
-        AlEntrar();
-    }
-
     private void Mostrar(int indice, Logros.Logro logro)
     {
         bool ganado = Logros.Tiene(logro.id);
         bool oculto = logro.secreto && !ganado;
         insignias[indice].sprite = ganado ? spritesGanadas[indice] : spritesPendientes[indice];
         nombres[indice].text = oculto ? Logros.NombreSecreto : logro.nombre;
-        condiciones[indice].text = oculto ? Logros.PistaSecreta : logro.condicion;
+        condiciones[indice].text = oculto ? logro.pista : logro.condicion;
         estados[indice].text = ganado ? "Completado" : Pendiente(logro.id);
         estados[indice].color = ganado ? colorGanada : colorPendiente;
         marcas[indice].sprite = ganado ? spriteGanada : spritePendiente;

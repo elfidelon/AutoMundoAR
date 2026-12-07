@@ -7,8 +7,9 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-// Importa las piezas de las páginas 9 a 13 (llanta, freno, suspensión, caja planetaria y turbo).
-// Los modelos vienen de BlenderKit (gratis) y el turbo se hizo en Blender; los convierte
+// Importa los modelos hechos o preparados en Blender: el F1 (pág. 6), el motor V8 (pág. 8), las piezas
+// de las páginas 9 a 13 (llanta, freno, suspensión, caja planetaria y turbo) y la copa secreta de la contraportada.
+// Las piezas vienen de BlenderKit (gratis); el turbo, el F1, el V8 y la copa se modelaron en Blender; los convierte
 // Docs/../work/blendkit/convertir_piezas.py a FBX + materials.json en Modelo/Piezas/<pieza>/.
 // Cada objeto trae en su nombre su papel en la animación (Gira_, Arriba_, Resorte_, Portador_, ...):
 // aquí se agrupan en nodos que las acciones de la app mueven (AccionLlanta, AccionFrenos, ...).
@@ -18,7 +19,7 @@ public static class ImportarPiezas
     private const string prefabs = "Assets/AutoMundo/Resources/Modelos/";
     private const float largo = 0.16f;
 
-    private static readonly string[] piezas = { "llantas", "frenos", "suspension", "transmision", "turbo" };
+    private static readonly string[] piezas = { "f1", "v8", "llantas", "frenos", "suspension", "transmision", "turbo", "copa" };
 
     // Cómo se orienta cada pieza frente al celular (la cámara mira hacia +Z): la dirección que va
     // del centro de la primera parte al centro de la segunda se gira en Y hasta quedar como la tercera.
@@ -31,6 +32,12 @@ public static class ImportarPiezas
             { "frenos", ("Gira_Disco", "Fijo_Plane_008", Quaternion.Euler(0f, 30f, 0f) * Vector3.forward) },
             // La boca del compresor mira de lado y un poco hacia el celular.
             { "turbo", ("Fijo_Cuerpo", "Fijo_BocaCompresor", Quaternion.Euler(0f, -55f, 0f) * Vector3.back) },
+            // La nariz del F1 apunta hacia el celular, de tres cuartos.
+            { "f1", ("Fijo_Cola", "Fijo_Nariz", Quaternion.Euler(0f, -50f, 0f) * Vector3.back) },
+            // El frente del V8 (polea) mira al celular para que se vea la V.
+            { "v8", ("Volante", "Polea", Quaternion.Euler(0f, 35f, 0f) * Vector3.back) },
+            // La placa «AUTOMUNDO» de la copa secreta mira al celular.
+            { "copa", ("Fijo_Base", "Fijo_Placa", Vector3.back) },
         };
 
     // Colores que el modelo original arma con nodos y que no pasan bien a URP.
@@ -67,7 +74,7 @@ public static class ImportarPiezas
             ConstructorAutoMundo.Construir();
             Vistas(Path.GetFullPath("Logs/VistasPiezas"));
             // Las fotos se toman en una escena vacía; Unity recordaría esa al abrir el proyecto.
-            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/AutoMundo/Escenas/AutoMundoAR.unity");
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(ConstructorAutoMundo.RutaMenu);
         }
         catch (System.Exception error)
         {
@@ -126,6 +133,14 @@ public static class ImportarPiezas
 
         switch (pieza)
         {
+            case "f1":
+                ArmarF1(raiz.transform, nodo, partes);
+                raiz.AddComponent<AccionF1>();
+                break;
+            case "v8":
+                ArmarMotor(raiz.transform, partes);
+                raiz.AddComponent<AccionMotor>();
+                break;
             case "llantas":
                 Agrupar(raiz.transform, "Gira", Nombres(partes, "Gira"));
                 raiz.AddComponent<AccionLlanta>();
@@ -146,6 +161,10 @@ public static class ImportarPiezas
                 Agrupar(raiz.transform, "Gira", Nombres(partes, "Gira"));
                 ArmarRutas(raiz.transform, carpeta);
                 raiz.AddComponent<AccionTurbo>();
+                break;
+            case "copa":
+                ArmarCopa(raiz.transform, partes);
+                raiz.AddComponent<AccionCopa>();
                 break;
         }
 
@@ -194,6 +213,73 @@ public static class ImportarPiezas
             parte.transform.SetParent(grupo, true);
         }
         return grupo;
+    }
+
+    // Cada llanta en su nodo (gira en Z local), la aleta del DRS en otro y la dirección de la nariz.
+    // Todo queda dentro de "Pieza" para que AccionF1 lo lance hacia adelante junto.
+    private static void ArmarF1(Transform raiz, Transform pieza, Renderer[] partes)
+    {
+        string[] ruedas = { "DI", "DD", "TI", "TD" };
+        for (int i = 0; i < ruedas.Length; i++)
+        {
+            Agrupar(pieza, "Rueda" + (i + 1), Nombres(partes, "Gira_Rueda" + ruedas[i]));
+        }
+        Agrupar(pieza, "DRS", Nombres(partes, "Aleta"), null, true);
+        Vector3 adelante = raiz.InverseTransformDirection(Centro(partes, "Fijo_Nariz") - Centro(partes, "Fijo_Cola"));
+        adelante.y = 0f;
+        var nodoAdelante = new GameObject("Adelante").transform;
+        nodoAdelante.SetParent(raiz, false);
+        nodoAdelante.localPosition = adelante.normalized;
+    }
+
+    // Vista explotada del V8: un nodo por grupo dentro de "Desarme" y el centro del bloque como referencia.
+    private static void ArmarMotor(Transform raiz, Renderer[] partes)
+    {
+        string[] grupos =
+        {
+            "Multiple", "CabezaIzq", "CabezaDer", "BujiasIzq", "BujiasDer", "EscapeIzq", "EscapeDer",
+            "PistonesIzq", "PistonesDer", "Ciguenal", "Carter", "Polea", "Volante",
+        };
+        Transform desarme = Nodo("Desarme", raiz, raiz.position, Vector3.forward);
+        var centro = new GameObject("Centro").transform;
+        centro.SetParent(desarme, false);
+        centro.position = Limites(partes.Where(p => p.name.StartsWith("Fijo_")).ToArray()).center;
+        Bounds total = Limites(partes);
+        foreach (string grupo in grupos)
+        {
+            Renderer[] miembros = Nombres(partes, grupo + "_");
+            if (miembros.Length == 0)
+            {
+                throw new System.Exception("El V8 no tiene el grupo " + grupo);
+            }
+            Transform nodoGrupo = Nodo(grupo, desarme, Limites(miembros).center, Vector3.forward);
+            foreach (Renderer miembro in miembros)
+            {
+                miembro.transform.SetParent(nodoGrupo, true);
+            }
+        }
+        desarme.gameObject.AddComponent<LargoPieza>().largo =
+            Mathf.Max(total.size.x, total.size.y, total.size.z) / raiz.lossyScale.x;
+    }
+
+    // Copa secreta: todo lo que se levanta (Sube_*) va en "Copa", con el pivote en su pie;
+    // "Arriba" guarda cuánto sube (un tercio de su altura) en coordenadas de la raíz.
+    private static void ArmarCopa(Transform raiz, Renderer[] partes)
+    {
+        Renderer[] copa = partes.Where(p => p.name.Contains("Sube_")).ToArray();
+        if (copa.Length == 0)
+        {
+            throw new System.Exception("La copa no tiene partes Sube_");
+        }
+        Bounds limites = Limites(copa);
+        Transform nodo = Nodo("Copa", raiz, new Vector3(limites.center.x, limites.min.y, limites.center.z), Vector3.forward);
+        foreach (Renderer parte in copa)
+        {
+            parte.transform.SetParent(nodo, true);
+        }
+        var arriba = new GameObject("Arriba").transform;
+        arriba.SetParent(raiz, false);
+        arriba.localPosition = raiz.InverseTransformVector(Vector3.up * limites.size.y * 0.33f);
     }
 
     private static void ArmarSuspension(Transform raiz, Renderer[] partes)
@@ -457,6 +543,12 @@ public static class ImportarPiezas
                 switch (accion)
                 {
                     case AccionTransmision _: Invocar(accion, "Colocar", 30f); break;
+                    case AccionMotor _: Invocar(accion, "Colocar", 1f); break;
+                    case AccionF1 _: modelo.transform.Find("Pieza/DRS").Rotate(0f, 0f, 28f, Space.Self); break;
+                    case AccionCopa _:
+                        modelo.transform.Find("Copa").localPosition += modelo.transform.Find("Arriba").localPosition;
+                        modelo.transform.Find("Copa").Rotate(0f, 40f, 0f, Space.Self);
+                        break;
                     case AccionSuspension _: Invocar(accion, "Hundir", 0.22f); break;
                     case AccionTurbo _:
                         Invocar(accion, "Mostrar", true);

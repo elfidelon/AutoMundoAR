@@ -12,3 +12,5 @@ Cámara: barra superior nocturno al 94%; panel inferior 03 de 560 px y 04/04b de
 Las bandas rojas sólo aparecen en adaptación para señalar safe area. Alturas base 1920/2400/2520: barra anclada arriba, controles al fondo, escena centrada sin deformar. En el dispositivo se usan los insets reales de Screen.safeArea.
 
 La cámara, los modelos y las recompensas se representan estáticamente para revisar diseño. La AR real, giros, sonidos y lógica del examen son responsabilidad de la implementación Unity.
+
+El menú `pantallas/02-menu.svg` y `png/02-menu.png` corresponde a la entrega final: saludo por nombre, progreso 3/10, Iniciar nueva experiencia, Continuar y mosaico de Logros, Configuración, Créditos y Salir.

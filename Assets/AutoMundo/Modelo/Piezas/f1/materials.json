@@ -1,0 +1,170 @@
+{
+  "slot": "f1",
+  "length_m": 0.16,
+  "objects": [
+    "Fijo_Chasis.001",
+    "Fijo_Nariz.001",
+    "Fijo_Cola.001",
+    "Fijo_Ponton.002",
+    "Fijo_TomaPonton.002",
+    "Fijo_Franja.002",
+    "Fijo_Espejo.002",
+    "Fijo_Ponton.003",
+    "Fijo_TomaPonton.003",
+    "Fijo_Franja.003",
+    "Fijo_Espejo.003",
+    "Fijo_Cabina.001",
+    "Fijo_Casco.001",
+    "Fijo_Visera.001",
+    "Fijo_Toma.001",
+    "Fijo_AletaTiburon.001",
+    "Fijo_Halo.001",
+    "Fijo_HaloPilar.001",
+    "Fijo_Piso.001",
+    "Fijo_AlaDelantera1.001",
+    "Fijo_AlaDelantera2.001",
+    "Fijo_PlacaDelantera.002",
+    "Fijo_Soporte.004",
+    "Fijo_PlacaDelantera.003",
+    "Fijo_Soporte.005",
+    "Fijo_AlaTrasera.001",
+    "Aleta_DRS.001",
+    "Fijo_PlacaTrasera.002",
+    "Fijo_PlacaTrasera.003",
+    "Fijo_Pilon.001",
+    "Gira_RuedaDI_Neumatico.001",
+    "Gira_RuedaDI_Rin.001",
+    "Gira_RuedaDI_Franja.001",
+    "Gira_RuedaDI_Rayos.001",
+    "Gira_RuedaDD_Neumatico.001",
+    "Gira_RuedaDD_Rin.001",
+    "Gira_RuedaDD_Franja.001",
+    "Gira_RuedaDD_Rayos.001",
+    "Gira_RuedaTI_Neumatico.001",
+    "Gira_RuedaTI_Rin.001",
+    "Gira_RuedaTI_Franja.001",
+    "Gira_RuedaTI_Rayos.001",
+    "Gira_RuedaTD_Neumatico.001",
+    "Gira_RuedaTD_Rin.001",
+    "Gira_RuedaTD_Franja.001",
+    "Gira_RuedaTD_Rayos.001",
+    "Fijo_Brazo.016",
+    "Fijo_Brazo.017",
+    "Fijo_Brazo.018",
+    "Fijo_Brazo.019",
+    "Fijo_Brazo.020",
+    "Fijo_Brazo.021",
+    "Fijo_Brazo.022",
+    "Fijo_Brazo.023",
+    "Fijo_Brazo.024",
+    "Fijo_Brazo.025",
+    "Fijo_Brazo.026",
+    "Fijo_Brazo.027",
+    "Fijo_Brazo.028",
+    "Fijo_Brazo.029",
+    "Fijo_Brazo.030",
+    "Fijo_Brazo.031"
+  ],
+  "routes": [],
+  "triangles": 8804,
+  "materials": [
+    {
+      "name": "Carroceria_f1",
+      "source": "Carroceria_f1",
+      "color": [
+        0.9599999785423279,
+        0.7599999904632568,
+        0.07000000029802322,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.30000001192092896,
+      "paintable": true,
+      "textures": {}
+    },
+    {
+      "name": "f1_f1_Marino",
+      "source": "f1_Marino",
+      "color": [
+        0.0430000014603138,
+        0.16500000655651093,
+        0.3700000047683716,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.4000000059604645,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "f1_f1_Carbono",
+      "source": "f1_Carbono",
+      "color": [
+        0.05000000074505806,
+        0.054999999701976776,
+        0.06499999761581421,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.44999998807907104,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "f1_f1_Casco",
+      "source": "f1_Casco",
+      "color": [
+        0.8500000238418579,
+        0.20000000298023224,
+        0.1599999964237213,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.25,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "f1_f1_Visera",
+      "source": "f1_Visera",
+      "color": [
+        0.029999999329447746,
+        0.03999999910593033,
+        0.05999999865889549,
+        1.0
+      ],
+      "metallic": 0.6000000238418579,
+      "roughness": 0.10000000149011612,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "f1_f1_Hule",
+      "source": "f1_Hule",
+      "color": [
+        0.03999999910593033,
+        0.03999999910593033,
+        0.04500000178813934,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8500000238418579,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "f1_f1_Rin",
+      "source": "f1_Rin",
+      "color": [
+        0.8500000238418579,
+        0.8799999952316284,
+        0.9300000071525574,
+        1.0
+      ],
+      "metallic": 0.6000000238418579,
+      "roughness": 0.30000001192092896,
+      "paintable": false,
+      "textures": {}
+    }
+  ]
+}

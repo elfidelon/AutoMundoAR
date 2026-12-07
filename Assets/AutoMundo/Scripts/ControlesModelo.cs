@@ -23,6 +23,7 @@ public class ControlesModelo : MonoBehaviour
     [SerializeField] private GameObject panelColor;
     [SerializeField] private Slider deslizadorZoom;
     [SerializeField] private Color[] pintura;
+    [SerializeField] private GameObject candadoOro;
 
     private int indiceModelo;
 
@@ -71,6 +72,8 @@ public class ControlesModelo : MonoBehaviour
         bool abrir = !panelColor.activeSelf;
         CerrarPaneles();
         panelColor.SetActive(abrir);
+        // El último color (oro) es el premio del easter egg del examen: con candado hasta sacar 15 de 15.
+        candadoOro.SetActive(!Logros.Tiene(Logros.Oro));
         ActualizarBotones();
     }
 
@@ -90,7 +93,14 @@ public class ControlesModelo : MonoBehaviour
 
     public void ElegirColor(int indice)
     {
-        Modelo.Pintar(pintura[indice]);
+        bool oro = indice == pintura.Length - 1;
+        if (oro && !Logros.Tiene(Logros.Oro))
+        {
+            Sonidos.Instancia.Error();
+            AvisoPuntos.Instancia.Mostrar("Color secreto · " + Logros.Buscar(Logros.Oro).pista);
+            return;
+        }
+        Modelo.Pintar(pintura[indice], oro);
         Registrar("color");
     }
 

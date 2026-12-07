@@ -1,0 +1,41 @@
+{
+  "_nota": "Fuente única de créditos. La leen Unity (ConstructorAutoMundo, pantalla Créditos) y Arte/revista.py (página de créditos). Si cambias algo aquí, vuelve a armar la escena y la revista.",
+  "proyecto": "AutoMundo AR · Proyecto final de Realidad Aumentada",
+  "escuela": "Universidad La Salle Bajío · Diciembre de 2026",
+  "equipo": [
+    { "nombre": "Fidel Reynoso", "iniciales": "FR", "responsabilidad": "Programación en Unity y Vuforia, sistema de logros, examen y persistencia." },
+    { "nombre": "Pablo Luna", "iniciales": "PL", "responsabilidad": "Diseño editorial de la revista, textos e ilustraciones." },
+    { "nombre": "Carlos Reynoso", "iniciales": "CR", "responsabilidad": "Modelos 3D, pruebas en iPhone y video demostrativo." }
+  ],
+  "modelos": [
+    { "pagina": "Deportivos", "modelo": "Low Poly JDM Sports Car (Skyline)", "autor": "Sachin H", "fuente": "BlenderKit", "licencia": "Royalty free" },
+    { "pagina": "Clásicos", "modelo": "Ford Mustang 1968 Cabrio car", "autor": "AIR3D", "fuente": "BlenderKit", "licencia": "Royalty free" },
+    { "pagina": "Carreras", "modelo": "Monoplaza de Fórmula 1", "autor": "Equipo AutoMundo AR", "fuente": "Modelado en Blender", "licencia": "Propio" },
+    { "pagina": "El futuro", "modelo": "Stylized Tesla Cybertruck", "autor": "3D Nation", "fuente": "BlenderKit", "licencia": "Royalty free" },
+    { "pagina": "Bajo el cofre", "modelo": "Motor V8 desarmable", "autor": "Equipo AutoMundo AR", "fuente": "Modelado en Blender", "licencia": "Propio" },
+    { "pagina": "Llantas", "modelo": "Kathrina Wheel 5 Spokes PL", "autor": "Pierre-Louis Baril", "fuente": "BlenderKit", "licencia": "Royalty free" },
+    { "pagina": "Frenos", "modelo": "brake caliper", "autor": "Amirreza Faraji", "fuente": "BlenderKit", "licencia": "Royalty free" },
+    { "pagina": "Suspensión", "modelo": "Shock absorber", "autor": "Joachim Bornemann", "fuente": "BlenderKit", "licencia": "Royalty free" },
+    { "pagina": "Transmisión", "modelo": "Animated planetary gears", "autor": "Hamid Bairouk", "fuente": "BlenderKit", "licencia": "Royalty free" },
+    { "pagina": "Turbo", "modelo": "Turbocompresor", "autor": "Equipo AutoMundo AR", "fuente": "Modelado en Blender", "licencia": "Propio" },
+    { "pagina": "Contraportada (secreto)", "modelo": "Copa AutoMundo", "autor": "Equipo AutoMundo AR", "fuente": "Modelado en Blender", "licencia": "Propio" }
+  ],
+  "musica": [
+    "«Ruta AutoMundo»: música de fondo original, compuesta y sintetizada por código para el proyecto (.tools/gen_musica.py)."
+  ],
+  "efectos": [
+    "Clic, deslizar, página encontrada, logro, error, claxon y motor: sintetizados por código para el proyecto (.tools/gen_audio.py)."
+  ],
+  "imagenes": [
+    "Ilustraciones, íconos, insignias y marcadores AR: dibujo vectorial original hecho por código (Arte/generar.py y Arte/revista.py)."
+  ],
+  "tipografias": [
+    "Barlow y Barlow Condensed, de Jeremy Tribby (SIL Open Font License)."
+  ],
+  "recursos": [
+    "Unity 6 (6000.5) con Universal Render Pipeline, TextMesh Pro e Input System.",
+    "Vuforia Engine 11.4 (PTC) para el reconocimiento de imágenes.",
+    "Blender 5 con el complemento BlenderKit.",
+    "Modelo base Sports Car, de Quaternius (CC0)."
+  ]
+}

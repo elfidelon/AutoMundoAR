@@ -226,58 +226,92 @@ def aplicar(r):
             s+=''.join(txt(52+col*340,238+j*23,row,16,T) for j,row in enumerate(lines_))
         s+=line(52,495,708,495,H,1.5)+txt(52,527,'TU RECORRIDO TIENE PREMIO',25,N,title=True)
         for i,(badge_name,title_) in enumerate(r['ACHIEVEMENTS']):
-            x=65+i*109;y=550
-            s+=r['asset']('insignias','ins_'+badge_name+('_gris' if badge_name=='claxon' else ''),x,y,80)+txt(x+40,y+103,title_,12.5,N,600,anchor='middle')
+            x=55+i*82;y=557;secret=badge_name in r['SECRET_HINTS']
+            s+=r['asset']('insignias','ins_'+badge_name+('_gris' if secret else ''),x,y,70)
+            s+=txt(x+35,y+90,'Secreto' if secret else title_,11.5,N,600,anchor='middle')
         s+=txt(52,677,'Coleccionista: Escanea las 10 páginas.',14,T)
         s+=txt(392,677,'Curioso: Lee la ficha de los 10 modelos.',14,T)
         s+=txt(52,700,'Universidad La Salle Bajío · Realidad Aumentada · 2026',14,GR)
         s+=txt(52,730,'EL EQUIPO EDITORIAL',20,N,title=True)+line(52,739,708,739,N,1)
-        s+=txt(52,758,'Fidel Reynoso · Pablo Luna · Carlos Reynoso',14,T)
+        s+=txt(52,758,' · '.join(member['nombre'] for member in json.loads((r['ROOT']/'Docs/creditos.json').read_text())['equipo']),14,T)
         s+=txt(732,190,'EN ESTE NÚMERO',29,N,title=True)
         for i,m in enumerate(r['META']):
-            y=209+i*50
-            s+=rect(732,y,316,46,H,2)+txt(746,y+21,m['seccion'].upper(),19,N,title=True)+txt(1034,y+29,f"{m['pagina']:02}",27,N,title=True,anchor='end')
-            s+=txt(746,y+37,'MARCADOR AR · MODELO 3D EN LA APP',9,GR,600)
-        s+=rect(732,718,316,39,N,2)+txt(746,742,'GLOSARIO 14 · CRÉDITOS 15',19,W,title=True)
+            y=209+i*40
+            s+=rect(732,y,316,37,H,2)+txt(746,y+18,m['seccion'].upper(),18,N,title=True)+txt(1034,y+27,f"{m['pagina']:02}",25,N,title=True,anchor='end')
+            s+=txt(746,y+31,'MARCADOR AR · MODELO 3D EN LA APP',8.5,GR,600)
+        for i,(label_,num) in enumerate([('Evaluación',14),('Logros y progreso',15),('Glosario',16),('Créditos',17)]):
+            y=621+i*34
+            s+=line(732,y+29,1048,y+29,H,1)+txt(746,y+22,label_,18,N,title=True)+txt(1034,y+22,f'{num:02}',23,N,title=True,anchor='end')
         s+=footer(3,'La Salle Bajío · RA · 2026')
         return page(s)
     r['intro']=intro
 
     def glosario():
-        s=header(14,'Glosario')+txt(52,147,'ENTIENDE LO QUE ESTÁS VIENDO.',61,N,title=True)
+        s=header(16,'Glosario')+txt(52,147,'ENTIENDE LO QUE ESTÁS VIENDO.',61,N,title=True)
         terms=[('POTENCIA','Rapidez con que se realiza trabajo. En las fichas se expresa en hp; no equivale por sí sola a la aceleración del auto.'),('PAR MOTOR','Efecto de giro producido por el motor. La transmisión adapta el par y la velocidad de giro que llegan a las ruedas.'),('CARGA AERODINÁMICA','Fuerza del aire que ayuda a mantener el auto contra la pista. Depende del diseño y de las condiciones de marcha.'),('CILINDRADA','Volumen total que desplazan los pistones del motor. Se suele expresar en litros o centímetros cúbicos.'),('AUTONOMÍA','Distancia que puede recorrer el vehículo con la energía disponible. Cambia con el uso y las condiciones.'),('REALIDAD AUMENTADA','Contenido digital colocado sobre la imagen del mundo real. El marcador ayuda a ubicar la representación en la página.'),('MARCADOR O IMAGE TARGET','Imagen que reconoce la aplicación. Debe conservar su forma y proporción para que el seguimiento sea consistente.'),('SEGUIMIENTO','Proceso que actualiza la posición del contenido cuando se mueve la cámara o la página. Buena luz y una hoja plana ayudan.')]
         for i,(title,copy) in enumerate(terms):
             col=i%2;row=i//2;x=52+col*510;y=210+row*126
             s+=rect(x,y,486,111,H,2)+rect(x,y,4,111,A)+txt(x+18,y+28,title,22,N,title=True)+block(x+18,y+56,copy,450,15,T,leading=19,max_lines=3)
-        s+=txt(52,744,'Vuelve a las páginas 4 a 13 y encuentra un ejemplo de cada concepto.',17,GR)
-        return page(s+footer(14,'Guarda estas palabras'))
+        s+=rect(52,720,996,36,N,2)+txt(66,744,'EASTER EGG',19,A,title=True)
+        s+=txt(177,743,'Easter egg: sorpresa escondida en un videojuego o una app; aquí hay tres.',15,W)
+        return page(s+footer(16,'Guarda estas palabras'))
 
     def creditos():
-        s=header(15,'Créditos + catálogo')+txt(52,147,'DETRÁS DE CADA PÁGINA.',63,N,title=True)
-        s+=txt(52,201,'UN PROYECTO PARA APRENDER EXPLORANDO',24,N,title=True)
-        s+=block(52,239,'AutoMundo AR · Proyecto final de Realidad Aumentada. Universidad La Salle Bajío, noviembre de 2026.',445,18,T,leading=24,max_lines=3)
-        s+=txt(52,341,'EQUIPO',16,B,700)+block(52,376,'Fidel Reynoso\nPablo Luna\nCarlos Reynoso',440,24,N,600,leading=36,max_lines=3)
-        s+=txt(52,514,'RECURSOS Y REALIZACIÓN',16,B,700)
-        s+=block(52,548,'Interfaz y diagramas originales, construidos en SVG. Tipografías Barlow y Barlow Condensed, licencia SIL Open Font License. App en Unity 6 con Vuforia Engine. Modelo base: Sports Car, de Quaternius, licencia CC0 (dominio público).',444,16,T,leading=22,max_lines=6)
-        s+=block(52,716,'Fichas e ilustraciones didácticas. No hay afiliación con marcas o equipos de automovilismo.',445,13,GR,leading=17,max_lines=2)
-        x=562;s+=txt(x,201,'CATÁLOGO DE MARCADORES',24,N,title=True)
-        for i,m in enumerate(r['META']):
-            y=226+i*43
-            s+=line(x,y+37,1048,y+37,H,1)+txt(x,y+24,f"{i+1:02}",21,N,title=True)+txt(x+45,y+23,m['seccion'],16,T,600)
-            s+=txt(1048,y+23,'AR EN APP',10,B,600,anchor='end')
-        s+=rect(x,686,486,68,H,2)+block(x+15,708,'Diez marcadores, diez modelos 3D y diez acciones. Escanea las páginas 4 a 13 con la app y consulta la ficha de cada modelo.',456,14,T,leading=18,max_lines=3)
-        return page(s+footer(15,'Equipo AutoMundo AR'))
+        # Fuente única compartida con Unity: se relee en cada generación.
+        data=json.loads((r['ROOT']/'Docs/creditos.json').read_text())
+        s=header(17,'Créditos')+txt(52,145,'DETRÁS DE CADA PÁGINA.',63,N,title=True)
+        s+=block(52,177,data['proyecto'],996,15,T,leading=19,max_lines=1)
+        s+=block(52,198,data['escuela'],996,13,GR,leading=17,max_lines=1)
+        s+=txt(52,226,'EQUIPO Y RESPONSABILIDADES',19,N,title=True)
+        team=data['equipo'];cw=(996-24*(len(team)-1))/len(team)
+        for i,member in enumerate(team):
+            x=52+i*(cw+24)
+            s+=txt(x,250,member['nombre'],19,N,600)
+            s+=block(x,272,member['responsabilidad'],cw,13.5,T,leading=17,max_lines=3)
+        s+=txt(52,327,'LOS ONCE MODELOS 3D',21,N,title=True)
+        columns=[(52,164,'PÁG. / SECCIÓN'),(216,294,'MODELO'),(510,192,'AUTOR'),(702,172,'FUENTE'),(874,174,'LICENCIA')]
+        s+=rect(52,341,996,28,N,2)
+        for x,w,label_ in columns:s+=txt(x+9,360,label_,11.5,W,600)
+        page_numbers={m['seccion']:m['pagina'] for m in r['META']}
+        page_numbers['Contraportada (secreto)']=18
+        y=369
+        for i,model in enumerate(data['modelos']):
+            section=str(model['pagina'])
+            section=f"{page_numbers[section]:02} · {section}" if section in page_numbers else section
+            values=[section,model['modelo'],model['autor'],model['fuente'],model['licencia']]
+            row_lines=max(len(r['wrap'](value,w-18,11.8)) for (_,w,_),value in zip(columns,values))
+            height=max(21,row_lines*14+6)
+            if y+height>623:raise ValueError('La tabla de créditos requiere más espacio; revisa Docs/creditos.json.')
+            s+=rect(52,y,996,height,H if i%2==0 else r['PALE'])
+            for (x,w,_),value in zip(columns,values):
+                s+=block(x+9,y+15,value,w-18,11.8,T,leading=14,max_lines=2)
+            y+=height
+        # Tres columnas con altura medida: ningún crédito se recorta ni se resume.
+        groups=[[("MÚSICA",'musica'),("EFECTOS DE SONIDO",'efectos')],[("IMÁGENES",'imagenes'),("TIPOGRAFÍAS",'tipografias')],[("RECURSOS EXTERNOS",'recursos')]]
+        top=max(618,y+19)
+        for col,sections in enumerate(groups):
+            x=52+col*340;size=13.0;leading=16
+            def required_height():
+                return sum(21+len(r['wrap'](' '.join(data[key]),316,size))*leading+12 for _,key in sections)-12-leading
+            while required_height()>755-top and size>11.8:
+                size=round(size-.2,1);leading=size+2.6
+            if required_height()>755-top:raise ValueError('Los recursos de créditos no caben: revisa Docs/creditos.json.')
+            yy=top
+            for title_,key in sections:
+                s+=txt(x,yy,title_,17,N,title=True)
+                copy=' '.join(data[key]);rows=r['wrap'](copy,316,size)
+                s+=block(x,yy+21,copy,316,size,T,leading=leading)
+                yy+=21+len(rows)*leading+12
+        return page(s+footer(17,'Equipo AutoMundo AR'))
 
     def cierre():
-        s=rect(52,52,996,746,N)+r['asset']('logo','logo_blanco',75,101,700)
-        s+=txt(80,341,'AHORA MIRA',91,W,title=True)+txt(80,435,'MÁS DE CERCA.',91,A,title=True)
-        s+=r['car']('auto_deportivo',529,312,486)
-        s+=line(80,531,1022,531,W,1)
-        s+=block(80,577,'Diseño. Historia. Energía. Mecánica.\nDiez páginas y diez experiencias AR para explorar.',900,30,W,500,leading=42,max_lines=3)
-        s+=txt(80,727,'AUTOMUNDO AR / NÚM. 1 / NOVIEMBRE 2026',17,W,600,spacing=1)
-        s+=txt(80,765,'Universidad La Salle Bajío · Realidad Aumentada',15,W)
+        s=rect(52,52,996,746,N)+r['asset']('logo','logo_blanco',75,61,490)
+        s+=txt(r['TX'],204,'AHORA MIRA',63,W,title=True)+txt(r['TX'],267,'MÁS DE CERCA.',63,A,title=True)
+        s+=r['target_on_page']('secreto',281)
+        s+=txt(r['TX'],780,'Pssst… esta página también tiene algo.',13.5,H)
+        s+=txt(1022,780,'18',19,H,title=True,anchor='end')
         return page(s)
-    r['EXTRA_PAGES']=[('14-glosario',glosario),('15-creditos',creditos),('16-contraportada',cierre)]
+    r['EXTRA_PAGES']=[('14-evaluacion',r['evaluation']),('15-logros-progreso',r['progress_page']),('16-glosario',glosario),('17-creditos',creditos),('18-contraportada',cierre)]
 
     def export_targets():
         for m,build in zip(r['META'],r['TARGET_BUILDERS']):
@@ -289,22 +323,31 @@ def aplicar(r):
             source=build();r['TARGETS'][m['nombre']]=source
             sv.write_text(r['svg'](1200,800,source))
             r['Image'].open(r['io'].BytesIO(r['render'](r['svg'](1200,800,source),1800))).convert('RGB').save(jpg,quality=92,subsampling=0,dpi=(254,254))
+        r['export_secret_target']()
     r['export_targets']=export_targets
 
     def readme():
-        rows='\n'.join(f"| {m['nombre']}.jpg | {m['pagina']} | 0.18 m | Conectado en Unity |" for m in r['META'])
-        (r['OUT']/'LEEME.md').write_text('''# AutoMundo AR · Diez experiencias AR
+        rows='\n'.join(f"| {m['nombre']}.jpg | {m['pagina']} | 0.18 m | {'Secreto · modelo copa' if m['nombre']=='secreto' else 'Tema AR'} |" for m in r['target_metadata']())
+        (r['OUT']/'LEEME.md').write_text('''# AutoMundo AR · Diez temas y tres secretos
 
-Revista completa: 16 páginas Carta horizontal, diez temas con contenido editorial,
-glosario, créditos y contraportada. Los diez temas tienen AR activa, cada uno con
-su modelo 3D y su acción. Cifras didácticas del proyecto.
+Revista completa: 18 páginas Carta horizontal, diez temas con contenido editorial,
+evaluación, logros y progreso, glosario, créditos y contraportada. Los diez temas tienen AR activa, cada uno con
+su modelo 3D y su acción. La app es para iPhone. Cifras didácticas del proyecto.
 Regenerar: `.tools/venv/bin/python Arte/revista.py`.
 Actualizar páginas sin tocar targets: `.tools/venv/bin/python Arte/revista.py --solo-revista`.
-La generación conserva los JPG y SVG de los diez marcadores usados en Unity.
+La generación conserva sin reescribir los JPG y SVG de los diez marcadores originales.
+Regenera únicamente el nuevo target secreto; su JPG mide 1200 × 800 px, RGB,
+JPEG calidad 92 sin submuestreo. Los JPG antiguos mantienen sus 1800 × 1200 px.
+Los créditos se leen de `Docs/creditos.json` en cada ejecución.
+
+Orden: 1 Portada · 2 Guía de uso · 3 Introducción + índice · 4–13 Secciones AR ·
+14 Evaluación · 15 Logros y progreso · 16 Glosario · 17 Créditos · 18 Contraportada.
 
 Imprimir al 100 %, tamaño real, sin ajustar: Carta horizontal 27.94 × 21.59 cm.
 Las imágenes de marcador miden 18 × 12 cm. Ancho en Vuforia: 0.18 m.
 PDF y PNG a 300 ppp; SVG editables. Márgenes de al menos 1.2 cm.
+La contraportada lleva el target secreto completo a 18 × 12 cm, sin sello AR.
+`targets/hoja_targets.pdf` reúne once hojas; la última es «Target secreto · contraportada».
 
 | Imagen | Página | Ancho | Estado |
 |---|---:|---:|---|
@@ -314,11 +357,29 @@ Los diez marcadores corresponden a las páginas 4 a 13. Llantas es el marcador d
 la página 9. Coleccionista: «Escanea las 10 páginas». Curioso: «Lee la ficha de los
 10 modelos».
 
+Hay ocho logros: Primera vuelta, Coleccionista, Curioso, Mecánico, Piloto y tres
+secretos. Los secretos no aumentan el requisito de diez páginas o diez fichas.
+La bitácora muestra sus insignias grises y las pistas exactas de la app:
+
+| Secreto | Pista | Activación |
+|---|---|---|
+| Claxon secreto | Hay un secreto escondido en los clásicos. | 5 toques seguidos a «Tocar claxon», pág. 5; el auto despega. |
+| Copa escondida | La última página también se mira de cerca. | Escanear la contraportada, pág. 18; aparece Copa AutoMundo y «Levantar la copa». |
+| Pintura de oro | Una vuelta sin errores brilla en dorado. | 15 de 15 en el examen; desbloquea el sexto color dorado en todos los modelos. |
+
+La guía anuncia tres easter eggs; Evaluación esconde la pista dorada junto a
+«¡Vuelta perfecta!» y el glosario explica el término. Los once créditos de modelos
+proceden de `Docs/creditos.json`, incluida la Copa AutoMundo.
+
 Acciones de las páginas 9 a 13: Girar llanta, Ver el frenado, Comprimir resorte,
 Cambiar marcha y Seguir el aire, respectivamente.
 
-Comprobar identidad de los diez JPG contra Unity desde la raíz:
-`for id in deportivo clasico f1 electrico v8 llantas frenos suspension transmision turbo; do cmp "Docs/Revista/targets/$id.jpg" "Assets/AutoMundo/ImageTargets/$id.jpg" || exit 1; done`.
+Comprobar identidad de los once JPG contra Unity desde la raíz:
+`for id in deportivo clasico f1 electrico v8 llantas frenos suspension transmision turbo secreto; do cmp "Docs/Revista/targets/$id.jpg" "Assets/AutoMundo/ImageTargets/$id.jpg" || exit 1; done`.
+
+Revisar el marcador: `.tools/venv/bin/python Arte/revisar_targets.py`.
+Resultados: `targets/revision/REPORTE.md` y `conteos.json`, con láminas en gris y ORB.
+
 
 La guía usa bocetos de UI: no son capturas de una build móvil. El reconocimiento
 físico debe probarse con cámara y hojas impresas; ORB no equivale al rating de

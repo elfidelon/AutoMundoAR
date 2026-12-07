@@ -9,6 +9,7 @@ using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 
 // Piezas para armar la interfaz. Todas las medidas son del lienzo de 1080 de ancho.
+// Barra superior de cada pantalla: regresar, título, puntos y el engrane de la Configuración.
 public static partial class ConstructorAutoMundo
 {
     private static readonly Color marino = ColorHex("0B2A5E");
@@ -17,6 +18,7 @@ public static partial class ConstructorAutoMundo
     private static readonly Color azulClaro = ColorHex("3B6DB8");
     private static readonly Color hielo = ColorHex("E8EEF8");
     private static readonly Color ambar = ColorHex("F5C211");
+    private static readonly Color oro = ColorHex("D9A21B");
     private static readonly Color rojo = ColorHex("D8352A");
     private static readonly Color verde = ColorHex("1FA971");
     private static readonly Color tinta = ColorHex("10203F");
@@ -217,10 +219,11 @@ public static partial class ConstructorAutoMundo
         return componente;
     }
 
-    private static void PastillaPuntos(Transform padre)
+    // A la izquierda del engrane: x es la distancia desde el borde derecho.
+    private static void PastillaPuntos(Transform padre, float x)
     {
         RectTransform rect = Nuevo("Puntos", padre);
-        ArribaDerecha(rect, margen, 20f, 224f, 84f);
+        ArribaDerecha(rect, x, 20f, 224f, 84f);
         Imagen(rect, "ui_pildora", ambar);
         Icono(rect, "ic_estrella", marino, 18f, 44f);
         RectTransform etiqueta = Nuevo("Etiqueta", rect);
@@ -241,9 +244,10 @@ public static partial class ConstructorAutoMundo
         UnityEventTools.AddPersistentListener(boton.onClick, navegador.Regresar);
 
         RectTransform etiqueta = Nuevo("Titulo", padre);
-        FranjaArriba(etiqueta, 192f, 300f, 10f, 104f);
-        Texto(etiqueta, titulo, titular, 64f, tintaBarra);
-        PastillaPuntos(padre);
+        FranjaArriba(etiqueta, 192f, 420f, 10f, 104f);
+        Ajustar(Texto(etiqueta, titulo, titular, 64f, tintaBarra), 40f);
+        BotonAjustes(padre, oscuro);
+        PastillaPuntos(padre, margen + 124f);
     }
 
     private static RectTransform Area(Transform padre)

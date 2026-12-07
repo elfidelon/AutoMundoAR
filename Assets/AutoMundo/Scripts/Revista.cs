@@ -1,7 +1,10 @@
 // Contenido de la revista: las 10 páginas con target, su modelo y las 15 preguntas del examen.
+// Después de las diez va el modelo secreto: la copa de la contraportada (easter egg), que no cuenta como página.
 public static class Revista
 {
     public const int TotalTargets = 10;
+    public const int ModeloSecreto = TotalTargets;
+    public const string TargetSecreto = "secreto";
     public const int MinimoAprobar = 12;
     public const int PuntosTarget = 20;
     public const int PuntosInteraccion = 10;
@@ -111,44 +114,79 @@ public static class Revista
             texto = "Los gases de escape giran la turbina y, por el mismo eje, el compresor mete más aire al motor.",
             datos = new[] { new Dato("2", "circuitos"), new Dato("1.0", "bar de presión"), new Dato("150k", "rpm del eje") }
         },
+        new Modelo
+        {
+            id = "copa", nombre = "Copa AutoMundo", pagina = "Contraportada (secreta)", datoCorto = "Secreto", accion = "Levantar la copa",
+            texto = "¡La encontraste! La contraportada también era un marcador. Esta copa es para quien mira la revista más de cerca.",
+            datos = new[] { new Dato("18", "página"), new Dato("3", "secretos en total"), new Dato("16", "cm de alto") }
+        },
     };
 
     private const string opcionMultiple = "Opción múltiple";
     private const string tocaPieza = "Toca la pieza";
     private const string escaneaPagina = "Escanea la página";
 
-    // Se mezclan los tres tipos y los modelos para que el examen recorra toda la revista.
+    // Al menos una pregunta por cada una de las diez secciones de la revista; se mezclan los tres tipos.
     public static readonly Pregunta[] Preguntas =
     {
         new Pregunta { tipo = opcionMultiple, modelo = 1, correcta = 1, texto = "¿En qué década salió este auto?", explicacion = "Este clásico es de los años 60.",
             opciones = new[] { "Años 40", "Años 60", "Años 80" } },
         new Pregunta { tipo = escaneaPagina, modelo = SinPista, correcta = 1, texto = "Escanea el auto que no usa gasolina", explicacion = "El eléctrico funciona con batería.",
             opciones = new[] { "Deportivo", "Eléctrico", "Clásico" } },
-        new Pregunta { tipo = tocaPieza, modelo = 4, correcta = 1, texto = "Toca el pistón del motor", explicacion = "El pistón sube y baja en el cilindro.",
+        new Pregunta { tipo = tocaPieza, modelo = 4, correcta = 1, texto = "Toca el pistón del motor", explicacion = "El pistón sube y baja dentro del cilindro.",
             opciones = new[] { "Biela", "Pistón", "Válvula" } },
         new Pregunta { tipo = opcionMultiple, modelo = 0, correcta = 0, texto = "¿En cuánto tiempo acelera este auto de 0 a 100 km/h?", explicacion = "El deportivo llega de 0 a 100 km/h en 3.8 s.",
             opciones = new[] { "3.8 s", "9.5 s", "15 s" } },
-        new Pregunta { tipo = tocaPieza, modelo = 4, correcta = 0, texto = "Toca la pieza que une el pistón con el cigüeñal", explicacion = "La biela une el pistón con el cigüeñal.",
-            opciones = new[] { "Biela", "Bujía", "Válvula" } },
-        new Pregunta { tipo = opcionMultiple, modelo = 2, correcta = 0, texto = "¿Para qué sirve el alerón de este auto?", explicacion = "El alerón lo empuja contra la pista.",
+        new Pregunta { tipo = opcionMultiple, modelo = 6, correcta = 0, texto = "¿En qué convierte el freno el movimiento del auto?", explicacion = "La pinza aprieta las pastillas contra el disco y el movimiento se vuelve calor.",
+            opciones = new[] { "En calor", "En gasolina", "En aire" } },
+        new Pregunta { tipo = opcionMultiple, modelo = 2, correcta = 0, texto = "¿Para qué sirve el alerón de este auto?", explicacion = "El alerón lo empuja contra la pista: a más velocidad, más agarre.",
             opciones = new[] { "Empujarlo contra la pista", "Enfriar el motor", "Frenar las llantas" } },
+        new Pregunta { tipo = opcionMultiple, modelo = 7, correcta = 1, texto = "¿Qué pieza frena el rebote del resorte?", explicacion = "El amortiguador frena el rebote para que la llanta no despegue del piso.",
+            opciones = new[] { "El rin", "El amortiguador", "El turbo" } },
         new Pregunta { tipo = escaneaPagina, modelo = SinPista, correcta = 2, texto = "Escanea el auto de faros redondos y mucho cromo", explicacion = "El clásico de los años 60 lleva cromo y faros redondos.",
             opciones = new[] { "Eléctrico", "Fórmula 1", "Clásico" } },
-        new Pregunta { tipo = escaneaPagina, modelo = SinPista, correcta = 2, texto = "Escanea el auto más rápido de la revista", explicacion = "El Fórmula 1 llega a 350 km/h.",
-            opciones = new[] { "Clásico", "Deportivo", "Fórmula 1" } },
         new Pregunta { tipo = tocaPieza, modelo = 4, correcta = 0, texto = "Toca la pieza que da la chispa al motor", explicacion = "La bujía da la chispa que enciende la mezcla.",
             opciones = new[] { "Bujía", "Cárter", "Biela" } },
-        new Pregunta { tipo = opcionMultiple, modelo = 4, correcta = 1, texto = "¿Cuántos cilindros tiene un motor V8?", explicacion = "V8 significa ocho cilindros en V.",
+        new Pregunta { tipo = opcionMultiple, modelo = 8, correcta = 0, texto = "¿En qué marcha tiene más fuerza el auto?", explicacion = "Primera da más fuerza; tercera, más velocidad.",
+            opciones = new[] { "Primera", "Segunda", "Tercera" } },
+        new Pregunta { tipo = escaneaPagina, modelo = SinPista, correcta = 2, texto = "Escanea el auto más rápido de la revista", explicacion = "El Fórmula 1 llega a 350 km/h.",
+            opciones = new[] { "Clásico", "Deportivo", "Fórmula 1" } },
+        new Pregunta { tipo = opcionMultiple, modelo = 4, correcta = 1, texto = "¿Cuántos cilindros tiene un motor V8?", explicacion = "V8 significa ocho cilindros acomodados en V.",
             opciones = new[] { "6", "8", "12" } },
-        new Pregunta { tipo = opcionMultiple, modelo = 3, correcta = 1, texto = "¿Cuántos kilómetros recorre este auto con una carga?", explicacion = "El eléctrico recorre 500 km con la batería llena.",
-            opciones = new[] { "50 km", "500 km", "5000 km" } },
-        new Pregunta { tipo = tocaPieza, modelo = 4, correcta = 2, texto = "Toca la pieza que guarda el aceite del motor", explicacion = "El cárter va abajo y guarda el aceite.",
-            opciones = new[] { "Válvula", "Pistón", "Cárter" } },
+        new Pregunta { tipo = opcionMultiple, modelo = 9, correcta = 0, texto = "¿Qué hace girar la turbina del turbo?", explicacion = "Los gases de escape giran la turbina y el compresor mete más aire al motor.",
+            opciones = new[] { "Los gases de escape", "La batería", "El volante" } },
         new Pregunta { tipo = opcionMultiple, modelo = 3, correcta = 0, texto = "¿Dónde va la batería de este auto?", explicacion = "La batería va en el piso del auto.",
             opciones = new[] { "En el piso", "En el cofre", "En el techo" } },
-        new Pregunta { tipo = opcionMultiple, modelo = 2, correcta = 1, texto = "¿Cuántos caballos de fuerza tiene este auto?", explicacion = "El Fórmula 1 de la revista tiene 1000 hp.",
-            opciones = new[] { "180 hp", "1000 hp", "450 hp" } },
         new Pregunta { tipo = opcionMultiple, modelo = 5, correcta = 2, texto = "¿Cuál es la única parte del auto que toca el piso?", explicacion = "La llanta es el único punto de contacto con el piso.",
             opciones = new[] { "El alerón", "El cofre", "La llanta" } },
     };
+
+    public struct Retroalimentacion
+    {
+        public string titular;
+        public string mensaje;
+    }
+
+    // Mensaje según la cantidad de aciertos (la misma tabla está en la página de Evaluación de la revista).
+    public static Retroalimentacion Calificar(int aciertos)
+    {
+        int total = Preguntas.Length;
+        if (aciertos >= total)
+        {
+            return new Retroalimentacion { titular = "¡VUELTA PERFECTA!", mensaje = "no fallaste ni una. Conoces la revista de pe a pa." };
+        }
+        if (aciertos >= MinimoAprobar)
+        {
+            return new Retroalimentacion { titular = "¡A TODA MÁQUINA!", mensaje = "aprobaste. Ya sabes lo que mueve a un auto." };
+        }
+        if (aciertos >= 9)
+        {
+            return new Retroalimentacion { titular = "TE FALTÓ POCO", mensaje = "repasa las explicaciones y vuelve a intentarlo." };
+        }
+        if (aciertos >= 5)
+        {
+            return new Retroalimentacion { titular = "SIGUE PRACTICANDO", mensaje = "escanea las páginas y lee las fichas antes del siguiente intento." };
+        }
+        return new Retroalimentacion { titular = "VUELVE A LA REVISTA", mensaje = "lee las secciones con calma y prueba cada modelo en AR." };
+    }
 }

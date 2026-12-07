@@ -1,3 +1,5 @@
+using System.IO;
+using Newtonsoft.Json.Linq;
 using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
@@ -5,12 +7,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 
-// Paneles del segundo avance: bienvenida con nombre, cómo usar, configuración y créditos.
+// Paneles: bienvenida con nombre, cómo usar y créditos (desde Docs/creditos.json).
 public static partial class ConstructorAutoMundo
 {
-    private const string lorem = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.";
-    private const string loremCorto = "Lorem ipsum dolor sit amet, consectetur.";
-
     // ---------- Bienvenida ----------
 
     private static void ConstruirBienvenida(PantallaBienvenida pantalla, Pantalla menu)
@@ -30,9 +29,7 @@ public static partial class ConstructorAutoMundo
         Arriba(logo, margen, 40f, 520f, AltoDe("logo_blanco", 520f));
         Imagen(logo, "logo_blanco", Color.white);
 
-        RectTransform cortes = Nuevo("Cortes", area);
-        ArribaDerecha(cortes, margen, 48f, 180f, 96f);
-        Imagen(cortes, "ui_cortes", ambar);
+        BotonAjustes(area, true);
 
         RectTransform titulo = Nuevo("Titulo", area);
         FranjaArriba(titulo, margen, margen, 230f, 240f);
@@ -84,16 +81,16 @@ public static partial class ConstructorAutoMundo
         Ajustar(Texto(titulo, "CÓMO USAR LA APP", titular, 86f, marino), 56f);
         RectTransform entrada = Fila(contenido, "Entrada", 120f);
         ConNombre(Texto(entrada, "", regular, 40f, gris, TextAlignmentOptions.TopLeft),
-            "{nombre}, en cinco pasos estás jugando con tu revista.");
+            "{nombre}, en cinco pasos estás jugando con tu revista. Todo se hace con botones.");
 
-        string[] titulos = { "Abre la cámara", "Apunta a una página", "Juega con el modelo", "Gana puntos", "Haz el Examen AR" };
+        string[] titulos = { "Escanea la revista", "Explora con botones", "Gana puntos y logros", "Haz el examen", "Ajusta el sonido" };
         string[] textos =
         {
-            "En el menú toca Escanear revista.",
-            "Busca las imágenes con el sello AR. Página plana, buena luz y a 20 o 40 cm.",
-            "R rota, Z hace zoom, C cambia el color y S prende el sonido. Cada modelo tiene un botón especial.",
-            "+" + Revista.PuntosTarget + " por cada página nueva y +" + Revista.PuntosInteraccion + " por cada interacción nueva. Desbloquea los " + Logros.Todos.Length + " logros.",
-            Revista.Preguntas.Length + " preguntas que se responden con la revista. Con " + Revista.MinimoAprobar + "/" + Revista.Preguntas.Length + " ganas el logro Piloto.",
+            "Toca Escanear revista y apunta a una página con el sello AR: plana, con buena luz y a 20 o 40 cm.",
+            "Rotar, Zoom, Color y Sonido. El botón grande hace la acción de cada modelo y la (i) abre su ficha.",
+            "+" + Revista.PuntosTarget + " por página nueva y +" + Revista.PuntosInteraccion + " por interacción nueva. Desbloquea los " + Logros.Todos.Length + " logros.",
+            Revista.Preguntas.Length + " preguntas sobre la revista. Con " + Revista.MinimoAprobar + "/" + Revista.Preguntas.Length + " apruebas y ganas el logro Piloto.",
+            "El engrane de arriba abre la Configuración: volumen de la música y de los efectos.",
         };
         for (int i = 0; i < titulos.Length; i++)
         {
@@ -126,86 +123,23 @@ public static partial class ConstructorAutoMundo
         FranjaArriba(textoNota, 40f, 40f, 96f, 96f);
         Texto(textoNota, "En la cámara toca Simular página para ver los modelos.", regular, 36f, tinta, TextAlignmentOptions.TopLeft);
 
+        // Los easter eggs: solo se dice que existen; las pistas están en la revista y en Logros.
+        Fila(contenido, "Separacion", 32f);
+        RectTransform secretos = Fila(contenido, "Secretos", 210f);
+        Imagen(secretos, "ui_r40", nocturno);
+        RectTransform tituloSecretos = Nuevo("Titulo", secretos);
+        FranjaArriba(tituloSecretos, 40f, 40f, 32f, 56f);
+        Texto(tituloSecretos, Logros.TotalSecretos + " secretos escondidos", fuerte, 42f, ambar);
+        RectTransform textoSecretos = Nuevo("Texto", secretos);
+        FranjaArriba(textoSecretos, 40f, 40f, 96f, 96f);
+        Texto(textoSecretos, "La revista esconde " + Logros.TotalSecretos + " easter eggs. Busca las pistas en sus páginas y en Logros.",
+            regular, 36f, Color.white, TextAlignmentOptions.TopLeft);
+
         Fila(contenido, "Separacion", 32f);
         RectTransform filaBoton = Fila(contenido, "Escanear", 176f);
         Button escanear = BotonGrande(filaBoton, "Boton", "Escanear revista", "ic_escanear", Estilo.Principal);
         Estirar((RectTransform)escanear.transform);
         Ir(escanear, camara);
-    }
-
-    // ---------- Configuración ----------
-
-    private static void ConstruirConfiguracion(PantallaConfiguracion pantalla)
-    {
-        Transform raizPantalla = pantalla.transform;
-        RectTransform fondo = Nuevo("Fondo", raizPantalla);
-        Estirar(fondo);
-        Plano(fondo, Color.white);
-
-        RectTransform area = Area(raizPantalla);
-        BarraSuperior(area, "Configuración", false);
-
-        RectTransform titulo = Nuevo("Titulo", area);
-        FranjaArriba(titulo, margen, margen, 134f, 110f);
-        Texto(titulo, "TU APP, A TU MODO", titular, 86f, marino);
-
-        RectTransform subtitulo = Nuevo("Subtitulo", area);
-        FranjaArriba(subtitulo, margen, margen, 240f, 56f);
-        ConNombre(Texto(subtitulo, "", regular, 40f, gris), "Hola, {nombre}. Aquí ajustas la app.");
-
-        // Nombre.
-        RectTransform tarjetaNombre = Nuevo("TarjetaNombre", area);
-        FranjaArriba(tarjetaNombre, margen, margen, 336f, 340f);
-        Imagen(tarjetaNombre, "ui_r40", hielo);
-        RectTransform etiquetaNombre = Nuevo("Etiqueta", tarjetaNombre);
-        FranjaArriba(etiquetaNombre, 40f, 40f, 36f, 48f);
-        Texto(etiquetaNombre, "TU NOMBRE", fuerte, 34f, gris);
-        TMP_InputField campo = CampoTexto(tarjetaNombre, "CampoNombre", "Escribe tu nombre", Color.white);
-        FranjaArriba((RectTransform)campo.transform, 32f, 32f, 100f, 152f);
-        RectTransform ayuda = Nuevo("Ayuda", tarjetaNombre);
-        FranjaArriba(ayuda, 40f, 40f, 268f, 48f);
-        var textoAyuda = Texto(ayuda, "Así te saludamos en la app.", regular, 34f, gris);
-
-        // Sonido: toda la tarjeta funciona como interruptor.
-        RectTransform tarjetaSonido = Nuevo("TarjetaSonido", area);
-        FranjaArriba(tarjetaSonido, margen, margen, 708f, 200f);
-        Button botonSonido = Boton(tarjetaSonido, Imagen(tarjetaSonido, "ui_r40", hielo));
-        Icono(tarjetaSonido, "ic_sonido", marino, 40f, 72f);
-        RectTransform nombreSonido = Nuevo("Nombre", tarjetaSonido);
-        FranjaArriba(nombreSonido, 144f, 260f, 40f, 64f);
-        Texto(nombreSonido, "Sonido", fuerte, 46f, marino);
-        RectTransform estado = Nuevo("Estado", tarjetaSonido);
-        FranjaArriba(estado, 144f, 260f, 106f, 52f);
-        var textoEstado = Texto(estado, "Activado", regular, 36f, gris);
-        RectTransform interruptor = Nuevo("Interruptor", tarjetaSonido);
-        Colocar(interruptor, new Vector2(1f, 0.5f), new Vector2(-40f, 0f), new Vector2(184f, 96f));
-        Image fondoInterruptor = Imagen(interruptor, "ui_pildora", verde);
-        RectTransform perilla = Nuevo("Perilla", interruptor);
-        Centro(perilla, 44f, 0f, 80f, 80f);
-        Imagen(perilla, "ui_circulo", Color.white);
-
-        // Reiniciar progreso.
-        Button reiniciar = BotonGrande(area, "Reiniciar", "Reiniciar progreso", "ic_reiniciar", Estilo.Contorno);
-        FranjaArriba((RectTransform)reiniciar.transform, margen, margen, 940f, 152f);
-        RectTransform nota = Nuevo("NotaReiniciar", area);
-        FranjaArriba(nota, margen, margen, 1108f, 100f);
-        Texto(nota, "Borra puntos, páginas e insignias. Tu nombre y el sonido se quedan.", regular, 34f, gris, TextAlignmentOptions.TopLeft);
-
-        RectTransform version = Nuevo("Version", area);
-        FranjaAbajo(version, margen, margen, 40f, 50f);
-        var textoVersion = Texto(version, "AutoMundo AR", regular, 32f, gris, TextAlignmentOptions.Center);
-
-        UnityEventTools.AddPersistentListener(campo.onEndEdit, pantalla.GuardarNombre);
-        UnityEventTools.AddPersistentListener(botonSonido.onClick, pantalla.AlternarSonido);
-        UnityEventTools.AddPersistentListener(reiniciar.onClick, pantalla.Reiniciar);
-
-        Asignar(pantalla, "campoNombre", campo);
-        Asignar(pantalla, "ayudaNombre", textoAyuda);
-        Asignar(pantalla, "fondoInterruptor", fondoInterruptor);
-        Asignar(pantalla, "perilla", perilla);
-        Asignar(pantalla, "estadoSonido", textoEstado);
-        Asignar(pantalla, "etiquetaReiniciar", reiniciar.transform.Find("Etiqueta").GetComponent<TMP_Text>());
-        Asignar(pantalla, "version", textoVersion);
     }
 
     // ---------- Créditos ----------
@@ -239,44 +173,72 @@ public static partial class ConstructorAutoMundo
         FranjaArriba(escuela, 40f, 40f, 240f, 52f);
         Texto(escuela, "Universidad La Salle Bajío  ·  2026", regular, 36f, hielo);
 
+        JObject datos = LeerCreditos();
         Fila(contenido, "Separacion", 24f);
-        Encabezado(contenido, "EQUIPO");
-        string[] integrantes = { "Fidel Reynoso", "Pablo Luna", "Carlos Reynoso" };
-        string[] iniciales = { "FR", "PL", "CR" };
-        for (int i = 0; i < integrantes.Length; i++)
+        Encabezado(contenido, "EQUIPO Y RESPONSABILIDADES");
+        int n = 0;
+        foreach (JToken integrante in datos["equipo"])
         {
-            RectTransform fila = Fila(contenido, "Integrante" + (i + 1), 180f);
+            n++;
+            RectTransform fila = Fila(contenido, "Integrante" + n, 220f);
             RectTransform circulo = Nuevo("Iniciales", fila);
-            Colocar(circulo, new Vector2(0f, 0.5f), Vector2.zero, Vector2.one * 112f);
+            Colocar(circulo, new Vector2(0f, 1f), new Vector2(0f, -28f), Vector2.one * 112f);
             Imagen(circulo, "ui_circulo", ambar);
             RectTransform letras = Nuevo("Etiqueta", circulo);
             Estirar(letras);
-            Texto(letras, iniciales[i], titular, 52f, nocturno, TextAlignmentOptions.Center);
+            Texto(letras, (string)integrante["iniciales"], titular, 52f, nocturno, TextAlignmentOptions.Center);
 
             RectTransform nombre = Nuevo("Nombre", fila);
-            FranjaArriba(nombre, 148f, 0f, 30f, 66f);
-            Texto(nombre, integrantes[i], titular, 58f, marino);
+            FranjaArriba(nombre, 148f, 0f, 24f, 66f);
+            Texto(nombre, (string)integrante["nombre"], titular, 58f, marino);
             RectTransform rol = Nuevo("Rol", fila);
-            FranjaArriba(rol, 148f, 0f, 100f, 50f);
-            Texto(rol, loremCorto, regular, 34f, gris);
+            FranjaArriba(rol, 148f, 0f, 94f, 110f);
+            Texto(rol, (string)integrante["responsabilidad"], regular, 34f, gris, TextAlignmentOptions.TopLeft);
             RectTransform regla = Nuevo("Regla", fila);
             FranjaAbajo(regla, 148f, 0f, 0f, 2f);
             Plano(regla, linea);
         }
 
         Fila(contenido, "Separacion", 24f);
-        Encabezado(contenido, "AGRADECIMIENTOS");
-        RectTransform agradecimientos = Fila(contenido, "Agradecimientos", 260f);
-        Texto(agradecimientos, lorem, regular, 38f, tinta, TextAlignmentOptions.TopLeft);
+        Encabezado(contenido, "MODELOS 3D");
+        foreach (JToken modelo in datos["modelos"])
+        {
+            Parrafo(contenido, (string)modelo["pagina"] + "  ·  " + (string)modelo["modelo"] +
+                "\n<size=32><color=#5B6B88>" + (string)modelo["autor"] + "  ·  " + (string)modelo["fuente"] + "  ·  " + (string)modelo["licencia"] + "</color></size>",
+                fuerte, 38f, marino);
+        }
 
-        Encabezado(contenido, "RECURSOS");
-        RectTransform recursos = Fila(contenido, "Recursos", 200f);
-        Texto(recursos, "Modelo 3D: Sports Car, de Quaternius (CC0).\nTipografía: Barlow, de Jeremy Tran (SIL OFL).\nRealidad aumentada: Vuforia Engine.",
-            regular, 36f, tinta, TextAlignmentOptions.TopLeft);
+        string[] secciones = { "musica", "efectos", "imagenes", "tipografias", "recursos" };
+        string[] encabezados = { "MÚSICA", "EFECTOS DE SONIDO", "IMÁGENES", "TIPOGRAFÍAS", "RECURSOS EXTERNOS" };
+        for (int i = 0; i < secciones.Length; i++)
+        {
+            Fila(contenido, "Separacion", 24f);
+            Encabezado(contenido, encabezados[i]);
+            foreach (JToken renglon in datos[secciones[i]])
+            {
+                Parrafo(contenido, (string)renglon, regular, 36f, tinta);
+            }
+        }
 
-        Fila(contenido, "Separacion", 24f);
+        Fila(contenido, "Separacion", 40f);
         RectTransform gracias = Fila(contenido, "Gracias", 100f);
         Ajustar(ConNombre(Texto(gracias, "", titular, 60f, azul, TextAlignmentOptions.Center), "¡GRACIAS POR LEER, {NOMBRE}!"), 40f);
+    }
+
+    // Docs/creditos.json: la misma fuente que usa la revista impresa.
+    private static JObject LeerCreditos()
+    {
+        string ruta = Path.Combine(Path.GetDirectoryName(Application.dataPath), "Docs", "creditos.json");
+        return JObject.Parse(File.ReadAllText(ruta));
+    }
+
+    // Texto de alto variable dentro de una lista: el alto lo da el propio texto.
+    private static void Parrafo(Transform contenido, string texto, TMP_FontAsset fuente, float tamano, Color color)
+    {
+        RectTransform rect = Nuevo("Parrafo", contenido);
+        var elemento = Texto(rect, texto, fuente, tamano, color, TextAlignmentOptions.TopLeft);
+        elemento.richText = true;
+        elemento.margin = new Vector4(0f, 6f, 0f, 18f);
     }
 
     // ---------- Piezas ----------
@@ -371,7 +333,8 @@ public static partial class ConstructorAutoMundo
         campo.caretColor = azul;
         campo.caretWidth = 4;
         campo.selectionColor = Alfa(azulClaro, 0.35f);
-        campo.shouldHideMobileInput = false;
+        // En iPhone el teclado escribe directo en el campo, sin la barra de texto extra encima.
+        campo.shouldHideMobileInput = true;
         Estirar((RectTransform)campo.textViewport, 128f, 40f);
 
         var texto = (TextMeshProUGUI)campo.textComponent;

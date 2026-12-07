@@ -10,13 +10,12 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.Rendering;
 using Vuforia;
 
-// Genera la escena de AutoMundo AR: Tools > AutoMundo AR.
+// Genera las escenas de AutoMundo AR: Tools > AutoMundo AR. Las escenas se arman en ConstructorAutoMundo.Escenas.cs.
 public static partial class ConstructorAutoMundo
 {
     private const string raiz = "Assets/AutoMundo/";
-    private const string rutaEscena = raiz + "Escenas/AutoMundoAR.unity";
     private const string identificador = "com.lasallebajio.automundoar";
-    private const string glifos = " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:;!¡?¿()/+-·…%'\"ÁÉÍÓÚÜÑáéíóúüñ";
+    private const string glifos = " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:;!¡?¿()/+-·…%'\"ÁÉÍÓÚÜÑáéíóúüñ«»–";
     private const float largoModelo = 0.16f;
     private const float giroModelo = -125f;
 
@@ -33,74 +32,6 @@ public static partial class ConstructorAutoMundo
         {
             CrearFuente(fuente);
         }
-        AssetDatabase.SaveAssets();
-    }
-
-    [MenuItem("Tools/AutoMundo AR/2. Construir escena")]
-    public static void Construir()
-    {
-        CargarRecursos();
-        if (!AssetDatabase.IsValidFolder(raiz + "Materiales"))
-        {
-            AssetDatabase.CreateFolder(raiz.TrimEnd('/'), "Materiales");
-        }
-        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        RenderSettings.ambientMode = AmbientMode.Flat;
-        RenderSettings.ambientLight = new Color(0.62f, 0.64f, 0.72f);
-        RenderSettings.skybox = null;
-
-        var luz = new GameObject("Luz Direccional").AddComponent<Light>();
-        luz.type = LightType.Directional;
-        luz.intensity = 1.3f;
-        luz.shadows = LightShadows.Soft;
-        luz.transform.rotation = Quaternion.Euler(55f, -30f, 0f);
-
-        Selection.activeObject = null;
-        EditorApplication.ExecuteMenuItem("GameObject/Vuforia Engine/AR Camera");
-        var targets = new ImageTargetBehaviour[Revista.TotalTargets];
-        var manejadores = new DefaultObserverEventHandler[Revista.TotalTargets];
-        for (int i = 0; i < targets.Length; i++)
-        {
-            targets[i] = CrearTarget(Revista.Modelos[i].id, i);
-            manejadores[i] = targets[i].GetComponent<DefaultObserverEventHandler>();
-        }
-
-        Camera camaraAR = Object.FindAnyObjectByType<VuforiaBehaviour>().GetComponent<Camera>();
-        camaraAR.backgroundColor = nocturno;
-        camaraAR.clearFlags = CameraClearFlags.SolidColor;
-
-        // Un solo modelo AR: la pantalla de cámara lo pasa a la página que se detecte.
-        ControladorModelo modeloTarget = CrearModelo("Modelo", targets[0].transform);
-        ControladorModelo modeloSimulado = CrearModelo("ModeloSimulado", camaraAR.transform);
-        modeloSimulado.transform.localPosition = new Vector3(0f, 0.01f, 0.6f);
-        modeloSimulado.transform.localRotation = Quaternion.Euler(-16f, 0f, 0f);
-        modeloSimulado.gameObject.SetActive(false);
-
-        GameObject escenario = CrearEscenario(out ControladorModelo modeloVisor);
-
-        var objetoApp = new GameObject("ControladorApp");
-        navegador = objetoApp.AddComponent<Navegador>();
-        var fuenteAudio = objetoApp.AddComponent<AudioSource>();
-        fuenteAudio.playOnAwake = false;
-        fuenteAudio.spatialBlend = 0f;
-        var sonidos = objetoApp.AddComponent<Sonidos>();
-        Asignar(sonidos, "clic", Cargar<AudioClip>("Audio/clic.wav"));
-        Asignar(sonidos, "deslizar", Cargar<AudioClip>("Audio/deslizar.wav"));
-        Asignar(sonidos, "encontrado", Cargar<AudioClip>("Audio/encontrado.wav"));
-        Asignar(sonidos, "logro", Cargar<AudioClip>("Audio/logro.wav"));
-        Asignar(sonidos, "error", Cargar<AudioClip>("Audio/error.wav"));
-        Asignar(sonidos, "claxon", Cargar<AudioClip>("Audio/claxon.wav"));
-        if (Object.FindAnyObjectByType<AudioListener>() == null)
-        {
-            objetoApp.AddComponent<AudioListener>();
-        }
-
-        new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
-
-        ConstruirUI(modeloTarget, modeloSimulado, modeloVisor, escenario, manejadores);
-
-        EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), rutaEscena);
-        EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(rutaEscena, true) };
         AssetDatabase.SaveAssets();
     }
 
@@ -150,6 +81,16 @@ public static partial class ConstructorAutoMundo
             importador.SaveAndReimport();
         }
 
+        // Música: Vorbis en mono y en streaming para no ocupar memoria; los efectos se quedan cortos y descomprimidos.
+        var musica = (AudioImporter)AssetImporter.GetAtPath(raiz + "Audio/musica.wav");
+        musica.forceToMono = true;
+        var ajustesMusica = musica.defaultSampleSettings;
+        ajustesMusica.loadType = AudioClipLoadType.Streaming;
+        ajustesMusica.compressionFormat = AudioCompressionFormat.Vorbis;
+        ajustesMusica.quality = 0.6f;
+        musica.defaultSampleSettings = ajustesMusica;
+        musica.SaveAndReimport();
+
         var modelo = (ModelImporter)AssetImporter.GetAtPath(raiz + "Modelo/Carro.fbx");
         modelo.animationType = ModelImporterAnimationType.None;
         modelo.importAnimation = false;
@@ -160,13 +101,13 @@ public static partial class ConstructorAutoMundo
     {
         PlayerSettings.companyName = "La Salle Bajio";
         PlayerSettings.productName = "AutoMundo AR";
-        PlayerSettings.bundleVersion = "0.2";
+        PlayerSettings.bundleVersion = "1.0";
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
         PlayerSettings.SplashScreen.show = false;
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, identificador);
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29; // Vuforia 11 pide Android 10 o más.
         PlayerSettings.Android.renderOutsideSafeArea = true;
         PlayerSettings.Android.startInFullscreen = true;
         PlayerSettings.Android.applicationEntry = AndroidApplicationEntry.Activity;
@@ -177,12 +118,17 @@ public static partial class ConstructorAutoMundo
         // iOS: mismo identificador, vertical y con el permiso de cámara que pide Vuforia.
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, identificador);
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
-        PlayerSettings.iOS.buildNumber = "2";
+        PlayerSettings.iOS.buildNumber = "4";
+        PlayerSettings.Android.bundleVersionCode = 4;
         PlayerSettings.iOS.targetOSVersionString = "15.0";
         PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad;
         PlayerSettings.iOS.requiresFullScreen = true;
         PlayerSettings.iOS.cameraUsageDescription = "AutoMundo AR usa la cámara para mostrar los autos sobre las páginas de la revista.";
         PlayerSettings.iOS.appleEnableAutomaticSigning = true;
+        PlayerSettings.iOS.appleDeveloperTeamID = "4XW6Y82422";
+        PlayerSettings.statusBarHidden = true;
+        PlayerSettings.SplashScreen.backgroundColor = nocturno;
+        // La pantalla de arranque del iPhone (marino con logo) la pone PantallaArranqueIos después del build.
     }
 
     // Para regenerar sin abrir el editor:

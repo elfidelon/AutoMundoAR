@@ -4,6 +4,8 @@ using Vuforia;
 using Image = UnityEngine.UI.Image;
 
 // Cámara AR. Busca páginas de la revista y, al encontrar una, muestra el modelo con sus controles.
+// Aquí viven dos de los tres easter eggs: el claxon secreto del clásico y la copa de la contraportada
+// (un undécimo marcador sin sello AR). El tercero, la pintura de oro, se gana en PantallaResultado.
 public class PantallaCamara : Pantalla
 {
     private const string mensajeBuscar = "Apunta a una página\nde la revista";
@@ -118,10 +120,18 @@ public class PantallaCamara : Pantalla
             Sonidos.Instancia.Claxon();
             if (ClaxonSecreto())
             {
+                // Easter egg encontrado: el clásico despega, suena el logro, vibra y se avisa.
                 controles.Modelo.Despegar();
+                Sonidos.Instancia.Logro();
+                Sonidos.Vibrar();
+                AvisoPuntos.Instancia.Mostrar("¡Easter egg! Encontraste el claxon secreto");
                 Logros.Desbloquear(Logros.Claxon);
                 return;
             }
+        }
+        else if (modeloActual == Revista.ModeloSecreto)
+        {
+            Sonidos.Instancia.Logro();
         }
         controles.Modelo.Accion();
         if (modeloActual == indiceMotor)
@@ -185,6 +195,14 @@ public class PantallaCamara : Pantalla
         if (Progreso.Coleccionista)
         {
             Logros.Desbloquear(Logros.Coleccionista);
+        }
+        if (modelo == Revista.ModeloSecreto && !Logros.Tiene(Logros.Copa))
+        {
+            // Easter egg: la contraportada también era un marcador.
+            Sonidos.Instancia.Logro();
+            Sonidos.Vibrar();
+            AvisoPuntos.Instancia.Mostrar("¡Easter egg! Encontraste la página secreta");
+            Logros.Desbloquear(Logros.Copa);
         }
     }
 

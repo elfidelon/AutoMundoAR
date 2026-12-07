@@ -127,13 +127,20 @@ public class ControladorModelo : MonoBehaviour
         nodoEscala.localScale = Vector3.one * Zoom;
     }
 
-    public void Pintar(Color color)
+    // El oro (easter egg del examen) brilla como metal; los demás colores dejan el acabado del material.
+    public void Pintar(Color color, bool metalico = false)
     {
         if (propiedades == null)
         {
             propiedades = new MaterialPropertyBlock();
         }
+        propiedades.Clear();
         propiedades.SetColor("_BaseColor", color);
+        if (metalico)
+        {
+            propiedades.SetFloat("_Metallic", 0.55f);
+            propiedades.SetFloat("_Smoothness", 0.75f);
+        }
         foreach (Renderer pieza in carroceria)
         {
             // Conserva vidrio, llantas y cromos cuando una malla tiene varios materiales.
@@ -160,6 +167,7 @@ public class ControladorModelo : MonoBehaviour
         }
         else
         {
+            motor.volume = Usuario.VolumenEfectos;
             motor.Play();
         }
     }

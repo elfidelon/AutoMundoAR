@@ -68,5 +68,12 @@
     "pagina": 13,
     "ancho_m": 0.18,
     "activo": true
+  },
+  {
+    "nombre": "secreto",
+    "modelo": "copa",
+    "pagina": 18,
+    "ancho_m": 0.18,
+    "activo": true
   }
 ]

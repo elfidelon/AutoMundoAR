@@ -19,7 +19,13 @@ PW=1100; PH=850; TW=1200; TH=800  # Carta horizontal, 100 unidades por pulgada.
 PRINT_W=18/2.54*100; PRINT_H=PRINT_W*2/3; TX=(PW-PRINT_W)/2
 MARGIN=52; RIGHT=PW-MARGIN; CONTENT_W=RIGHT-MARGIN
 FONT_NAMES={400:'Barlow-Regular.ttf',500:'Barlow-Medium.ttf',600:'Barlow-SemiBold.ttf',700:'Barlow-Bold.ttf','title':'BarlowCondensed-BoldItalic.ttf'}
-ACHIEVEMENTS=[('primera','Primera vuelta'),('coleccionista','Coleccionista'),('curioso','Curioso'),('mecanico','Mecánico'),('piloto','Piloto'),('claxon','Logro secreto')]
+SECRET_HINTS={
+ 'claxon':'Hay un secreto escondido en los clásicos.',
+ 'copa':'La última página también se mira de cerca.',
+ 'oro':'Una vuelta sin errores brilla en dorado.',
+}
+ACHIEVEMENTS=[('primera','Primera vuelta'),('coleccionista','Coleccionista'),('curioso','Curioso'),('mecanico','Mecánico'),('piloto','Piloto')]+[(name,'Logro secreto') for name in SECRET_HINTS]
+SECRET_META={'nombre':'secreto','modelo':'copa','pagina':18,'ancho_m':0.18,'seccion':'Contraportada','activo':True}
 META=[
  {'nombre':'deportivo','modelo':'deportivo','pagina':4,'ancho_m':0.18,'seccion':'Deportivos','titulo':'HECHOS PARA LA CURVA','modelo_nombre':'Auto deportivo','datos':['450 hp','3.8 s 0-100','310 km/h'],'accion':'Abrir puertas','asset':'auto_deportivo','pie':'01 / Carretera de montaña, trazada de curvas y tacómetro.','kicker':'DISEÑO QUE SE PEGA AL ASFALTO'},
  {'nombre':'clasico','modelo':'clasico','pagina':5,'ancho_m':0.18,'seccion':'Clásicos','titulo':'ASÍ RODABAN LOS 60','modelo_nombre':'Auto clásico','datos':['180 hp','9.5 s 0-100','190 km/h'],'accion':'Tocar claxon','asset':'auto_clasico','pie':'02 / Una calle de los años 60: cromo, letreros y gasolina.','kicker':'MEMORIA SOBRE CUATRO RUEDAS'},
@@ -176,12 +182,87 @@ def target_v8():
 TARGET_BUILDERS=[target_sport,target_classic,target_f1,target_ev,target_v8]
 TARGETS={}
 
+def target_metadata():
+ # El secreto no cuenta entre los diez temas ni para Coleccionista / Curioso.
+ return [*META,SECRET_META]
+
+def target_secret():
+ """Meta original: formas grandes reconocibles y detalle irregular por toda la imagen."""
+ s=rect(0,0,TW,TH,'#C4D5E7')
+ # Tribuna con tres niveles y público: siluetas y vacíos de alturas variadas.
+ s+=path('M 0 48 L 384 23 L 452 283 L 0 333 Z',W,N,7)
+ for y,end in [(104,397),(188,420),(272,442)]:
+  s+=path(f'M 0 {y+28} L {end} {y-7} L {end+7} {y+23} L 0 {y+61} Z',M,N,5)
+ for x,y,shirt in [(31,76,R),(94,67,M),(166,62,N),(240,48,R),(328,51,M),
+                    (49,164,N),(125,158,R),(208,142,M),(290,140,N),(367,139,R),
+                    (23,249,M),(104,238,N),(180,229,R),(268,218,M),(350,211,N),(404,216,R)]:
+  s+=circle(x,y,11,N)+path(f'M {x-15} {y+16} L {x-23} {y+37} H {x+24} L {x+13} {y+15} Z',shirt,N,3)
+ s+=path('M 0 347 L 1200 321 V 800 H 0 Z','#8D9DAF',N,7)
+ # Barrera, escalera y letreros de la pista.
+ s+=path('M 0 409 L 1200 380 V 461 L 0 492 Z',H,N,6)
+ for x,y in [(26,420),(116,418),(215,414),(324,412),(884,400),(982,399),(1097,396)]:
+  s+=path(f'M {x} {y} l 31 -1 l 24 42 l -31 1 Z',M,'none')
+ s+=path('M 19 356 H 123 V 333 H 206 V 309 H 297',stroke=N,sw=8)
+ s+=label(28,327,'BOX 03',W,N,23)+label(841,473,'PODIO / 01',N,W,23)
+ # Tablero de tiempos asimétrico, con indicadores y una curva de telemetría.
+ s+=rect(845,27,326,203,N,4,N,7)+txt(865,64,'ÚLTIMA VUELTA',26,W,700)
+ s+=txt(864,128,'01:18.036',51,A,700,True)+txt(866,163,'P1',24,W,700)+txt(973,163,'+00.000',25,W,600)
+ s+=path('M 865 207 L 899 189 L 930 202 L 963 181 L 1004 195 L 1041 182 L 1089 191 L 1148 176',stroke=H,sw=5)
+ # Banderola a cuadros en perspectiva: el contorno rompe la repetición.
+ s+=path('M 856 275 L 843 448',stroke=N,sw=12)
+ flag='M 861 254 L 1172 267 L 1150 352 L 853 333 Z'
+ s+=path(flag,W,N,6)
+ s+='<defs><clipPath id="bandera-meta"><path d="'+flag+'"/></clipPath></defs><g clip-path="url(#bandera-meta)">'
+ for row in range(3):
+  for col in range(10):
+   if (row+col)%2==0:s+=rect(851+col*33,249+row*34,33,34,N)
+ s+='</g>'+path(flag,stroke=N,sw=6)
+ # Podio de tres alturas y caras biseladas.
+ s+=path('M 184 574 L 390 551 L 454 577 L 454 708 L 184 729 Z',H,N,7)
+ s+=path('M 759 595 L 959 573 L 1038 603 V 727 L 759 731 Z',B,N,7)
+ s+=path('M 402 478 L 683 453 L 783 491 V 731 H 402 Z',A,N,8)
+ s+=path('M 402 478 L 683 453 L 783 491 L 493 518 Z',W,N,6)+path('M 493 518 V 731 M 783 491 L 493 518',stroke=N,sw=6)
+ s+=txt(316,675,'2',99,N,700,True,anchor='middle')+txt(628,668,'1',139,N,700,True,anchor='middle')+txt(918,691,'3',83,W,700,True,anchor='middle')
+ s+=path('M 217 698 L 257 693 M 359 692 L 409 687 M 820 701 L 861 700 M 971 700 L 1009 699',stroke=N,sw=5)
+ # Copa de campeón: asas, cáliz, laurel y placa.
+ s+=path('M 508 227 H 446 V 274 Q 446 340 534 344 M 688 227 H 749 V 274 Q 749 340 661 344',stroke=N,sw=19)
+ s+=path('M 508 227 H 446 V 274 Q 446 340 534 344 M 688 227 H 749 V 274 Q 749 340 661 344',stroke=A,sw=9)
+ s+=path('M 494 195 H 704 L 691 301 Q 685 360 614 380 V 416 H 670 V 448 H 527 V 416 H 583 V 380 Q 512 360 507 301 Z',A,N,9)
+ s+=path('M 494 195 H 704 V 218 H 494 Z',W,N,6)
+ s+=path('M 553 246 L 566 280 L 602 282 L 574 305 L 583 342 L 553 321 L 522 342 L 532 305 L 505 282 L 541 280 Z',W,N,4)
+ s+=path('M 632 248 L 654 270 L 628 297 L 649 309 L 624 333',stroke=N,sw=7)
+ s+=rect(537,448,126,27,N,2)+txt(600,468,'AUTOMUNDO',17,W,700,anchor='middle')
+ # Confeti y cintas: posiciones fijas, formas y ángulos distintos.
+ for x,y,angle,c in [(439,57,18,R),(549,34,-23,N),(705,49,35,A),(785,119,-17,R),
+                      (471,144,-31,B),(764,211,24,W),(801,341,-26,R),(1158,421,36,A),
+                      (57,542,-20,A),(137,615,28,R),(1098,577,-31,W),(1144,672,17,N),
+                      (61,738,32,W),(1070,740,-17,R),(360,390,26,A),(737,108,-36,W)]:
+  s+=g(rect(-6,-16,12,32,c,1,N,2),x,y,extra=f'rotate({angle})')
+ for d,c in [('M 569 85 l 20 17 l -13 19 l 24 12',R),('M 84 287 l 26 5 l 6 -23',A),
+             ('M 1085 519 l 28 9 l -11 25 l 26 10',N),('M 71 673 l 22 -15 l 19 17',W)]:s+=path(d,stroke=c,sw=7)
+ # Línea de meta oblicua y rótulos: puntos útiles en las esquinas inferiores.
+ s+=path('M 0 758 L 1200 729 V 800 H 0 Z',W,N,7)
+ for i in range(15):
+  x=i*84;y=758-x*29/1200
+  s+=path(f'M {x} {y:.2f} l 42 -1 v 23 l -42 1 Z',N,'none')
+  s+=path(f'M {x+42} {y+22:.2f} l 42 -1 v 23 l -42 1 Z',N,'none')
+ s+=label(27,45,'META / 18',N,A,28)+label(507,58,'LA ÚLTIMA CURVA',W,N,22)
+ s+=label(28,489,'VUELTA 18',W,N,28)+label(947,648,'A / M',N,A,27)
+ return s
+
+def export_secret_target():
+ source=target_secret();TARGETS['secreto']=source
+ source=svg(TW,TH,source)
+ (OUT/'targets/secreto.svg').write_text(source)
+ im=Image.open(io.BytesIO(render(source,TW))).convert('RGB')
+ im.save(OUT/'targets/secreto.jpg',quality=92,subsampling=0,dpi=(254,254))
+
 def header(num,section,dark=False):
  c=W if dark else N
  return txt(MARGIN,64,'AUTOMUNDO AR',13,c,700,spacing=1.1)+txt(RIGHT,64,section.upper(),12,c,600,anchor='end',spacing=1)+line(MARGIN,80,RIGHT,80,c,1)+cuts(518,49,.38)
 def footer(num,section,dark=False):
  c=W if dark else N
- return line(MARGIN,772,RIGHT,772,c,1)+txt(MARGIN,795,'NÚM. 1 / NOVIEMBRE 2026',10.8,c,500,spacing=.6)+txt(RIGHT-58,795,section.upper(),10.8,c,600,anchor='end')+txt(RIGHT,798,f'{num:02}',23,c,title=True,anchor='end')
+ return line(MARGIN,772,RIGHT,772,c,1)+txt(MARGIN,795,'NÚM. 1 / DICIEMBRE 2026',10.8,c,500,spacing=.6)+txt(RIGHT-58,795,section.upper(),10.8,c,600,anchor='end')+txt(RIGHT,798,f'{num:02}',23,c,title=True,anchor='end')
 def seal(x,y):
  return rect(x,y,155,43,N,2)+asset('logo','isotipo',x+2,y-2,45)+txt(x+49,y+18,'ESCANEA AQUÍ',12,W,700)+txt(x+49,y+33,'Modelo 3D en la app',10,W)
 def target_on_page(name,y,x=TX):
@@ -195,7 +276,7 @@ def page(s):
 def cover():
  s=rect(52,52,996,746,N)
  s+=path('M 310 333 L 1048 178 V 423 L 310 578 Z',B,'none')+path('M 310 520 L 1048 365 V 550 L 310 705 Z',M,'none')
- s+=txt(78,80,'NÚM. 1 · NOVIEMBRE 2026',12,W,600,spacing=1.5)+txt(1022,80,'EDICIÓN IMPRESA + AR',11,W,500,anchor='end')
+ s+=txt(78,80,'NÚM. 1 · DICIEMBRE 2026',12,W,600,spacing=1.5)+txt(1022,80,'EDICIÓN IMPRESA + AR',11,W,500,anchor='end')
  s+=asset('logo','logo_blanco',69,88,690)
  s+=txt(80,256,'La revista que sale de la página',30,W,title=True)
  s+=txt(80,353,'PAPEL.',78,W,title=True)+txt(80,428,'MOTOR.',78,W,title=True)+txt(80,503,'ACCIÓN.',78,A,title=True)
@@ -218,17 +299,10 @@ def phone(name,x,y,w=70,source=None):
  return rect(x-4,y-4,w+8,h+8,N,10)+f'<image x="{x}" y="{y}" width="{w}" height="{h}" xlink:href="data:image/png;base64,{data}"/>'+rect(x+w*.35,y+3,w*.3,3,N,2)
 
 def app_previews():
- # Miniaturas propias de la revista; los bocetos de la entrega anterior se conservan.
+ # Miniaturas vectoriales de la guía, con el menú de la entrega final.
  import generar as ui
  previews={}
- # Actualiza también los textos dentro de las miniaturas de la guía.
- source=ET.fromstring(ui.svg(1080,2400,ui.screen_menu()))
- replacements={'3/5':'3/10','Autos descubiertos':'Modelos descubiertos',
-               '5 páginas. Un mundo por descubrir.':'10 páginas. Un mundo por descubrir.'}
- for node in source.iter():
-  if node.tag.endswith('text') and node.text in replacements:node.text=replacements[node.text]
-  if node.tag.endswith('rect') and node.get('y')=='1033' and node.get('fill')==A:node.set('width',str(968*3/10))
- previews['menu']=ET.tostring(source,encoding='unicode')
+ previews['menu']=ui.svg(1080,2400,ui.screen_menu())
  source=ET.fromstring((ROOT/'Docs/Bocetos/pantallas/03-camara-buscando.svg').read_text())
  for parent in source.iter():
   for node in list(parent):
@@ -263,11 +337,11 @@ def app_previews():
  s+=ui.rect(56,424,968,310,M,40)+ui.text(96,496,'TUS PUNTOS',34,W,600)+ui.title(96,625,'120',120,W)+ui.cuts(805,492,.58)
  s+=ui.text(96,688,'Modelos descubiertos: 3/10',36,W,500)
  for i,(name,label_) in enumerate(ACHIEVEMENTS):
-  x=56+(i%2)*496;y=790+(i//2)*356
-  s+=ui.rect(x,y,472,324,H,32)+ui.placed_badge(name,x+146,y+20,180,name=='claxon')
-  s+=ui.text(x+236,y+263,label_,46,M,700,True,True,anchor='middle')
-  if name=='coleccionista':s+=ui.text(x+236,y+303,'Escanea las 10 páginas',32,GR,anchor='middle')
-  if name=='curioso':s+=ui.text(x+236,y+303,'Lee las 10 fichas',32,GR,anchor='middle')
+  x=56+(i%2)*496;y=790+(i//2)*274
+  s+=ui.rect(x,y,472,254,H,32)+ui.placed_badge(name,x+161,y+12,150,name in SECRET_HINTS)
+  s+=ui.text(x+236,y+209,label_,44,M,700,True,True,anchor='middle')
+  if name=='coleccionista':s+=ui.text(x+236,y+242,'Escanea las 10 páginas',32,GR,anchor='middle')
+  if name=='curioso':s+=ui.text(x+236,y+242,'Lee las 10 fichas',32,GR,anchor='middle')
  s+=ui.title(56,1930,'CÓMO GANAR PUNTOS',56)
  for y,pts,label_ in [(2020,'+20','Página nueva'),(2100,'+10','Interacción nueva'),(2180,'+50','Aprobar con 12/15')]:
   s+=ui.text(56,y,pts,42,B,600)+ui.text(218,y,label_,40,T)
@@ -278,36 +352,26 @@ def app_previews():
 
 def instructions():
  s=header(2,'Guía de uso')+txt(52,145,'DALE VIDA A LA REVISTA',63,N,title=True)
- s+=txt(54,179,'Escanea los diez marcadores de las páginas 4 a 13. Necesitas la app en Android y esta revista impresa.',16,GR)
- steps=[
- ('bienvenida','Instala y abre','Instala la app AutoMundo AR en tu celular, ábrela y escribe tu nombre: la app te saluda con él.'),
- ('menu','Escanea la revista','En el menú principal, toca «Escanear revista».'),
- ('03-camara-buscando','Encuadra la imagen','Apunta a una imagen con sello AR: página plana, buena luz y a 20–40 cm. No la tapes con los dedos.'),
- ('04-camara-modelo','Explora el modelo','Aparece el modelo 3D. R rota, Z hace zoom, C cambia el color y S enciende el sonido. Su botón especial activa la acción indicada en esta revista.'),
- ('coleccion','Suma puntos','Gana +20 por cada página nueva y +10 por cada interacción nueva. Desbloquea los 6 logros.'),
- ('08-examen','Haz el Examen AR','Responde 15 preguntas con la revista. Con 12/15 ganas el logro Piloto y +50 pts.'),
- ]
- # Tres columnas y dos filas: seis pasos con sus capturas y texto a la derecha.
- for i,(screen,title_,copy) in enumerate(steps):
-  col=i%3;row=i//3;x=52+col*340;y=212+row*251
-  s+=line(x,y+232,x+316,y+232,H,1.5)
-  s+=circle(x+16,y+18,16,A)+txt(x+16,y+24,str(i+1),18,N,700,anchor='middle')
-  s+=txt(x+44,y+25,title_,25,N,title=True)
-  if screen=='coleccion':
-   s+=phone('06-galeria',x+4,y+64,50,source=OUT/'app/06-galeria.png')+phone('10-logros',x+66,y+64,50,source=OUT/'app/10-logros.png')
-   s+=txt(x+29,y+193,'GALERÍA',10,GR,600,anchor='middle')+txt(x+91,y+193,'LOGROS',10,GR,600,anchor='middle')
-   s+=block(x+134,y+65,copy,182,14.5,T,leading=19,max_lines=8)
-  else:
-   preview=OUT/'app'/f'{screen}.png'
-   s+=phone(screen,x+4,y+51,76,source=preview if preview.exists() else None)
-   s+=block(x+102,y+65,copy,214,14.5,T,leading=19,max_lines=8)
- s+=rect(52,716,996,40,H,3)+asset('iconos','ic_info',62,724,24).replace('#FFFFFF',N)
- s+=txt(100,741,'SI NO APARECE EL MODELO',18,N,title=True)
- s+=txt(335,741,'Busca más luz, evita reflejos, aleja o acerca el teléfono y deja la imagen completa a la vista.',14,N)
+ s+=txt(54,179,'Necesitas AutoMundo AR en tu iPhone y esta revista impresa. Los diez marcadores están en las páginas 4 a 13.',16,GR)
+ s+=txt(74,216,'MENÚ PRINCIPAL',19,N,title=True)
+ s+=phone('menu',74,234,218,source=OUT/'app/menu.png')
+ s+=txt(183,747,'Boceto de la app · iPhone vertical',12,GR,anchor='middle')
+ x=356;w=692
+ for y,n,title_ in [(223,'01','LA APP TE CONOCE'),(307,'02','ELIGE CÓMO SEGUIR'),(443,'03','DENTRO DE LA REVISTA'),(541,'04','APUNTA Y EXPLORA')]:
+  s+=circle(x+14,y-8,14,A)+txt(x+14,y-3,n,13,N,700,anchor='middle')+txt(x+38,y,title_,25,N,title=True)
+ s+=block(x,252,'La primera vez, escribe tu nombre. La app lo guarda y te saluda con él.',w,16,T,leading=21,max_lines=2)
+ s+=block(x,337,'Iniciar nueva experiencia borra todo lo guardado y empieza de cero. Continuar sigue donde te quedaste.',w,16,T,leading=21,max_lines=2)
+ s+=block(x,391,'También tienes Logros, Configuración, Créditos y Salir en el menú principal.',w,16,T,leading=21,max_lines=2)
+ s+=block(x,473,'Elige Escanear revista, Galería 3D, Examen o Cómo usar. Entra desde Iniciar nueva experiencia o Continuar.',w,16,T,leading=21,max_lines=2)
+ s+=block(x,571,'Apunta a una página con sello AR. Usa Rotar, Zoom, Color, Sonido, la acción de cada modelo y la ficha (i). Todo se hace con botones, sin gestos.',w,16,T,leading=21,max_lines=3)
+ s+=block(x,622,'La revista esconde 3 secretos (easter eggs). Las pistas están en sus páginas.',w,15,N,500,leading=19,max_lines=1)
+ s+=rect(x,649,w,105,H,3)+asset('iconos','ic_configuracion',x+14,665,28).replace('#FFFFFF',N)
+ s+=txt(x+53,686,'CONFIGURACIÓN, SIEMPRE A MANO',21,N,title=True)
+ s+=block(x+16,712,'El engrane de arriba a la derecha abre Configuración en cualquier pantalla: volumen de música, volumen de efectos y música encendida o apagada.',w-32,15,T,leading=18,max_lines=3)
  s+=footer(2,'Empieza aquí')
  return page(s)
 
-EDITOR='AutoMundo AR nace de una idea sencilla: una revista también puede ser una puerta de entrada al mundo de los autos. En estas páginas reunimos deportivos, clásicos, monoplazas, eléctricos y un motor V8 para descubrir qué hace especial a cada uno.\nCada página temática esconde un modelo 3D. Para encontrarlo, abre la app en tu celular, elige «Escanear revista» y apunta a la ilustración señalada. El papel se convierte en escenario: puedes girar el modelo, acercarte, cambiar su color y probar su acción especial.\nLee a tu ritmo, compara las fichas y vuelve a mirar lo que te dé curiosidad. Cada descubrimiento suma puntos y te acerca a nuevas insignias. Al final, el Examen AR te invita a poner a prueba lo aprendido con la revista en la mano. Bienvenido: aquí empieza el recorrido.'
+EDITOR='AutoMundo AR nace de una idea sencilla: una revista también puede ser una puerta de entrada al mundo de los autos. En estas páginas reunimos deportivos, clásicos, monoplazas, eléctricos y un motor V8 para descubrir qué hace especial a cada uno.\nCada página temática esconde un modelo 3D. Para encontrarlo, abre la revista en la app desde «Continuar» o «Iniciar nueva experiencia» y elige «Escanear revista» y apunta a la ilustración señalada. El papel se convierte en escenario: puedes girar el modelo, acercarte, cambiar su color y probar su acción especial.\nLee a tu ritmo, compara las fichas y vuelve a mirar lo que te dé curiosidad. Cada descubrimiento suma puntos y te acerca a nuevas insignias. Al final, el Examen AR te invita a poner a prueba lo aprendido con la revista en la mano. Bienvenido: aquí empieza el recorrido.'
 
 def intro():
  s=header(3,'Carta del editor + sumario')+txt(52,148,'EL PAPEL ES SOLO EL PUNTO DE PARTIDA.',62,N,title=True)
@@ -342,6 +406,87 @@ def app_box(m,x,y,w=244,h=191):
  s+=line(x+16,y+140,x+w-16,y+140,L,1)+txt(x+16,y+164,'ACCIÓN',9,H,600,spacing=.8)+txt(x+69,y+165,m['accion'],15,A,600)
  return s
 
+def evaluation():
+ s=header(14,'Evaluación')+txt(52,145,'PON A PRUEBA LO QUE LEÍSTE',61,N,title=True)
+ s+=txt(54,179,'Primero lee, después explora y al final comprueba lo aprendido.',16,GR)
+ s+=txt(52,216,'15 PREGUNTAS · 3 FORMAS DE RESPONDER',24,N,title=True)
+ s+=block(52,247,'El examen de la app recorre las diez secciones: opción múltiple, toca la pieza y escanea la página.',472,15,T,leading=20,max_lines=3)
+ s+=block(52,306,'Cada respuesta se marca en verde o rojo, con una explicación. Al final verás correctas, incorrectas, porcentaje y un mensaje.',472,15,T,leading=20,max_lines=3)
+ s+=rect(52,367,472,29,N,2)+txt(64,387,'ACIERTOS / PORCENTAJE',11.5,W,600)+txt(260,387,'MENSAJE EN LA APP',11.5,W,600)
+ results=[('15 de 15 · 100 %','¡Vuelta perfecta!'),('12 a 14 · 80 a 93 %','¡A toda máquina!'),('9 a 11 · 60 a 73 %','Te faltó poco'),('5 a 8 · 33 a 53 %','Sigue practicando'),('0 a 4 · 0 a 27 %','Vuelve a la revista')]
+ y=396
+ for i,(score,message) in enumerate(results):
+  height=49 if i==0 else 29
+  s+=rect(52,y,472,height,'#FFF5CF' if i==0 else H if i%2==0 else PALE)
+  s+=txt(64,y+20,score,14,T,500)+txt(260,y+20,message,15,N,600)
+  if i==0:
+   s+=rect(52,y,4,height,A)+txt(64,y+40,SECRET_HINTS['oro'],13.7,N,500)
+  y+=height
+ s+=rect(52,569,472,46,A,2)+txt(66,589,'12 DE 15 O MÁS: APROBADO',19,N,title=True)+txt(66,607,'Ganas el logro Piloto y +50 pts, también con 15/15.',14,N,500)
+ s+=txt(562,216,'REPASO RÁPIDO',24,N,title=True)
+ review=[
+  ('Deportivos','Potencia, frenos y chasis trabajan juntos.'),
+  ('Clásicos','El diseño conserva rasgos de una época.'),
+  ('Carreras','Alerones y piso generan carga aerodinámica.'),
+  ('El futuro','La batería almacena energía para el motor.'),
+  ('Bajo el cofre','El cigüeñal recibe el movimiento de los pistones.'),
+  ('Llantas','La banda transmite fuerzas al pavimento.'),
+  ('Frenos','La fricción transforma movimiento en calor.'),
+  ('Suspensión','El amortiguador controla las oscilaciones.'),
+  ('Transmisión','La caja adapta el par y la velocidad de giro.'),
+  ('Turbo','Turbina y compresor comparten un eje.')]
+ for i,(section,idea) in enumerate(review):
+  y=246+i*36
+  s+=txt(562,y+6,f'{i+4:02}',24,B,title=True)+txt(602,y,section.upper(),12.5,N,700)+txt(602,y+18,idea,14,T)
+ s+=line(52,628,1048,628,H,1.5)+txt(52,656,'CINCO PREGUNTAS PARA RESOLVER EN PAPEL',23,N,title=True)
+ practice=[
+  'Además del motor, ¿qué otros dos sistemas ayudan al desempeño de un deportivo?',
+  'En la medida 225/45 R18, ¿qué indica el número 225?',
+  '¿Qué función cumple el ABS durante el frenado?',
+  '¿Qué tarea cumplen los brazos de la suspensión?',
+  '¿Para qué sirve el intercooler?']
+ for i,question in enumerate(practice):
+  y=681+i*17
+  s+=txt(52,y,f'{i+1:02}',13,B,700)+txt(80,y,question,14,T)+line(870,y+1,1048,y+1,H,.8)
+ s+=txt(52,763,'Respuestas: 1. Frenos y chasis.  2. Ancho en mm.  3. Reduce el bloqueo.  4. Guían el movimiento de las ruedas.  5. Enfría el aire de admisión.',10.7,GR)
+ return page(s+footer(14,'Aprende y vuelve a intentar'))
+
+def progress_page():
+ s=header(15,'Logros y progreso')+txt(52,145,'TU BITÁCORA',63,N,title=True)
+ s+=txt(54,179,'Marca tus descubrimientos en papel y consulta tus puntos y logros en la app.',16,GR)
+ for i,(pts,label_) in enumerate([('+20','Por página nueva'),('+10','Por interacción nueva'),('+50','Al aprobar el examen')]):
+  x=52+i*340
+  s+=rect(x,207,316,83,H,3)+txt(x+18,266,pts,49,N,title=True)+txt(x+119,253,label_,16,N,500)
+ s+=txt(52,332,'DIEZ PÁGINAS POR DESCUBRIR',25,N,title=True)
+ s+=txt(440,328,'OCHO LOGROS PARA TU COLECCIÓN',25,N,title=True)
+ s+=txt(440,348,'Cinco a la vista y tres secretos.',13,GR)
+ s+=txt(52,358,'PÁG. / SECCIÓN',11,GR,600)+txt(397,358,'ESCANEADA',10.5,GR,600,anchor='end')
+ for i,m in enumerate(META):
+  y=372+i*33
+  s+=txt(52,y+22,f"{m['pagina']:02}",24,B,title=True)+txt(96,y+21,m['seccion'],16,T,500)
+  s+=rect(371,y+5,20,20,'none',2,B,1.4)+line(52,y+31,397,y+31,H,.8)
+ conditions=[
+  'Escanea tu primera página.',
+  'Escanea las 10 páginas.',
+  'Lee la ficha de los 10 modelos.',
+  'Desarma el motor V8.',
+  'Aprueba el examen con 12 de 15.']
+ for i,((badge_name,label_),condition) in enumerate(zip(ACHIEVEMENTS[:5],conditions)):
+  y=358+i*44
+  s+=rect(440,y,608,41,H if i%2==0 else PALE,2)
+  s+=asset('insignias','ins_'+badge_name,447,y+1,40)
+  s+=txt(500,y+18,label_,18,N,title=True)+txt(500,y+35,condition,13,T)
+  s+=rect(1018,y+12,17,17,'none',2,B,1.4)
+ s+=txt(440,599,'SECRETOS DEL TALLER',22,N,title=True)+cuts(994,581,.45)
+ for i,(name,hint) in enumerate(SECRET_HINTS.items()):
+  y=610+i*46
+  s+=rect(440,y,608,43,H,2)+asset('insignias','ins_'+name+'_gris',447,y+1,42)
+  s+=txt(500,y+18,'Logro secreto',18,N,title=True)+txt(500,y+36,hint,13.7,T)
+  s+=rect(1018,y+13,17,17,'none',2,B,1.4)
+ s+=txt(52,718,'Cada casilla cuenta una nueva vuelta.',14,GR)
+ s+=txt(52,763,'La app guarda en tu teléfono nombre, volumen, páginas, examen y logros; «Iniciar nueva experiencia» lo borra todo.',12.6,T)
+ return page(s+footer(15,'Guarda tus descubrimientos'))
+
 def pdf_from_pages(pngs,path_,width_pt=792,height_pt=612):
  doc=fitz.open()
  for png in pngs:
@@ -364,7 +509,8 @@ def pdf_from_pages(pngs,path_,width_pt=792,height_pt=612):
    elif anchor=='middle':x-=length/2
    pg.insert_text((x,y),text,fontname=fontname,fontsize=size,render_mode=3)
 
- doc.set_metadata({'title':'AutoMundo AR · Revista Núm. 1 · 10 experiencias AR','author':'Fidel Reynoso · Pablo Luna · Carlos Reynoso','subject':'Universidad La Salle Bajío · Realidad Aumentada · Noviembre 2026','keywords':'AutoMundo AR, revista, targets, Vuforia'})
+ credits=json.loads((ROOT/'Docs/creditos.json').read_text())
+ doc.set_metadata({'title':'AutoMundo AR · Revista Núm. 1 · 18 páginas · 3 secretos','author':' · '.join(member['nombre'] for member in credits['equipo']),'subject':credits['proyecto']+' · '+credits['escuela'],'keywords':'AutoMundo AR, revista, iPhone, 11 targets, 3 easter eggs, Vuforia'})
  doc.subset_fonts();doc.save(path_,garbage=4,deflate=True);doc.close()
 
 def export_targets():
@@ -378,16 +524,16 @@ def export_targets():
   assert (OUT/'targets'/f"{m['nombre']}.jpg").stat().st_size<2_000_000
 
 def write_target_manifest():
- (OUT/'targets/targets.json').write_text(json.dumps([{k:m[k] for k in ('nombre','modelo','pagina','ancho_m','activo')} for m in META],ensure_ascii=False,indent=2)+'\n')
+ (OUT/'targets/targets.json').write_text(json.dumps([{k:m[k] for k in ('nombre','modelo','pagina','ancho_m','activo')} for m in target_metadata()],ensure_ascii=False,indent=2)+'\n')
 
 def load_targets():
- for m in META:
+ for m in target_metadata():
   TARGETS[m['nombre']]=inner(OUT/'targets'/f"{m['nombre']}.svg")
 
 def print_sheets():
  # Carta horizontal. Todas las anotaciones y el sello quedan fuera del target.
  doc=fitz.open()
- for m in META:
+ for m in target_metadata():
   source=svg(1200,800,TARGETS[m['nombre']]);image_png=render(source,round(18/2.54*300))
   p=doc.new_page(width=792,height=612)
   width=18/2.54*72;height=width*2/3;x=(792-width)/2;y=140
@@ -395,12 +541,14 @@ def print_sheets():
   p.draw_rect(fitz.Rect(x-.8,y-.8,x+width+.8,y+height+.8),color=(7/255,27/255,63/255),width=.8)
   p.insert_font(fontname='Barlow',fontfile=str(FONT/'Barlow-Regular.ttf'))
   p.insert_font(fontname='Display',fontfile=str(FONT/'BarlowCondensed-BoldItalic.ttf'))
-  p.insert_text((x,70),'AUTOMUNDO AR / TARGET DE PRUEBA',fontname='Display',fontsize=22,color=(7/255,27/255,63/255))
+  sheet_title='Target secreto · contraportada' if m['nombre']=='secreto' else 'AUTOMUNDO AR / TARGET DE PRUEBA'
+  p.insert_text((x,70),sheet_title,fontname='Display',fontsize=22,color=(7/255,27/255,63/255))
   p.insert_text((x,96),f"{m['seccion']} / modelo: {m['modelo']} / revista: pág. {m['pagina']}",fontname='Barlow',fontsize=12)
   p.insert_text((x,y+height+26),'Ancho de la imagen: 18 cm (0.18 m).',fontname='Barlow',fontsize=12)
   p.insert_text((x,y+height+46),'Imprimir al 100 %, sin ajustar a página. Recortar solo por fuera del marco.',fontname='Barlow',fontsize=10)
-  stamp=render(svg(155,43,seal(0,0)),465)
-  p.insert_image(fitz.Rect(x+width-111.6,492,x+width,522.96),stream=stamp)
+  if m['nombre']!='secreto':
+   stamp=render(svg(155,43,seal(0,0)),465)
+   p.insert_image(fitz.Rect(x+width-111.6,492,x+width,522.96),stream=stamp)
   p.draw_line((x,552),(x+72/2.54*5,552),width=.8)
   p.draw_line((x,548),(x,556),width=.8);p.draw_line((x+72/2.54*5,548),(x+72/2.54*5,556),width=.8)
   p.insert_text((x,574),'Comprobación con regla: esta línea mide 5 cm.',fontname='Barlow',fontsize=10)
@@ -410,14 +558,14 @@ def print_sheets():
 
 def main():
  ap=argparse.ArgumentParser()
- ap.add_argument('--solo-revista',action='store_true',help='Actualizar páginas, PDF y hoja de pruebas sin regenerar JPG/SVG de targets ni diagnósticos.')
+ ap.add_argument('--solo-revista',action='store_true',help='Actualizar páginas, PDF y bocetos de la guía sin escribir en targets/.')
  args=ap.parse_args()
  for d in ['paginas','png','app']:(OUT/d).mkdir(parents=True,exist_ok=True)
  if args.solo_revista: load_targets()
  else:
   for d in ['targets','targets/revision']:(OUT/d).mkdir(parents=True,exist_ok=True)
   export_targets()
- write_target_manifest()
+ if not args.solo_revista: write_target_manifest()
  app_previews()
  pages=[('01-portada',cover()),('02-instrucciones',instructions()),('03-introduccion',intro())]
  names=['04-deportivos','05-clasicos','06-carreras','07-el-futuro','08-bajo-el-cofre','09-llantas','10-frenos','11-suspension','12-transmision','13-turbo']
@@ -430,9 +578,13 @@ def main():
   Image.open(io.BytesIO(render(source,3300))).save(p,dpi=(300,300))
   pngs.append(p);print(f'Página lista: {name}',flush=True)
  pdf_from_pages(pngs,OUT/'AutoMundoAR_Revista.pdf')
+ # Retira únicamente las tres salidas anteriores que cambiaron de número.
+ for obsolete in ('14-glosario','15-creditos','16-contraportada'):
+  for folder,ext in [('paginas','svg'),('png','png')]:
+   (OUT/folder/f'{obsolete}.{ext}').unlink(missing_ok=True)
  readme()
- print_sheets()
  if not args.solo_revista:
+  print_sheets()
   from revisar_targets import revisar
   revisar()
  assert (OUT/'AutoMundoAR_Revista.pdf').stat().st_size<25_000_000
