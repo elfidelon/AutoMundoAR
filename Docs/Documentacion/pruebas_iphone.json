@@ -1,0 +1,15 @@
+{
+  "dispositivo": "",
+  "fecha": "",
+  "pruebas": [
+    {"prueba": "La app abre, pide el nombre la primera vez y saluda con él", "resultado": "", "observacion": ""},
+    {"prueba": "La cámara reconoce las 10 páginas impresas al 100 % y muestra su modelo", "resultado": "", "observacion": ""},
+    {"prueba": "Los botones Rotar, Zoom, Color, Sonido, ficha y la acción funcionan sobre la página", "resultado": "", "observacion": ""},
+    {"prueba": "El progreso y los puntos se actualizan al escanear e interactuar", "resultado": "", "observacion": ""},
+    {"prueba": "Los easter eggs del claxon y de la contraportada se activan y vibra el teléfono", "resultado": "", "observacion": ""},
+    {"prueba": "El examen muestra correctas, incorrectas, porcentaje y mensaje", "resultado": "", "observacion": ""},
+    {"prueba": "La música y los efectos responden a la Configuración", "resultado": "", "observacion": ""},
+    {"prueba": "Al cerrar y volver a abrir la app se conservan el nombre, el progreso y los logros", "resultado": "", "observacion": ""},
+    {"prueba": "Se puede completar la experiencia completa en el teléfono", "resultado": "", "observacion": ""}
+  ]
+}

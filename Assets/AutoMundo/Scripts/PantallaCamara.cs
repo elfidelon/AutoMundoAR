@@ -206,8 +206,19 @@ public class PantallaCamara : Pantalla
         }
     }
 
+#if UNITY_EDITOR
+    // Solo en el editor: la demostración grabada (Demo/Demostracion.cs) nunca enciende Vuforia ni la webcam.
+    public static bool SinCamaraEnEditor;
+#endif
+
     private void EncenderCamara()
     {
+#if UNITY_EDITOR
+        if (SinCamaraEnEditor)
+        {
+            return;
+        }
+#endif
         if (VuforiaApplication.Instance.IsInitialized)
         {
             VuforiaBehaviour.Instance.enabled = true;

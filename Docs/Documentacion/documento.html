@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>AutoMundo AR · Documentación del proyecto final de Inmersión y Gamificación</title>
+<style>
+@font-face { font-family: "Barlow"; src: url("../../Assets/AutoMundo/Fuentes/Barlow-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Barlow"; src: url("../../Assets/AutoMundo/Fuentes/Barlow-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Barlow"; src: url("../../Assets/AutoMundo/Fuentes/Barlow-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Barlow Condensed"; src: url("../../Assets/AutoMundo/Fuentes/BarlowCondensed-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
+
+:root {
+  --marino: #0B2A5E; --nocturno: #071B3F; --azul: #1F4E9C; --azul-claro: #3B6DB8;
+  --hielo: #E8EEF8; --ambar: #F5C211; --rojo: #D8352A; --verde: #1FA971; --tinta: #10203F; --gris: #5B6B88;
+}
+@page {
+  size: letter portrait;
+  margin: 2.1cm 2cm 2cm 2cm;
+  @bottom-left { content: "AutoMundo AR · Documentación de gamificación"; font: 500 8.5pt "Barlow"; color: #5B6B88; }
+  @bottom-right { content: counter(page); font: 600 9pt "Barlow"; color: #0B2A5E; }
+  @top-right { content: "Universidad La Salle Bajío · Inmersión y Gamificación"; font: 500 8pt "Barlow"; color: #9AA8BF; }
+}
+@page portada { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } @top-right { content: none; } }
+@page :first { @top-right { content: none; } }
+
+* { box-sizing: border-box; }
+html { font-family: "Barlow", sans-serif; font-size: 10.6pt; color: var(--tinta); line-height: 1.45; }
+body { margin: 0; counter-reset: figura tabla; }
+p { margin: 0 0 0.62em; text-align: justify; hyphens: auto; }
+b, strong { font-weight: 600; color: var(--marino); }
+ul, ol { margin: 0.2em 0 0.7em; padding-left: 1.2em; }
+li { margin-bottom: 0.22em; }
+a { color: inherit; text-decoration: none; }
+code { font-family: "SF Mono", Menlo, monospace; font-size: 0.86em; background: var(--hielo); color: var(--marino); padding: 0.05em 0.3em; border-radius: 3px; }
+.marca { color: #fff; font-size: 1pt; letter-spacing: 0; position: absolute; text-transform: none; font-style: normal; }
+
+/* Portada */
+.portada { page: portada; height: 27.94cm; width: 21.59cm; background: var(--marino); color: #fff; position: relative; overflow: hidden; break-after: page; }
+.portada .franja { position: absolute; top: 0; right: 2.2cm; display: flex; gap: 0.5cm; }
+.portada .franja i { display: block; width: 0.9cm; height: 7cm; background: var(--ambar); transform: skewX(-20deg); }
+.portada .contenido { position: absolute; left: 2.2cm; right: 2.2cm; top: 2.4cm; }
+.portada .uni { font: 600 13pt "Barlow"; letter-spacing: 0.06em; text-transform: uppercase; }
+.portada .carrera { font: 400 10.5pt "Barlow"; opacity: 0.85; margin-top: 2pt; }
+.portada h1 { font: italic 700 64pt/0.9 "Barlow Condensed"; margin: 5.4cm 0 0; letter-spacing: -0.01em; }
+.portada h1 span { color: var(--ambar); font-size: 0.5em; vertical-align: top; margin-left: 4pt; }
+.portada .sub { font: italic 700 21pt/1.1 "Barlow Condensed"; margin-top: 0.35cm; color: var(--ambar); text-transform: uppercase; }
+.portada .lema { font: 400 12pt "Barlow"; margin-top: 0.3cm; opacity: 0.9; }
+.portada img.auto { position: absolute; left: 7.8cm; top: 15.3cm; width: 12.5cm; }
+.portada .datos { position: absolute; left: 2.2cm; right: 2.2cm; bottom: 1.9cm; display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.5cm 1cm; font-size: 10pt; }
+.portada .datos div b { display: block; color: var(--ambar); font: 600 8pt "Barlow"; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2pt; }
+.portada .datos div { color: #fff; line-height: 1.35; }
+
+/* Títulos */
+h1.capitulo { break-before: page; font: italic 700 30pt/1 "Barlow Condensed"; color: var(--marino); margin: 0 0 0.45cm; padding-top: 0.2cm; text-transform: uppercase; }
+h1.capitulo small { display: block; font: 600 9pt "Barlow"; color: var(--gris); letter-spacing: 0.14em; margin-bottom: 4pt; font-style: normal; }
+h1.capitulo::after { content: ""; display: block; width: 2.2cm; height: 5pt; margin-top: 8pt;
+  background: repeating-linear-gradient(110deg, var(--ambar) 0 8pt, transparent 8pt 13pt); }
+h2 { font: italic 700 16pt/1.1 "Barlow Condensed"; color: var(--marino); margin: 0.55cm 0 0.22cm; break-after: avoid; text-transform: uppercase; }
+h3 { font: 600 11.5pt "Barlow"; color: var(--azul); margin: 0.4cm 0 0.15cm; break-after: avoid; }
+.objetivo { background: var(--hielo); border-left: 4pt solid var(--ambar); padding: 6pt 10pt; margin: 0 0 0.4cm; font-size: 10pt; }
+
+/* Índice */
+ol.indice { list-style: none; padding: 0; margin: 0.4cm 0 0; }
+ol.indice li a { display: flex; align-items: baseline; gap: 6pt; }
+ol.indice li i { flex: 1; border-bottom: 1px dotted #A6B5C6; transform: translateY(-3pt); }
+ol.indice li.h1 { font: 600 11.5pt "Barlow"; color: var(--marino); margin-top: 9pt; }
+ol.indice li.h2 { font: 400 10.3pt "Barlow"; padding-left: 0.6cm; margin: 2pt 0; }
+ol.indice li b { font-weight: 600; min-width: 18pt; text-align: right; }
+
+/* Figuras y tablas */
+figure { margin: 0.3cm 0 0.45cm; break-inside: avoid; }
+figure.fig > figcaption, .pie { counter-increment: figura; font: 500 8.8pt "Barlow"; color: var(--gris); margin-top: 5pt; text-align: center; }
+figure.fig > figcaption::before { content: "Figura " counter(figura) ". "; font-weight: 600; color: var(--marino); }
+.telefonos { display: flex; justify-content: center; gap: 0.32cm; align-items: flex-start; }
+.telefonos img { width: 3.55cm; border-radius: 8pt; border: 1px solid #C9D3E3; box-shadow: 0 2pt 5pt rgba(11,42,94,0.12); }
+.telefonos.cinco img { width: 2.95cm; }
+.telefonos.grande img { width: 4.3cm; }
+.telefonos div { text-align: center; font: 500 8pt "Barlow"; color: var(--gris); }
+.telefonos div span { display: block; margin-top: 3pt; }
+img.ancha { width: 100%; border-radius: 4pt; border: 1px solid #D6DEEB; }
+img.media { width: 74%; display: block; margin: 0 auto; border-radius: 4pt; border: 1px solid #D6DEEB; }
+
+table { width: 100%; border-collapse: collapse; margin: 0.2cm 0 0.15cm; font-size: 9.3pt; break-inside: auto; }
+table caption { caption-side: top; counter-increment: tabla; text-align: left; font: 600 9pt "Barlow"; color: var(--marino); margin-bottom: 4pt; }
+table caption::before { content: "Tabla " counter(tabla) ". "; }
+th { background: var(--marino); color: #fff; font-weight: 600; text-align: left; padding: 4pt 6pt; font-size: 8.8pt; }
+td { padding: 4pt 6pt; border-bottom: 1px solid #D6DEEB; vertical-align: top; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) td { background: #F5F8FC; }
+td.ok { color: var(--verde); font-weight: 600; }
+td.falla { color: var(--rojo); font-weight: 600; }
+td.pendiente { color: #A07800; font-weight: 600; }
+td.obtenido { font-family: Menlo, monospace; font-size: 7.6pt; color: var(--gris); }
+.no { color: var(--gris); font-style: italic; }
+.resumen-pruebas { font-size: 10pt; }
+
+/* Fichas */
+.ficha { border: 1px solid #C9D3E3; border-radius: 6pt; margin: 0.25cm 0 0.35cm; break-inside: avoid; overflow: hidden; }
+.ficha header { background: var(--marino); color: #fff; display: flex; align-items: center; gap: 8pt; padding: 5pt 9pt; }
+.ficha header img { width: 34pt; height: 34pt; }
+.ficha header h4 { margin: 0; font: italic 700 14pt "Barlow Condensed"; text-transform: uppercase; }
+.ficha header small { display: block; font: 500 8pt "Barlow"; color: var(--ambar); letter-spacing: 0.06em; text-transform: uppercase; }
+.ficha dl { display: grid; grid-template-columns: 3.4cm 1fr; margin: 0; font-size: 9.2pt; }
+.ficha dt { font-weight: 600; color: var(--marino); padding: 3pt 8pt; background: var(--hielo); border-bottom: 1px solid #fff; }
+.ficha dd { margin: 0; padding: 3pt 8pt; border-bottom: 1px solid #E3E9F2; }
+
+/* Código */
+figure.codigo { margin: 0.2cm 0 0.35cm; border-radius: 6pt; overflow: hidden; background: #0E2147; break-inside: avoid; }
+figure.codigo figcaption { display: flex; justify-content: space-between; background: var(--nocturno); color: var(--ambar); font: 600 8.3pt "Barlow"; padding: 4pt 9pt; }
+figure.codigo figcaption .linea { color: #8FA3C6; font-weight: 500; }
+figure.codigo pre { margin: 0; padding: 7pt 10pt 8pt; color: #E8EEF8; font: 7.7pt/1.42 Menlo, "SF Mono", monospace; white-space: pre-wrap; }
+.pal { color: #7FB2FF; } .cad { color: #F5C96B; } .com { color: #8FA3C6; font-style: italic; } .num { color: #9BE3BE; }
+
+/* Paleta y bloques */
+.paleta { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5pt; margin: 0.25cm 0; }
+.paleta div { border-radius: 5pt; overflow: hidden; border: 1px solid #D6DEEB; font-size: 7.8pt; }
+.paleta div i { display: block; height: 1.15cm; }
+.paleta div span { display: block; padding: 3pt 5pt; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5cm; }
+.caja { background: var(--hielo); border-radius: 6pt; padding: 7pt 10pt; font-size: 9.6pt; break-inside: avoid; }
+.caja h4 { margin: 0 0 4pt; font: italic 700 12.5pt "Barlow Condensed"; color: var(--marino); text-transform: uppercase; }
+.caja.oscura { background: var(--marino); color: #fff; }
+.caja.oscura h4 { color: var(--ambar); }
+.caja.oscura b { color: #fff; }
+.insignias { display: flex; flex-wrap: wrap; gap: 8pt; justify-content: center; margin: 0.2cm 0; }
+.insignias div { width: 2cm; text-align: center; font-size: 7.8pt; color: var(--gris); }
+.insignias img { width: 1.45cm; display: block; margin: 0 auto 2pt; }
+.nota { font-size: 9pt; color: var(--gris); border-top: 1px solid #D6DEEB; padding-top: 4pt; margin-top: 0.2cm; }
+svg text { font-family: "Barlow", sans-serif; }
+.evitar { break-inside: avoid; }
+.salto { break-before: page; }
+</style>
+</head>
+<body>
+
+<!-- ============================== PORTADA ============================== -->
+<section class="portada">
+  <div class="franja"><i></i><i></i><i></i></div>
+  <div class="contenido">
+    <div class="uni">Universidad La Salle Bajío</div>
+    <div class="carrera">Ingeniería en Animación Digital</div>
+    <h1>AUTOMUNDO<span>AR</span></h1>
+    <div class="sub">Documentación del proyecto final<br>de Inmersión y Gamificación</div>
+    <div class="lema">Revista didáctica de autos con una aplicación de realidad aumentada gamificada</div>
+  </div>
+  <img class="auto" src="img/auto_deportivo.png" alt="">
+  <div class="datos">
+    <div><b>Materias</b>Inmersión y Gamificación<br>Diseño de Aplicaciones de Realidad Aumentada</div>
+    <div><b>Profesor</b>Ing. Juan Fernando Ángel Rodríguez Aguiñaga</div>
+    <div><b>Equipo</b>Fidel Reynoso · Pablo Luna · Carlos Reynoso</div>
+    <div><b>Grupo y fecha</b>Grupo 511 · 9 de diciembre de 2026 · León, Gto.</div>
+  </div>
+</section>
+
+<!-- ============================== ÍNDICE ============================== -->
+<h1 class="capitulo" id="sin-indice-indice"><small>CONTENIDO</small>Índice</h1>
+<!--INDICE-->
+
+<!-- ============================== CAPÍTULO 1 ============================== -->
+<h1 class="capitulo" id="c1"><small>CAPÍTULO 1</small>Presentación y descripción del proyecto</h1>
+<p class="objetivo">Objetivo: contextualizar la experiencia y explicar su finalidad educativa.</p>
+
+<h2 id="c1-1">1.1 El proyecto y el equipo</h2>
+<p><b>AutoMundo AR</b> es una revista didáctica impresa sobre automóviles que se complementa con una aplicación de realidad aumentada para iPhone, desarrollada en Unity 6 con Vuforia Engine 11. El lema de la revista, «La revista que sale de la página», resume la idea: cada sección temática tiene una imagen con sello AR que, al escanearse con la aplicación, muestra un modelo tridimensional con el que el lector puede interactuar, y la aplicación convierte esa lectura en un recorrido con puntos, progreso, logros, secretos y un examen final.</p>
+<p>El tema es el automóvil explicado de forma accesible: los tipos de autos (deportivo, clásico, de carreras y eléctrico) y los sistemas que los hacen funcionar (motor V8, llantas, frenos, suspensión, transmisión y turbo). Se eligió porque es un tema visual, con piezas que se entienden mejor en tres dimensiones y que permite acciones animadas claras: desarmar un motor, ver cómo frena un disco o cómo un tren planetario cambia de marcha.</p>
+<table>
+  <caption>Integrantes y responsabilidades</caption>
+  <thead><tr><th style="width:28%">Integrante</th><th>Responsabilidades</th></tr></thead>
+  <tbody>
+    <tr><td><b>Fidel Reynoso</b></td><td>Programación en Unity y Vuforia, sistema de logros, examen y persistencia con PlayerPrefs.</td></tr>
+    <tr><td><b>Pablo Luna</b></td><td>Diseño editorial de la revista, textos e ilustraciones.</td></tr>
+    <tr><td><b>Carlos Reynoso</b></td><td>Modelos 3D, pruebas en iPhone y video demostrativo.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="c1-2">1.2 La experiencia de realidad aumentada</h2>
+<p>La revista tiene 18 páginas tamaño Carta horizontal. Las páginas 4 a 13 son las diez secciones temáticas; cada una lleva una imagen de 18 × 12 cm que funciona como Image Target de Vuforia, marcada con el sello «Escanea aquí · Modelo 3D en la app». La contraportada (página 18) es un undécimo marcador sin sello: es el secreto de la revista. Las páginas 14 y 15 están dedicadas a la evaluación y al progreso, de modo que la revista explica también las reglas del juego.</p>
+<p>La aplicación tiene tres escenas de Unity (Menú, Revista y Examen) y un objeto global que vive en todas ellas (música, efectos, avisos, configuración y diálogos). Al reconocer una página, la cámara muestra el modelo correspondiente con una fila de cuatro botones redondos —<b>Rotar, Zoom, Color y Sonido</b>—, un botón de información que abre la ficha técnica y un botón grande con la acción propia de ese modelo. Todas las interacciones se hacen con botones de la interfaz, sin gestos táctiles directos, como pide la rúbrica de Realidad Aumentada.</p>
+<table>
+  <caption>Las diez secciones con realidad aumentada</caption>
+  <thead><tr><th>Pág.</th><th>Sección</th><th>Modelo 3D</th><th>Acción del botón grande</th></tr></thead>
+  <tbody>
+    <tr><td>4</td><td>Deportivos</td><td>Auto deportivo</td><td>Abrir puertas</td></tr>
+    <tr><td>5</td><td>Clásicos</td><td>Auto clásico de los años 60</td><td>Tocar claxon</td></tr>
+    <tr><td>6</td><td>Carreras</td><td>Fórmula 1 (modelado por el equipo)</td><td>Arrancar: giran las llantas y se abre el DRS</td></tr>
+    <tr><td>7</td><td>El futuro</td><td>Auto eléctrico</td><td>Ver batería</td></tr>
+    <tr><td>8</td><td>Bajo el cofre</td><td>Motor V8 (modelado por el equipo)</td><td>Desarmar: vista explosionada</td></tr>
+    <tr><td>9</td><td>Llantas</td><td>Llanta y rin</td><td>Girar llanta</td></tr>
+    <tr><td>10</td><td>Frenos</td><td>Freno de disco</td><td>Ver el frenado: el disco se pone al rojo</td></tr>
+    <tr><td>11</td><td>Suspensión</td><td>Resorte y amortiguador</td><td>Comprimir resorte</td></tr>
+    <tr><td>12</td><td>Transmisión</td><td>Tren de engranes planetario</td><td>Cambiar marcha</td></tr>
+    <tr><td>13</td><td>Turbo</td><td>Turbocompresor (modelado por el equipo)</td><td>Seguir el aire</td></tr>
+    <tr><td>18</td><td>Contraportada (secreta)</td><td>Copa AutoMundo (modelada por el equipo)</td><td>Levantar la copa</td></tr>
+  </tbody>
+</table>
+
+<h2 id="c1-3">1.3 Público objetivo</h2>
+<p>La experiencia está pensada para <b>estudiantes de secundaria y preparatoria (12 a 18 años)</b> y, en general, para lectores jóvenes interesados en los autos que no tienen formación técnica en mecánica. Se asume que saben usar un teléfono y una cámara, pero no que conocen la diferencia entre una biela y un pistón ni qué hace un turbo. Sus intereses relevantes para el diseño son los autos de carreras y deportivos, los videojuegos de conducción y el gusto por coleccionar y descubrir; por eso la revista usa un tono de revista de autos «con pulso de carreras», textos cortos y datos llamativos (caballos de fuerza, aceleración, velocidad máxima).</p>
+
+<h2 id="c1-4">1.4 Objetivos</h2>
+<div class="dos">
+  <div class="caja"><h4>Objetivos educativos</h4>
+    <ul>
+      <li>Distinguir cuatro tipos de automóvil y sus rasgos (potencia, época, aerodinámica, energía).</li>
+      <li>Identificar las piezas de un motor V8 (pistón, biela, bujía, cárter) y su función.</li>
+      <li>Explicar cómo funcionan las llantas, los frenos de disco, la suspensión, la caja de cambios y el turbo.</li>
+      <li>Relacionar cada dato de la revista con el modelo 3D que lo demuestra.</li>
+    </ul></div>
+  <div class="caja oscura"><h4>Objetivos de la experiencia gamificada</h4>
+    <ul>
+      <li>Que el lector recorra las diez secciones y no solo la primera que le llame la atención.</li>
+      <li>Que pruebe las interacciones de cada modelo y lea su ficha antes del examen.</li>
+      <li>Que compruebe lo aprendido con un examen de 15 preguntas y quiera repetirlo si no aprueba.</li>
+      <li>Que vuelva a mirar la revista con atención para encontrar sus tres secretos.</li>
+    </ul></div>
+</div>
+
+<h2 id="c1-5">1.5 Actividades del usuario</h2>
+<ol>
+  <li><b>Registrarse:</b> al abrir la app por primera vez escribe su nombre; la app lo saluda y lo usa en toda la experiencia.</li>
+  <li><b>Explorar la revista:</b> escanea las páginas con sello AR en el orden que prefiera. Cada página nueva suma 20 puntos y enciende un punto en la barra de páginas.</li>
+  <li><b>Interactuar con cada modelo:</b> lo rota, lo acerca, le cambia el color, enciende su sonido, abre su ficha y ejecuta su acción. Cada interacción nueva suma 10 puntos.</li>
+  <li><b>Consultar su progreso:</b> la barra x/10 aparece en el menú, en la portada de la revista dentro de la app, en la galería y en la tabla de logros.</li>
+  <li><b>Coleccionar:</b> la Galería 3D solo abre los modelos que ya escaneó.</li>
+  <li><b>Evaluarse:</b> presenta el Examen AR de 15 preguntas; con 12 aciertos aprueba y gana el logro Piloto.</li>
+  <li><b>Descubrir secretos:</b> tres easter eggs con su logro secreto y una pista escondida en la revista.</li>
+</ol>
+
+<h2 id="c1-6">1.6 Por qué gamificar y no solo mostrar modelos</h2>
+<p>Una app que solo muestra un modelo 3D sobre la página funciona como novedad: el lector escanea una o dos páginas, ve el modelo girar y deja la revista. El problema no es la tecnología, sino que no hay una razón para seguir. La gamificación le da a la lectura una <b>meta</b> (completar las diez páginas), <b>reglas</b> claras (cada página y cada interacción nueva cuentan una sola vez), <b>retroalimentación</b> inmediata (avisos, sonidos, barras) y un <b>cierre</b> que comprueba el aprendizaje (el examen). Además, los secretos premian la observación atenta de la revista impresa, de modo que el papel no queda reducido a un soporte de marcadores.</p>
+<figure class="fig">
+<svg viewBox="0 0 700 150" width="100%">
+  <defs><marker id="fl1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0B2A5E"/></marker></defs>
+  <g font-size="11">
+    <rect x="4" y="30" width="120" height="86" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/>
+    <text x="64" y="56" text-anchor="middle" font-weight="600" fill="#0B2A5E">Revista impresa</text>
+    <text x="64" y="74" text-anchor="middle" fill="#10203F">10 páginas con sello</text><text x="64" y="89" text-anchor="middle" fill="#10203F">+ contraportada</text><text x="64" y="104" text-anchor="middle" fill="#10203F">secreta</text>
+    <rect x="146" y="30" width="120" height="86" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/>
+    <text x="206" y="56" text-anchor="middle" font-weight="600" fill="#0B2A5E">Cámara AR</text>
+    <text x="206" y="74" text-anchor="middle">Vuforia reconoce</text><text x="206" y="89" text-anchor="middle">la página y coloca</text><text x="206" y="104" text-anchor="middle">el modelo encima</text>
+    <rect x="288" y="30" width="120" height="86" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/>
+    <text x="348" y="56" text-anchor="middle" font-weight="600" fill="#0B2A5E">Interacción</text>
+    <text x="348" y="74" text-anchor="middle">Rotar · Zoom · Color</text><text x="348" y="89" text-anchor="middle">Sonido · Ficha</text><text x="348" y="104" text-anchor="middle">Acción del modelo</text>
+    <rect x="430" y="30" width="130" height="86" rx="10" fill="#0B2A5E"/>
+    <text x="495" y="56" text-anchor="middle" font-weight="600" fill="#F5C211">Sistemas de juego</text>
+    <text x="495" y="74" text-anchor="middle" fill="#fff">Puntos · barra x/10</text><text x="495" y="89" text-anchor="middle" fill="#fff">8 logros · 3 secretos</text><text x="495" y="104" text-anchor="middle" fill="#fff">Examen de 15</text>
+    <rect x="582" y="30" width="114" height="86" rx="10" fill="#F5C211"/>
+    <text x="639" y="56" text-anchor="middle" font-weight="600" fill="#0B2A5E">PlayerPrefs</text>
+    <text x="639" y="74" text-anchor="middle" fill="#0B2A5E">Nombre, audio,</text><text x="639" y="89" text-anchor="middle" fill="#0B2A5E">progreso, examen</text><text x="639" y="104" text-anchor="middle" fill="#0B2A5E">y logros</text>
+    <path d="M124 73 H144" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fl1)"/>
+    <path d="M266 73 H286" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fl1)"/>
+    <path d="M408 73 H428" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fl1)"/>
+    <path d="M560 73 H580" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fl1)"/>
+    <path d="M495 116 C495 145 64 145 64 118" stroke="#3B6DB8" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#fl1)"/>
+    <text x="280" y="146" text-anchor="middle" fill="#3B6DB8" font-size="10">las pistas de los logros secretos regresan al lector a la revista</text>
+  </g>
+</svg>
+  <figcaption>Esquema general de la experiencia.</figcaption>
+</figure>
+<figure class="fig">
+  <div class="telefonos grande"><div><img src="img/revista-01-portada.jpg" style="width:9.2cm;border-radius:4pt"><span>Portada de la revista</span></div><div><img src="cap/05_menu_principal.jpg"><span>Menú principal de la app</span></div></div>
+  <figcaption>Portada de la revista impresa y menú principal de la aplicación: misma paleta, misma tipografía y el mismo auto deportivo.</figcaption>
+</figure>
+<figure class="fig">
+  <img class="media" src="img/boceto-sistema-visual.jpg" style="width:80%">
+  <figcaption>Concepto visual: colores con función, tipografía Barlow y el motivo de tres cortes diagonales en ámbar.</figcaption>
+</figure>
+
+<!-- ============================== CAPÍTULO 2 ============================== -->
+<h1 class="capitulo" id="c2"><small>CAPÍTULO 2</small>Análisis del jugador y diseño motivacional</h1>
+<p class="objetivo">Objetivo: justificar el diseño desde los tipos de jugadores y su comportamiento esperado.</p>
+
+<h2 id="c2-1">2.1 Tipos de jugadores</h2>
+<p>AutoMundo AR es una experiencia individual: un lector, una revista y un teléfono. No hay cuentas, tablas compartidas ni comunicación entre usuarios. Por eso el equipo decidió atender principalmente a los perfiles que disfrutan <b>explorar</b> y <b>completar metas</b>, y justificar —en lugar de forzar con mecánicas artificiales— los perfiles sociales y competitivos que la experiencia no cubre.</p>
+<table>
+  <caption>Análisis con la matriz de Richard Bartle</caption>
+  <thead><tr><th style="width:17%">Tipo</th><th style="width:18%">Interés</th><th style="width:30%">Elemento diseñado</th><th>Justificación</th></tr></thead>
+  <tbody>
+    <tr><td><b>Explorador</b></td><td>Descubrir cómo funciona el mundo y sus secretos</td><td>Diez páginas en orden libre, acción distinta en cada modelo, fichas técnicas y tres easter eggs con pista</td><td>Es el perfil principal: la revista premia mirar con atención (la contraportada es un marcador sin sello) y probar cosas fuera de las instrucciones (cinco toques al claxon).</td></tr>
+    <tr><td><b>Triunfador</b></td><td>Conseguir metas y reconocimientos</td><td>Puntos, barra x/10, ocho logros con su condición visible y examen con umbral de 12/15</td><td>Segundo perfil principal: cada logro dice exactamente qué falta («Te faltan 2 páginas», «Llevas 4 de 10 fichas»).</td></tr>
+    <tr><td><b>Socializador</b></td><td>Relacionarse con otros</td><td class="no">No implementado</td><td>La app no tiene red ni cuentas; agregar chat o compartir resultados no aporta al objetivo educativo del proyecto.</td></tr>
+    <tr><td><b>Asesino / competidor</b></td><td>Ganarle a otros</td><td class="no">No implementado</td><td>No hay tabla de clasificación entre usuarios. La única «competencia» es contra uno mismo: se guarda el mejor porcentaje del examen.</td></tr>
+  </tbody>
+</table>
+<table>
+  <caption>Análisis con los verbos sociales de Amy Jo Kim</caption>
+  <thead><tr><th style="width:17%">Verbo</th><th style="width:18%">Qué busca</th><th style="width:30%">Elemento diseñado</th><th>Justificación</th></tr></thead>
+  <tbody>
+    <tr><td><b>Explorar</b></td><td>Ver, descubrir, coleccionar</td><td>Escanear páginas, abrir fichas, galería que se desbloquea, secretos</td><td>Es el verbo central de una revista: la app lo convierte en recorrido medible.</td></tr>
+    <tr><td><b>Expresar</b></td><td>Personalizar y mostrar su estilo</td><td>Nombre propio en toda la app; seis colores de pintura, el dorado como premio</td><td>Se atiende de forma ligera: personalizar el modelo da sensación de control sin desviar la atención del contenido.</td></tr>
+    <tr><td><b>Competir</b></td><td>Ganar y medirse</td><td>Último resultado y mejor porcentaje guardados</td><td>Solo contra uno mismo; no se diseñó competencia entre usuarios.</td></tr>
+    <tr><td><b>Colaborar</b></td><td>Ayudar y trabajar con otros</td><td class="no">No implementado</td><td>La revista física puede leerse en grupo en clase, pero la app no tiene mecánicas colaborativas.</td></tr>
+  </tbody>
+</table>
+<table>
+  <caption>Análisis con el modelo HEXAD de Andrzej Marczewski</caption>
+  <thead><tr><th style="width:17%">Tipo</th><th style="width:18%">Motivación</th><th style="width:30%">Elemento diseñado</th><th>Justificación</th></tr></thead>
+  <tbody>
+    <tr><td><b>Espíritu libre</b></td><td>Autonomía</td><td>Orden libre de páginas, examen disponible en cualquier momento, galería y visor sin restricciones de tiempo</td><td>Nada obliga a un camino único; la única condición es haber escaneado un modelo para verlo en la galería.</td></tr>
+    <tr><td><b>Triunfador</b></td><td>Maestría</td><td>Examen con umbral, 15/15 como reto máximo, logros Coleccionista y Curioso</td><td>Las metas tienen dificultad creciente: una página, diez páginas, aprobar, sacar perfecto.</td></tr>
+    <tr><td><b>Jugador</b></td><td>Recompensas</td><td>Puntos (+20, +10, +50), insignias de color, color dorado</td><td>Las recompensas extrínsecas son visibles pero pequeñas y van siempre unidas a una acción de aprendizaje.</td></tr>
+    <tr><td><b>Disruptor</b></td><td>Cambiar el sistema</td><td>Easter eggs: tocar cinco veces el claxon, escanear una página «sin AR»</td><td>Atendido parcialmente: se premia a quien prueba el sistema fuera de lo indicado, sin permitir romper la experiencia.</td></tr>
+    <tr><td><b>Socializador</b></td><td>Relación</td><td class="no">No implementado</td><td>Experiencia individual sin red.</td></tr>
+    <tr><td><b>Filántropo</b></td><td>Propósito</td><td class="no">No implementado</td><td>No hay forma de ayudar a otros usuarios dentro de la app.</td></tr>
+  </tbody>
+</table>
+<p>Conclusión del análisis: los tres modelos coinciden en que el jugador al que se dirige AutoMundo AR es un <b>explorador con ganas de completar</b>. Esa decisión explica por qué hay pocos puntos y muchos descubrimientos, por qué cada logro muestra su condición y por qué los secretos tienen pistas en lugar de esconderse por completo.</p>
+
+<h2 id="c2-2">2.2 Motivación y recompensas</h2>
+<h3>Motivación intrínseca y extrínseca</h3>
+<p>Se distingue entre actividades que valen por sí mismas y recompensas que las acompañan. La <b>motivación intrínseca</b> se apoya en la curiosidad (ver un motor desarmarse, encontrar qué esconde la contraportada), en la competencia (entender y contestar bien) y en la autonomía (elegir el orden). La <b>motivación extrínseca</b> se usa como señal de avance, no como fin: los puntos y las insignias confirman que algo se hizo y que algo falta.</p>
+<div class="dos evitar">
+  <div class="caja"><h4>Actividades intrínsecas</h4>
+    <ul><li>Ver la acción de cada modelo (desarmar, frenar, arrancar).</li><li>Leer la ficha con los datos del modelo.</li><li>Buscar los secretos a partir de las pistas de la revista.</li><li>Comprobar lo aprendido en el examen y leer la explicación de cada respuesta.</li></ul></div>
+  <div class="caja oscura"><h4>Recompensas extrínsecas</h4>
+    <ul><li>+20 puntos por página nueva y +10 por interacción nueva.</li><li>+50 puntos y la insignia Piloto al aprobar.</li><li>Ocho insignias que pasan de gris a color.</li><li>El color dorado para todos los modelos (15/15).</li></ul></div>
+</div>
+<h3>Diseño motivacional y conductismo</h3>
+<p>Desde el conductismo estudiado en clase, la app usa <b>refuerzo positivo inmediato</b>: cada conducta deseada (escanear, interactuar, leer, aprobar) recibe en ese mismo instante un aviso, un sonido y un cambio visible en la barra o en los puntos. El refuerzo es de <b>razón fija y de una sola vez</b>: repetir la misma interacción no vuelve a sumar, para que el lector busque conductas nuevas en lugar de repetir la más fácil. No se usan castigos: una respuesta incorrecta no resta puntos, solo se marca en rojo y se explica la respuesta correcta.</p>
+<h3>Recompensas según el modelo SAPS</h3>
+<table>
+  <caption>Recompensas de AutoMundo AR según SAPS (Status, Access, Power, Stuff)</caption>
+  <thead><tr><th style="width:17%">Tipo</th><th>En AutoMundo AR</th></tr></thead>
+  <tbody>
+    <tr><td><b>Estatus</b></td><td>Insignias a color en la tabla de logros, puntos en la pastilla ámbar de cada pantalla, «Aprobado · insignia Piloto» y «¡Vuelta perfecta!» en el resultado.</td></tr>
+    <tr><td><b>Acceso</b></td><td>La Galería 3D solo abre los modelos escaneados; el sexto color (dorado) solo se abre con 15/15.</td></tr>
+    <tr><td><b>Poder</b></td><td class="no">No aplica: el usuario no obtiene capacidades sobre otros ni sobre el sistema.</td></tr>
+    <tr><td><b>Cosas</b></td><td class="no">No hay bienes canjeables; los puntos no se gastan, solo indican avance.</td></tr>
+  </tbody>
+</table>
+<h3>Teoría del flujo</h3>
+<p>Para mantener al lector en el canal de flujo, entre la ansiedad y el aburrimiento, la dificultad crece por etapas: primero acciones sin error posible (escanear, tocar botones), luego metas acumulativas (diez páginas, diez fichas) y al final el examen. El examen tiene metas claras (12 de 15), retroalimentación inmediata en cada pregunta y la opción de repetir sin penalización; el 15/15 queda como reto opcional para quien ya domina el contenido.</p>
+<div class="caja oscura evitar"><h4>Pregunta fundamental</h4>
+<p style="margin:0">¿El usuario hace las actividades solo por la insignia o también encuentra valor en la interacción y el aprendizaje? El diseño busca lo segundo: las insignias nunca se ganan sin una acción con contenido (no hay puntos por abrir la app ni por tiempo de uso), el examen se responde con lo que dicen la revista y las fichas, y los secretos obligan a volver a mirar la revista. Las recompensas marcan el camino, pero lo que se recuerda es el motor desarmándose o el freno al rojo vivo.</p></div>
+
+<h2 id="c2-3">2.3 Análisis mediante Octalysis</h2>
+<p>Con la metodología Octalysis de Yu-kai Chou se valoró, del 0 al 10, qué tan presente está cada impulsor en los elementos que la app tiene de verdad. Es una valoración de diseño hecha por el equipo, no una medición con usuarios.</p>
+<figure class="fig">
+<!--OCTALYSIS-->
+  <figcaption>Octalysis de AutoMundo AR. Izquierda: impulsores extrínsecos; derecha: intrínsecos; arriba: «sombrero blanco»; abajo: «sombrero negro».</figcaption>
+</figure>
+<table>
+  <caption>Impulsores de Octalysis y los elementos que los respaldan</caption>
+  <thead><tr><th style="width:30%">Impulsor</th><th style="width:8%">Valor</th><th>Elementos de la app</th></tr></thead>
+  <tbody>
+    <tr><td>1. Significado épico</td><td>3</td><td>Lema y carta del editor: «saber lo que mueve a un auto». Débil a propósito: no hay narrativa.</td></tr>
+    <tr><td>2. Desarrollo y logro</td><td>9</td><td>Puntos, barras x/10, ocho logros, umbral del examen, «Te faltan n páginas».</td></tr>
+    <tr><td>3. Creatividad y retroalimentación</td><td>6</td><td>Rotar, zoom, seis colores, sonido y acción de cada modelo con respuesta inmediata.</td></tr>
+    <tr><td>4. Propiedad y posesión</td><td>6</td><td>Galería que se llena, nombre propio, pintura dorada propia.</td></tr>
+    <tr><td>5. Influencia social</td><td>1</td><td>Solo el saludo con el nombre; no hay interacción social.</td></tr>
+    <tr><td>6. Escasez e impaciencia</td><td>4</td><td>Color dorado con candado y logros secretos que no se revelan hasta ganarse.</td></tr>
+    <tr><td>7. Imprevisibilidad y curiosidad</td><td>8</td><td>Tres easter eggs, contraportada que «no debería» funcionar, acciones distintas por modelo.</td></tr>
+    <tr><td>8. Pérdida y evitación</td><td>2</td><td>Nada se pierde; «Iniciar nueva experiencia» pide confirmación antes de borrar.</td></tr>
+  </tbody>
+</table>
+<p>El octágono queda cargado hacia arriba y a la derecha: predominan los impulsores de «sombrero blanco» (logro, creatividad) y la curiosidad. Es coherente con un producto educativo: motiva sin presionar y no usa la pérdida ni la escasez como herramienta principal.</p>
+
+<!-- ============================== CAPÍTULO 3 ============================== -->
+<h1 class="capitulo" id="c3"><small>CAPÍTULO 3</small>Diseño de la experiencia gamificada</h1>
+<p class="objetivo">Objetivo: documentar cómo se transforma la lectura de la revista en una experiencia interactiva con objetivos, reglas y retroalimentación.</p>
+
+<h2 id="c3-1">3.1 Ruta del jugador</h2>
+<p>El diagrama muestra el recorrido completo con sus decisiones, las actividades opcionales (líneas punteadas) y las condiciones para avanzar. El orden de las páginas es libre; lo único que se exige para ganar los logros principales es completar todas las secciones y aprobar el examen.</p>
+<table>
+  <caption>Decisiones y condiciones del recorrido</caption>
+  <thead><tr><th style="width:24%">Punto de decisión</th><th style="width:28%">Condición</th><th style="width:24%">Si se cumple</th><th>Si no se cumple</th></tr></thead>
+  <tbody>
+    <tr><td>Abrir la app</td><td>Hay un nombre guardado</td><td>Va directo al menú y saluda por nombre</td><td>Pide el nombre (no puede quedar vacío)</td></tr>
+    <tr><td>Iniciar nueva experiencia</td><td>El usuario confirma «Sí, empezar»</td><td>Borra todo y vuelve a pedir el nombre</td><td>Cancela y conserva todo</td></tr>
+    <tr><td>Continuar</td><td>Hay partida (nombre guardado)</td><td>Abre la revista en la app</td><td>Aviso: «Primero toca Iniciar nueva experiencia»</td></tr>
+    <tr><td>Escanear</td><td>La cámara reconoce una página con sello</td><td>Muestra el modelo; +20 si es nueva</td><td>Sigue buscando: «Apunta a una página»</td></tr>
+    <tr><td>Galería 3D</td><td>La página del modelo ya se escaneó</td><td>Abre el visor del modelo</td><td>Tarjeta con candado y la página que falta</td></tr>
+    <tr><td>Examen</td><td>12 o más aciertos de 15</td><td>Logro Piloto y +50 pts (una vez)</td><td>Mensaje según aciertos y opción de repetir</td></tr>
+    <tr><td>Examen perfecto</td><td>15 de 15</td><td>Secreto: pintura de oro</td><td>El dorado sigue con candado</td></tr>
+    <tr><td>Secretos (opcionales)</td><td>5 toques al claxon en menos de 2 s entre toques; escanear la contraportada</td><td>Logro secreto, vibración y aviso</td><td>La tabla muestra «Logro secreto» con su pista</td></tr>
+  </tbody>
+</table>
+<p>Ninguna actividad opcional bloquea el avance: se puede presentar el examen sin haber escaneado todo, aunque las preguntas cubren las diez secciones y por eso conviene recorrerlas antes.</p>
+<figure class="fig">
+<svg viewBox="0 0 720 990" width="96%" style="display:block;margin:0 auto">
+  <defs>
+    <marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0B2A5E"/></marker>
+    <marker id="fr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3B6DB8"/></marker>
+  </defs>
+  <g font-size="11.5" text-anchor="middle" fill="#10203F">
+    <!-- inicio -->
+    <rect x="250" y="10" width="220" height="40" rx="20" fill="#0B2A5E"/><text x="360" y="35" fill="#fff" font-weight="600">Abrir la app · logo 2 s</text>
+    <path d="M360 50 V82" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/>
+    <polygon points="360,84 460,118 360,152 260,118" fill="#F5C211"/><text x="360" y="115" font-weight="600">¿Hay nombre</text><text x="360" y="130" font-weight="600">guardado?</text>
+    <path d="M460 118 H498" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/><text x="478" y="110" font-size="10">No</text>
+    <rect x="500" y="94" width="200" height="48" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="600" y="114">Bienvenida:</text><text x="600" y="130">escribe tu nombre</text>
+    <path d="M600 142 V210 H512" stroke="#0B2A5E" stroke-width="2" fill="none" marker-end="url(#fr)"/>
+    <path d="M360 152 V186" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/><text x="372" y="172" font-size="10" text-anchor="start">Sí</text>
+    <!-- menú -->
+    <rect x="210" y="188" width="300" height="54" rx="10" fill="#0B2A5E"/><text x="360" y="210" fill="#fff" font-weight="600">Menú principal</text>
+    <text x="360" y="228" fill="#C9D7F0" font-size="10">Nueva experiencia · Continuar · Logros · Configuración · Créditos · Salir</text>
+    <path d="M210 215 H172" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/>
+    <rect x="14" y="186" width="156" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="92" y="206" font-weight="600">Nueva experiencia</text><text x="92" y="222" font-size="10">confirma · borra todo</text><text x="92" y="237" font-size="10">· vuelve a pedir nombre</text>
+    <path d="M92 252 V316 H208" stroke="#0B2A5E" stroke-width="2" fill="none" marker-end="url(#fr)"/>
+    <path d="M360 242 V290" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/><text x="372" y="270" font-size="10" text-anchor="start">Continuar</text>
+    <!-- revista -->
+    <rect x="210" y="292" width="300" height="50" rx="10" fill="#1F4E9C"/><text x="360" y="313" fill="#fff" font-weight="600">Revista en la app</text><text x="360" y="330" fill="#C9D7F0" font-size="10">barra de páginas x/10 · último examen</text>
+    <path d="M360 342 V360 M95 360 H625 M95 360 V378 M265 360 V378 M445 360 V378 M625 360 V378" stroke="#0B2A5E" stroke-width="2" fill="none"/>
+    <rect x="25" y="380" width="140" height="36" rx="8" fill="#0B2A5E"/><text x="95" y="403" fill="#fff" font-weight="600">Escanear revista</text>
+    <rect x="195" y="380" width="140" height="36" rx="8" fill="#0B2A5E"/><text x="265" y="403" fill="#fff" font-weight="600">Galería 3D</text>
+    <rect x="375" y="380" width="140" height="36" rx="8" fill="#0B2A5E"/><text x="445" y="403" fill="#fff" font-weight="600">Examen AR</text>
+    <rect x="555" y="380" width="140" height="36" rx="8" fill="#0B2A5E"/><text x="625" y="403" fill="#fff" font-weight="600">Logros · Cómo usar</text>
+    <!-- escanear -->
+    <path d="M95 416 V444" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/>
+    <polygon points="95,446 180,480 95,514 10,480" fill="#F5C211"/><text x="95" y="477" font-weight="600" font-size="10.5">¿Reconoce una</text><text x="95" y="491" font-weight="600" font-size="10.5">página con sello?</text>
+    <path d="M10 480 H4 V398 H23" stroke="#3B6DB8" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#fr2)"/><text x="16" y="440" font-size="9.5" fill="#3B6DB8" text-anchor="start">No: «apunta»</text>
+    <path d="M95 514 V546" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/><text x="105" y="532" font-size="10" text-anchor="start">Sí</text>
+    <rect x="10" y="548" width="170" height="62" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="95" y="569" font-weight="600">Modelo 3D</text><text x="95" y="585" font-size="10">Rotar · Zoom · Color · Sonido</text><text x="95" y="600" font-size="10">Ficha (i) · Acción del modelo</text>
+    <path d="M95 610 V638" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/>
+    <rect x="10" y="640" width="170" height="56" rx="10" fill="#1FA971"/><text x="95" y="661" fill="#fff" font-weight="600">+20 página · +10 interacción</text><text x="95" y="678" fill="#fff" font-size="10">aviso, sonido y barra x/10</text>
+    <path d="M180 668 H196 V430 H180" stroke="#3B6DB8" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/><text x="200" y="560" font-size="9.5" fill="#3B6DB8" text-anchor="start" transform="rotate(90 200 560)">otra página</text>
+    <rect x="10" y="726" width="170" height="74" rx="10" fill="#fff" stroke="#3B6DB8" stroke-dasharray="5 3"/><text x="95" y="746" font-weight="600" fill="#3B6DB8">Opcional: secretos</text><text x="95" y="763" font-size="10">5 toques al claxon (pág. 5)</text><text x="95" y="778" font-size="10">contraportada sin sello</text><text x="95" y="793" font-size="10">(pág. 18)</text>
+    <path d="M95 696 V724" stroke="#3B6DB8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fr2)"/>
+    <!-- galería -->
+    <path d="M265 416 V446" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/>
+    <rect x="200" y="448" width="130" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="265" y="470" font-size="10.5">Solo abre modelos</text><text x="265" y="485" font-size="10.5">ya escaneados</text><text x="265" y="502" font-size="10.5" font-weight="600">→ Visor 3D</text>
+    <!-- examen -->
+    <path d="M445 416 V446" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/>
+    <rect x="360" y="448" width="170" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="445" y="470" font-weight="600">15 preguntas A/B/C</text><text x="445" y="486" font-size="10">verde o rojo + explicación</text><text x="445" y="501" font-size="10">resultado guardado</text>
+    <path d="M445 514 V540" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/>
+    <polygon points="445,542 520,574 445,606 370,574" fill="#F5C211"/><text x="445" y="578" font-weight="600">¿12 o más?</text>
+    <path d="M520 574 H556" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/><text x="536" y="567" font-size="10">No</text>
+    <rect x="558" y="544" width="150" height="62" rx="10" fill="#E8EEF8" stroke="#D8352A"/><text x="633" y="565" font-size="10.5">Mensaje según aciertos</text><text x="633" y="581" font-size="10.5" font-weight="600">Repetir examen</text><text x="633" y="596" font-size="9.5" fill="#5B6B88">sin perder puntos</text>
+    <path d="M633 544 V480 H532" stroke="#3B6DB8" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#fr2)"/>
+    <path d="M445 606 V636" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/><text x="455" y="624" font-size="10" text-anchor="start">Sí</text>
+    <rect x="370" y="638" width="150" height="40" rx="10" fill="#1FA971"/><text x="445" y="663" fill="#fff" font-weight="600">Piloto · +50 pts</text>
+    <path d="M445 678 V706" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/>
+    <polygon points="445,708 515,738 445,768 375,738" fill="#F5C211"/><text x="445" y="742" font-weight="600">¿15 de 15?</text>
+    <path d="M445 768 V800" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/><text x="455" y="788" font-size="10" text-anchor="start">Sí</text>
+    <rect x="360" y="802" width="170" height="52" rx="10" fill="#fff" stroke="#3B6DB8" stroke-dasharray="5 3"/><text x="445" y="824" font-weight="600" fill="#3B6DB8">Secreto: pintura de oro</text><text x="445" y="841" font-size="10">sexto color en todos los modelos</text>
+    <path d="M515 738 H560 V930 H542" stroke="#0B2A5E" stroke-width="2" fill="none" marker-end="url(#fr)"/><text x="535" y="730" font-size="10">No</text>
+    <path d="M445 854 V900" stroke="#0B2A5E" stroke-width="2" marker-end="url(#fr)"/>
+    <path d="M95 800 V930 H176" stroke="#3B6DB8" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#fr2)"/>
+    <path d="M265 514 V900" stroke="#3B6DB8" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#fr2)"/>
+    <!-- final -->
+    <rect x="178" y="902" width="362" height="58" rx="12" fill="#0B2A5E"/><text x="359" y="926" fill="#F5C211" font-weight="600">Tabla de logros: 8 de 8 · páginas 10/10</text><text x="359" y="944" fill="#fff" font-size="10">todo queda guardado con PlayerPrefs</text>
+  </g>
+</svg>
+  <figcaption>Ruta del jugador de AutoMundo AR: decisiones (rombos), actividades opcionales (punteado) y condiciones para avanzar.</figcaption>
+</figure>
+
+<h2 id="c3-2">3.2 Mecánicas, dinámicas y emociones (MDA)</h2>
+<p>Con el marco MDA (Hunicke, LeBlanc y Zubek) se separan las reglas que el equipo programó (mecánicas), los comportamientos que se espera que provoquen (dinámicas) y las emociones que se pretende favorecer. Las emociones son resultados buscados, no estados comprobados con usuarios.</p>
+<table>
+  <caption>Mecánicas, dinámicas y emociones de AutoMundo AR</caption>
+  <thead><tr><th style="width:31%">Mecánica</th><th style="width:34%">Dinámica esperada</th><th>Emoción buscada</th></tr></thead>
+  <tbody>
+    <tr><td>Escanear una página nueva da +20 pts y enciende un punto de la barra</td><td>Recorrer la revista completa en el orden que se quiera</td><td>Curiosidad y sensación de avance</td></tr>
+    <tr><td>Cada interacción nueva por modelo da +10 pts (una sola vez)</td><td>Probar todos los botones en vez de repetir el mismo</td><td>Descubrimiento y control</td></tr>
+    <tr><td>Acción distinta en cada modelo (desarmar, frenar, arrancar…)</td><td>Esperar qué hará el siguiente modelo</td><td>Sorpresa y asombro</td></tr>
+    <tr><td>Ficha técnica del modelo y logro Curioso por leer las diez</td><td>Leer los datos antes del examen</td><td>Interés por aprender</td></tr>
+    <tr><td>Barra de progreso x/10 en cuatro pantallas</td><td>Completar la colección</td><td>Sensación de avance</td></tr>
+    <tr><td>Ocho logros con condición visible y cuánto falta</td><td>Perseguir metas concretas</td><td>Satisfacción por completar</td></tr>
+    <tr><td>Logros secretos con pista</td><td>Volver a mirar la revista impresa con atención</td><td>Curiosidad y sorpresa</td></tr>
+    <tr><td>Galería 3D que solo abre lo escaneado</td><td>Coleccionar los diez modelos</td><td>Sentido de posesión</td></tr>
+    <tr><td>Examen con umbral 12/15, repetible</td><td>Repasar y reintentar</td><td>Reto y satisfacción por el aprendizaje</td></tr>
+    <tr><td>Mensaje según aciertos y explicación por pregunta</td><td>Autoevaluarse y corregir</td><td>Orientación, no frustración</td></tr>
+    <tr><td>Pintura de oro con 15/15</td><td>Buscar la vuelta perfecta</td><td>Orgullo</td></tr>
+  </tbody>
+</table>
+
+<h2 id="c3-3">3.3 Reglas, desafíos y elecciones</h2>
+<table>
+  <caption>Reglas del sistema</caption>
+  <thead><tr><th style="width:34%">Regla</th><th>Detalle</th></tr></thead>
+  <tbody>
+    <tr><td>Registro</td><td>La primera vez se pide un nombre (máximo 14 caracteres, no puede quedar vacío).</td></tr>
+    <tr><td>Puntos por página</td><td>+20 la primera vez que se reconoce cada una de las 10 páginas. La contraportada no cuenta como página.</td></tr>
+    <tr><td>Puntos por interacción</td><td>+10 la primera vez que se usa cada interacción (rotar, zoom, color, sonido, acción) en cada modelo.</td></tr>
+    <tr><td>Examen</td><td>15 preguntas de tres opciones; se aprueba con 12. Se guarda el último resultado, el mejor porcentaje y el número de intentos.</td></tr>
+    <tr><td>Aprobar</td><td>+50 pts y logro Piloto, una sola vez aunque se apruebe de nuevo.</td></tr>
+    <tr><td>Logros</td><td>Se desbloquean una sola vez y no se pierden, salvo con «Iniciar nueva experiencia».</td></tr>
+    <tr><td>Nueva experiencia</td><td>Pide confirmación y borra todo: nombre, configuración, progreso, examen y logros.</td></tr>
+  </tbody>
+</table>
+<p><b>Elecciones del usuario.</b> El lector decide el orden de las páginas, qué interacciones prueba, si lee o no las fichas, cuándo presenta el examen y cuántas veces lo repite, y si busca los secretos. Lo único condicionado es la galería (requiere haber escaneado) y el color dorado (requiere 15/15).</p>
+<p><b>Dificultad y flujo.</b> Los primeros desafíos no tienen forma de fallar; la dificultad aparece con las metas de colección (diez páginas, diez fichas) y llega al máximo en el examen. Las preguntas combinan tres tipos —opción múltiple, «toca la pieza» y «escanea la página»— y muestran la sección de la revista donde está la respuesta, salvo las de escaneo, que solo dicen «Busca la página en tu revista» para no revelarla. El umbral de 12/15 deja margen de error; el 15/15 es el reto para quien ya domina el tema.</p>
+<p><b>Teoría de juegos.</b> Como la experiencia es individual, no existe una situación estratégica entre jugadores en la que tenga sentido un equilibrio de Nash. Sí se puede notar que, dentro de las reglas, explorar todo es una estrategia dominante: ninguna acción resta puntos, así que el sistema empuja al lector a probarlo todo, que es justamente el objetivo educativo.</p>
+
+<!-- ============================== CAPÍTULO 4 ============================== -->
+<h1 class="capitulo" id="c4"><small>CAPÍTULO 4</small>Proceso de diseño visual y de interfaces</h1>
+
+<h2 id="c4-1">4.1 Bocetaje y evolución de las interfaces</h2>
+<p>El diseño pasó por tres momentos: los bocetos del documento preliminar (7 de octubre), el boceto digital de 13 pantallas del primer avance (4 de noviembre) y la implementación final en Unity con las tres escenas (28 de noviembre). En cada interfaz se presenta el boceto digital, los cambios y la captura final, tomada en Unity con la app en ejecución.</p>
+<figure class="fig">
+  <img class="media" src="img/preliminar-p3.jpg" style="width:62%">
+  <figcaption>Primer boceto (documento preliminar, 7 de octubre): menú de cuatro botones, cámara con botones R Z C S y examen de 8 preguntas.</figcaption>
+</figure>
+
+<h3>Menú principal</h3>
+<figure class="fig">
+  <div class="telefonos"><div><img src="img/boceto-02-menu.jpg"><span>Boceto (4 nov)</span></div><div><img src="cap/05_menu_principal.jpg"><span>Final en Unity</span></div><div><img src="cap/45_menu_final.jpg"><span>Final, con progreso</span></div></div>
+  <figcaption>Menú principal: del boceto con cuatro accesos a las seis opciones que pide la rúbrica.</figcaption>
+</figure>
+<p><b>Cambios:</b> el boceto tenía «Escanear revista» como botón principal y cuatro accesos (Logros, Configuración, Créditos, Salir). La versión final sigue la rúbrica: Iniciar nueva experiencia, Continuar, Logros, Configuración, Créditos y Salir. Escanear pasó a la portada de la revista dentro de la app (escena Revista). Se agregó el resumen «Logros: n/8 · Examen» bajo la barra de páginas, y el saludo usa el nombre del usuario.</p>
+
+<h3>Exploración en realidad aumentada</h3>
+<figure class="fig">
+  <div class="telefonos"><div><img src="img/boceto-03-camara-buscando.jpg"><span>Boceto: buscando</span></div><div><img src="img/boceto-04-camara-modelo.jpg"><span>Boceto: modelo</span></div><div><img src="cap/11_camara_buscando.jpg"><span>Final: buscando</span></div><div><img src="cap/12_modelo_deportivo.jpg"><span>Final: modelo</span></div></div>
+  <figcaption>Cámara AR. Las capturas finales se tomaron en Unity con el botón «Simular página», por eso el fondo es azul; en el iPhone se ve la imagen de la cámara.</figcaption>
+</figure>
+<p><b>Cambios:</b> los puntos de páginas encontradas pasaron de 5 a 10; la tira de colores pasó de 5 a 6 muestras (la sexta, dorada, con candado); se agregaron el botón de ficha (i) en la pastilla del modelo y el aviso de «Modelo provisional», que desapareció al integrar los modelos finales. El visor de esquinas y la fila R Z C S se conservaron desde el primer boceto.</p>
+
+<h3>Logros y barra de progreso</h3>
+<figure class="fig">
+  <div class="telefonos"><div><img src="img/boceto-10-logros.jpg"><span>Boceto (3 insignias)</span></div><div><img src="cap/06_logros_bloqueados.jpg"><span>Final: al empezar</span></div><div><img src="cap/43_logros_completos.jpg"><span>Final: 8 de 8</span></div></div>
+  <figcaption>Tabla de logros: del boceto con tres insignias a la tabla final con ocho logros y dos barras.</figcaption>
+</figure>
+<p><b>Cambios:</b> de 3 insignias a 8 logros (5 a la vista y 3 secretos); se agregó una segunda barra, «Logros desbloqueados n/8», y el resumen del último examen. Cada logro pendiente dice cuánto falta y los secretos aparecen como «Logro secreto» con su pista.</p>
+
+<h3>Evaluación</h3>
+<figure class="fig">
+  <div class="telefonos"><div><img src="img/boceto-08-examen.jpg"><span>Boceto (8 preguntas)</span></div><div><img src="cap/35_examen_pregunta.jpg"><span>Final: pregunta</span></div><div><img src="cap/36_examen_correcta.jpg"><span>Final: acierto</span></div><div><img src="cap/37_examen_incorrecta.jpg"><span>Final: error</span></div></div>
+  <figcaption>Pantalla de evaluación: estados normal, correcto (verde) e incorrecto (rojo con la respuesta correcta en verde).</figcaption>
+</figure>
+<p><b>Cambios:</b> de 8 a 15 preguntas; se agregó el rótulo del tipo de pregunta y la explicación después de responder («¡Correcto!» o «Casi.» seguido del porqué). Las preguntas de escaneo dejaron de mostrar la ilustración, que revelaba la respuesta.</p>
+
+<h3>Resultados y retroalimentación</h3>
+<figure class="fig">
+  <div class="telefonos"><div><img src="img/boceto-09-resultado.jpg"><span>Boceto</span></div><div><img src="cap/38_resultado_11_de_15.jpg"><span>Final: 11 de 15</span></div><div><img src="cap/39_resultado_perfecto.jpg"><span>Final: 15 de 15</span></div></div>
+  <figcaption>Resultado del examen: porcentaje, correctas, incorrectas y mensaje según los aciertos.</figcaption>
+</figure>
+<p><b>Cambios:</b> el boceto mostraba solo «7/8». La versión final muestra el porcentaje en grande, las respuestas correctas e incorrectas por separado (requisito de la rúbrica), uno de cinco mensajes según los aciertos con el nombre del usuario, y los botones Volver a la revista, Repetir examen y Ver logros.</p>
+
+<h2 id="c4-2">4.2 Colores e identidad visual</h2>
+<p>La identidad parte del documento preliminar, que pedía azul y blanco. Se eligió un azul marino profundo como color de la marca porque es el color de la revista impresa y da contraste alto con el blanco; el ámbar se reservó exclusivamente para puntos, insignias y recompensas, de modo que el usuario aprende que «amarillo = premio». El rojo y el verde solo aparecen con significado: el rojo es error (y el auto deportivo, protagonista de la marca) y el verde es acierto y progreso completado.</p>
+<div class="paleta">
+  <div><i style="background:#0B2A5E"></i><span><b>Marino</b><br>#0B2A5E</span></div>
+  <div><i style="background:#071B3F"></i><span><b>Nocturno</b><br>#071B3F</span></div>
+  <div><i style="background:#1F4E9C"></i><span><b>Azul</b><br>#1F4E9C</span></div>
+  <div><i style="background:#E8EEF8"></i><span><b>Hielo</b><br>#E8EEF8</span></div>
+  <div><i style="background:#F5C211"></i><span><b>Ámbar</b><br>#F5C211</span></div>
+  <div><i style="background:#D8352A"></i><span><b>Rojo</b><br>#D8352A</span></div>
+</div>
+<table>
+  <caption>Paleta y función de cada color</caption>
+  <thead><tr><th style="width:20%">Color</th><th style="width:30%">Uso en la interfaz</th><th>Justificación</th></tr></thead>
+  <tbody>
+    <tr><td>Marino #0B2A5E</td><td>Encabezados, fondos de menú, títulos</td><td>Color principal de la revista: une papel y app y da un contraste de más de 13:1 con el blanco.</td></tr>
+    <tr><td>Nocturno #071B3F</td><td>Fondo de cámara y visor 3D</td><td>Más profundo que el marino para que el modelo destaque.</td></tr>
+    <tr><td>Azul #1F4E9C</td><td>Botón de acción principal</td><td>Distingue la acción principal de las secundarias (hielo con contorno azul).</td></tr>
+    <tr><td>Hielo #E8EEF8</td><td>Tarjetas y botones secundarios</td><td>Fondo claro que agrupa sin competir con el contenido.</td></tr>
+    <tr><td>Ámbar #F5C211</td><td>Puntos, insignias, avisos de logro, motivo de cortes</td><td>Reservado a recompensas: el usuario lo asocia con ganar. Siempre con texto marino encima.</td></tr>
+    <tr><td>Rojo #D8352A / Verde #1FA971</td><td>Error / acierto y progreso</td><td>Retroalimentación inmediata del examen y estados de logro; nunca decorativos.</td></tr>
+    <tr><td>Tinta #10203F / Gris #5B6B88</td><td>Texto principal / secundario</td><td>Jerarquía de lectura sobre fondos claros.</td></tr>
+  </tbody>
+</table>
+<p>La tipografía es <b>Barlow Condensed Bold Italic</b> para títulos —su inclinación recuerda la velocidad, igual que los tres cortes diagonales del logotipo— y <b>Barlow</b> para texto, legible en tamaños pequeños. Ningún texto de la app mide menos de 32 px sobre un lienzo de 1080.</p>
+
+<h2 id="c4-3">4.3 Iconografía, jerarquía y retroalimentación visual</h2>
+<div class="insignias">
+  <div><img src="img/ic_rotar.png" style="background:#0B2A5E;border-radius:50%;padding:6pt">Rotar</div>
+  <div><img src="img/ic_zoom.png" style="background:#0B2A5E;border-radius:50%;padding:6pt">Zoom</div>
+  <div><img src="img/ic_color.png" style="background:#0B2A5E;border-radius:50%;padding:6pt">Color</div>
+  <div><img src="img/ic_sonido.png" style="background:#0B2A5E;border-radius:50%;padding:6pt">Sonido</div>
+  <div><img src="img/ic_info.png" style="background:#0B2A5E;border-radius:50%;padding:6pt">Ficha</div>
+  <div><img src="img/ic_desarmar.png" style="background:#1F4E9C;border-radius:50%;padding:6pt">Acción</div>
+  <div><img src="img/ic_candado.png" style="background:#0B2A5E;border-radius:50%;padding:6pt">Candado</div>
+  <div><img src="img/ic_estrella.png" style="background:#F5C211;border-radius:50%;padding:6pt">Puntos</div>
+</div>
+<table>
+  <caption>Elementos visuales y su relación con la gamificación</caption>
+  <thead><tr><th style="width:15%">Elemento</th><th style="width:20%">Función</th><th style="width:22%">Por qué así</th><th style="width:15%">Qué comunica</th><th style="width:13%">Mecánica</th><th>Del boceto a la versión final</th></tr></thead>
+  <tbody>
+    <tr><td><b>Botones R Z C S</b></td><td>Rotar, acercar, pintar y sonar el modelo</td><td>Círculos de 148 px con ícono y letra; se ponen ámbar cuando están activos</td><td>Qué se puede hacer y qué está encendido</td><td>+10 pts por interacción nueva</td><td>Se conservaron; se agregó el estado activo ámbar y la etiqueta bajo cada botón.</td></tr>
+    <tr><td><b>Botón de acción</b></td><td>Ejecutar la animación del modelo</td><td>Botón ancho azul con ícono propio de cada modelo</td><td>«Este modelo hace algo especial»</td><td>Logro Mecánico (V8), easter egg del claxon</td><td>De 6 a 11 acciones con 11 íconos distintos.</td></tr>
+    <tr><td><b>Barra de progreso</b></td><td>Mostrar páginas descubiertas</td><td>Barra ámbar sobre marino con contador x/10</td><td>Cuánto falta para completar</td><td>Logro Coleccionista</td><td>De 5 a 10 páginas; aparece en menú, portada, galería y logros.</td></tr>
+    <tr><td><b>Insignias</b></td><td>Representar cada logro</td><td>Escudo con símbolo; gris si está pendiente, a color al ganarlo</td><td>Qué logró y qué le falta</td><td>Sistema de logros</td><td>De 3 a 8 insignias dibujadas en el mismo estilo vectorial.</td></tr>
+    <tr><td><b>Aviso flotante</b></td><td>Confirmar puntos y logros</td><td>Pastilla ámbar arriba, entra y sale sola, en cola</td><td>«Lo que hiciste contó»</td><td>Refuerzo inmediato</td><td>Se agregó la cola para que varios avisos no se encimen.</td></tr>
+    <tr><td><b>Pastilla de puntos</b></td><td>Mostrar el total de puntos</td><td>Estrella y número en ámbar, arriba a la derecha de todas las pantallas</td><td>Avance acumulado</td><td>Puntos</td><td>Igual que el boceto; ahora se actualiza con un evento.</td></tr>
+    <tr><td><b>Candado dorado</b></td><td>Bloquear el sexto color</td><td>Candado sobre la muestra dorada</td><td>«Hay algo más que ganar»</td><td>Easter egg de oro (acceso, SAPS)</td><td>No existía en el boceto; se agregó con los easter eggs.</td></tr>
+    <tr><td><b>Sello AR (revista)</b></td><td>Indicar qué páginas escanear</td><td>Sello «Escanea aquí» junto a la imagen</td><td>Dónde hay contenido AR</td><td>Exploración</td><td>Se agregó a las 10 páginas; la contraportada no lo lleva a propósito.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================== CAPÍTULO 5 ============================== -->
+<h1 class="capitulo" id="c5"><small>CAPÍTULO 5</small>Catálogo de elementos de gamificación</h1>
+<p>Cada elemento relevante tiene su ficha técnica. Primero los sistemas (barra de progreso, puntos, retroalimentación, examen) y después el catálogo completo de logros y los tres easter eggs.</p>
+
+<div class="ficha"><header><img src="img/ic_estrella.png" style="background:#F5C211;border-radius:50%;padding:4pt"><div><small>Sistema</small><h4>Barra de progreso</h4></div></header><dl>
+  <dt>Descripción</dt><dd>Barra ámbar con contador «x/10» de páginas descubiertas; una segunda barra mide los logros (n/8) y otra el avance dentro del examen (n/15).</dd>
+  <dt>Dónde aparece</dt><dd>Menú principal, portada de la revista en la app, galería, tabla de logros, examen y cámara (diez puntos).</dd>
+  <dt>Motivación</dt><dd>Sensación de avance y meta visible (Desarrollo y logro, Octalysis 2).</dd>
+  <dt>Implementación</dt><dd><code>Barra.Fijar(avance)</code> estira el relleno; cada pantalla la actualiza en <code>AlEntrar()</code> con <code>Progreso.Descubiertos</code>.</dd>
+  <dt>Persistencia</dt><dd>Claves <code>descubierto_&lt;modelo&gt;</code> en PlayerPrefs.</dd>
+</dl></div>
+
+<div class="ficha"><header><img src="img/ic_estrella.png" style="background:#F5C211;border-radius:50%;padding:4pt"><div><small>Sistema</small><h4>Puntos</h4></div></header><dl>
+  <dt>Descripción</dt><dd>+20 por página nueva, +10 por interacción nueva en cada modelo, +50 al aprobar el examen (una vez).</dd>
+  <dt>Motivación</dt><dd>Refuerzo positivo inmediato; empuja a probar interacciones nuevas en lugar de repetir.</dd>
+  <dt>Feedback</dt><dd>Aviso «+20 pts · Auto deportivo descubierto», «+10 pts · Nueva interacción» con sonido de logro; la pastilla de puntos cambia en todas las pantallas.</dd>
+  <dt>Implementación</dt><dd><code>Progreso.Descubrir</code>, <code>Progreso.Interactuar</code> y <code>Progreso.AprobarExamen</code>; el evento <code>Progreso.AlCambiar</code> refresca los contadores.</dd>
+  <dt>Persistencia</dt><dd>Clave <code>puntos</code> y una clave por interacción: <code>interaccion_&lt;modelo&gt;_&lt;acción&gt;</code>.</dd>
+</dl></div>
+
+<div class="ficha"><header><img src="img/ic_check.png" style="background:#1FA971;border-radius:50%;padding:4pt"><div><small>Sistema</small><h4>Retroalimentación</h4></div></header><dl>
+  <dt>Descripción</dt><dd>Avisos flotantes en cola, siete efectos de sonido (clic, deslizar, página encontrada, logro, error, claxon, motor), vibración en los easter eggs, colores verde y rojo en el examen.</dd>
+  <dt>Motivación</dt><dd>Que cada acción tenga respuesta en menos de un segundo (flujo).</dd>
+  <dt>Implementación</dt><dd><code>AvisoPuntos.Mostrar</code> (cola con fundido), <code>Sonidos.Instancia</code>, <code>Sonidos.Vibrar()</code>.</dd>
+  <dt>Persistencia</dt><dd>No aplica; el volumen de los efectos sí se guarda (<code>volumen_efectos</code>).</dd>
+</dl></div>
+
+<div class="ficha"><header><img src="img/ic_examen.png" style="background:#1F4E9C;border-radius:50%;padding:4pt"><div><small>Sistema</small><h4>Examen AR</h4></div></header><dl>
+  <dt>Descripción</dt><dd>15 preguntas de tres tipos (opción múltiple, toca la pieza, escanea la página), al menos una por sección, con tres opciones A/B/C. Se responde con botones.</dd>
+  <dt>Condición</dt><dd>Aprobar con 12; 15 de 15 abre el secreto de la pintura de oro.</dd>
+  <dt>Feedback</dt><dd>En cada pregunta: verde o rojo, «¡Correcto!» o «Casi.» con la explicación. Al final: porcentaje, correctas, incorrectas y uno de cinco mensajes.</dd>
+  <dt>Implementación</dt><dd><code>PantallaExamen.Responder</code>, <code>PantallaResultado.AlEntrar</code>, <code>Revista.Calificar</code>.</dd>
+  <dt>Persistencia</dt><dd><code>examen_correctas</code>, <code>examen_incorrectas</code>, <code>examen_porcentaje</code>, <code>examen_mejor</code>, <code>examen_intentos</code>.</dd>
+</dl></div>
+
+<h2 id="c5-1">5.1 Catálogo de logros</h2>
+<p>Hay ocho logros: cinco visibles desde el principio y tres secretos. Todos se guardan con la clave <code>logro_&lt;id&gt;</code> y se comprueban en el momento exacto en que ocurre la acción, mediante <code>Logros.Desbloquear(id)</code>, que solo actúa la primera vez.</p>
+<div class="insignias">
+  <div><img src="img/ins_primera.png">Primera vuelta</div><div><img src="img/ins_coleccionista.png">Coleccionista</div><div><img src="img/ins_curioso.png">Curioso</div><div><img src="img/ins_mecanico.png">Mecánico</div><div><img src="img/ins_piloto.png">Piloto</div><div><img src="img/ins_claxon.png">Claxon secreto</div><div><img src="img/ins_copa.png">Copa escondida</div><div><img src="img/ins_oro.png">Pintura de oro</div>
+</div>
+<table>
+  <caption>Catálogo de logros (campos obligatorios)</caption>
+  <thead><tr><th style="width:12%">Logro</th><th style="width:15%">Condición exacta</th><th style="width:13%">Tipo de jugador</th><th style="width:14%">Motivación</th><th style="width:15%">Feedback</th><th style="width:18%">Implementación</th><th>Persistencia</th></tr></thead>
+  <tbody>
+    <tr><td><b>Primera vuelta</b><br>Primera página escaneada</td><td>Reconocer cualquier página por primera vez</td><td>Bartle: triunfador · HEXAD: jugador</td><td>Victoria temprana que enseña el sistema</td><td>Aviso «Logro desbloqueado · Primera vuelta» + sonido</td><td><code>PantallaCamara.Mostrar</code> → <code>Progreso.Descubrir</code></td><td><code>logro_primera</code></td></tr>
+    <tr><td><b>Coleccionista</b><br>Revista completa</td><td>Escanear las 10 páginas con sello</td><td>Bartle: explorador y triunfador</td><td>Recorrer toda la revista</td><td>Aviso + insignia a color; «Te faltan n páginas» mientras tanto</td><td><code>Progreso.Coleccionista</code> (10 claves <code>descubierto_</code>)</td><td><code>logro_coleccionista</code></td></tr>
+    <tr><td><b>Curioso</b><br>Lector de fichas</td><td>Abrir la ficha (i) de los 10 modelos</td><td>Kim: explorar · HEXAD: espíritu libre</td><td>Leer los datos que luego pregunta el examen</td><td>Aviso; «Llevas n de 10 fichas»</td><td><code>Logros.LeerFicha</code> en <code>Ficha.Abrir</code></td><td><code>logro_curioso</code>, <code>ficha_&lt;id&gt;</code></td></tr>
+    <tr><td><b>Mecánico</b><br>Motor desarmado</td><td>Tocar «Desarmar» en el motor V8</td><td>Bartle: explorador</td><td>Ver la vista explosionada del motor</td><td>Aviso + animación de las piezas separándose</td><td><code>PantallaCamara.AccionDelModelo</code></td><td><code>logro_mecanico</code></td></tr>
+    <tr><td><b>Piloto</b><br>Examen aprobado</td><td>12 o más aciertos de 15</td><td>Bartle: triunfador · HEXAD: triunfador</td><td>Demostrar lo aprendido</td><td>«Aprobado · insignia Piloto», +50 pts</td><td><code>Progreso.AprobarExamen</code> en <code>PantallaResultado</code></td><td><code>logro_piloto</code></td></tr>
+    <tr><td><b>Claxon secreto</b> (secreto)</td><td>5 toques seguidos a «Tocar claxon» del clásico, con menos de 2 s entre toques</td><td>Bartle: explorador · HEXAD: disruptor</td><td>Premiar la curiosidad</td><td>El auto despega y da dos vueltas; vibración; «¡Easter egg! Encontraste el claxon secreto»</td><td><code>PantallaCamara.ClaxonSecreto</code></td><td><code>logro_claxon</code></td></tr>
+    <tr><td><b>Copa escondida</b> (secreto)</td><td>Escanear la contraportada (pág. 18), que no lleva sello AR</td><td>Bartle: explorador</td><td>Mirar la revista impresa con atención</td><td>Aparece la Copa AutoMundo; vibración; aviso de easter egg</td><td><code>PantallaCamara.Mostrar</code> con <code>Revista.ModeloSecreto</code></td><td><code>logro_copa</code></td></tr>
+    <tr><td><b>Pintura de oro</b> (secreto)</td><td>15 de 15 en el examen</td><td>HEXAD: triunfador · Kim: expresar</td><td>Reto máximo de dominio</td><td>Vibración, aviso, y se abre el sexto color dorado en todos los modelos</td><td><code>PantallaResultado.AlEntrar</code>, <code>ControlesModelo.ElegirColor</code></td><td><code>logro_oro</code></td></tr>
+  </tbody>
+</table>
+<figure class="fig">
+  <div class="telefonos"><div><img src="cap/06_logros_bloqueados.jpg"><span>Todos bloqueados</span></div><div><img src="cap/33_logros_parcial.jpg"><span>A mitad del recorrido</span></div><div><img src="cap/34_logros_parcial_abajo.jpg"><span>Secretos aún ocultos</span></div><div><img src="cap/44_logros_completos_abajo.jpg"><span>Secretos ganados</span></div></div>
+  <figcaption>Menú de logros: estados bloqueado y desbloqueado. Los secretos se muestran como «Logro secreto» con su pista hasta ganarse.</figcaption>
+</figure>
+
+<h2 id="c5-2">5.2 Retroalimentación y evaluación</h2>
+<table>
+  <caption>Mensajes de la aplicación y cuándo aparecen</caption>
+  <thead><tr><th style="width:24%">Situación</th><th style="width:40%">Mensaje</th><th>Cómo se decide</th></tr></thead>
+  <tbody>
+    <tr><td>Primer registro</td><td>«¡Hola, Fidel! Te damos la bienvenida.»</td><td>Al guardar un nombre válido en la bienvenida.</td></tr>
+    <tr><td>Página nueva</td><td>«+20 pts · Auto deportivo descubierto»</td><td><code>Progreso.Descubrir</code> devuelve verdadero solo la primera vez.</td></tr>
+    <tr><td>Interacción nueva</td><td>«+10 pts · Nueva interacción»</td><td><code>Progreso.Interactuar</code> por modelo y tipo de botón.</td></tr>
+    <tr><td>Logro</td><td>«Logro desbloqueado · Coleccionista»</td><td><code>Logros.Desbloquear</code> solo la primera vez.</td></tr>
+    <tr><td>Easter egg</td><td>«¡Easter egg! Encontraste el claxon secreto» / «…la página secreta» / «…la pintura de oro»</td><td>Condición propia de cada secreto, con vibración.</td></tr>
+    <tr><td>Color bloqueado</td><td>«Color secreto · Una vuelta sin errores brilla en dorado.»</td><td>Al tocar el dorado sin el logro de oro; suena el error.</td></tr>
+    <tr><td>Acierto en el examen</td><td>«¡Correcto! El pistón sube y baja dentro del cilindro.»</td><td>La opción elegida es la correcta; se marca en verde.</td></tr>
+    <tr><td>Error en el examen</td><td>«Casi. El eléctrico funciona con batería.»</td><td>La opción elegida se marca en rojo y la correcta en verde.</td></tr>
+    <tr><td>Continuar sin partida</td><td>«Primero toca Iniciar nueva experiencia.»</td><td>Si no hay nombre guardado.</td></tr>
+  </tbody>
+</table>
+<table>
+  <caption>Mensaje final según la cantidad de aciertos (la misma tabla está en la página 14 de la revista)</caption>
+  <thead><tr><th style="width:18%">Aciertos</th><th style="width:28%">Titular</th><th>Mensaje (precedido por el nombre)</th></tr></thead>
+  <tbody>
+    <tr><td>15</td><td>¡VUELTA PERFECTA!</td><td>«no fallaste ni una. Conoces la revista de pe a pa.» + pintura de oro</td></tr>
+    <tr><td>12 a 14</td><td>¡A TODA MÁQUINA!</td><td>«aprobaste. Ya sabes lo que mueve a un auto.» + Piloto</td></tr>
+    <tr><td>9 a 11</td><td>TE FALTÓ POCO</td><td>«repasa las explicaciones y vuelve a intentarlo.»</td></tr>
+    <tr><td>5 a 8</td><td>SIGUE PRACTICANDO</td><td>«escanea las páginas y lee las fichas antes del siguiente intento.»</td></tr>
+    <tr><td>0 a 4</td><td>VUELVE A LA REVISTA</td><td>«lee las secciones con calma y prueba cada modelo en AR.»</td></tr>
+  </tbody>
+</table>
+<p>La función de estos mensajes en el aprendizaje es orientar el siguiente paso: los niveles bajos no castigan, mandan al lector a la parte de la experiencia que le falta (las fichas o la revista); los altos confirman el dominio. Cada pregunta, además, explica la respuesta correcta aunque se haya fallado, de modo que el examen también enseña.</p>
+
+<h2 id="c5-3">5.3 Easter eggs</h2>
+<p>La rúbrica pide al menos un easter egg con lógica programada; AutoMundo AR tiene tres. Cada uno tiene una pista en la revista impresa, un logro secreto y retroalimentación con vibración y aviso. Su propósito es premiar la observación y la experimentación (perfil explorador) y darle una razón para volver a la revista después de terminar las diez secciones.</p>
+<figure class="fig">
+  <div class="telefonos"><div><img src="cap/19_claxon_despega.jpg"><span>Claxon: el auto despega</span></div><div><img src="cap/28_copa_encontrada.jpg"><span>Contraportada: la copa</span></div><div><img src="cap/16_oro_bloqueado.jpg"><span>Oro con candado</span></div><div><img src="cap/42_deportivo_dorado.jpg"><span>Oro desbloqueado</span></div></div>
+  <figcaption>Los tres easter eggs en funcionamiento (capturas en Unity).</figcaption>
+</figure>
+<div class="ficha"><header><img src="img/ins_claxon.png"><div><small>Easter egg 1</small><h4>Claxon secreto</h4></div></header><dl>
+  <dt>Propósito</dt><dd>Premiar a quien prueba el botón más de lo necesario.</dd>
+  <dt>Pista</dt><dd>Página 5 (Clásicos) y la pista del logro: «Hay un secreto escondido en los clásicos».</dd>
+  <dt>Activación</dt><dd>Tocar «Tocar claxon» cinco veces seguidas, con menos de 2 segundos entre toques.</dd>
+  <dt>Recompensa</dt><dd>El auto despega, da dos vueltas en el aire y aterriza; logro Claxon secreto; vibración.</dd>
+  <dt>Funcionamiento</dt><dd>Contador de toques que se reinicia si pasan más de 2 s o si cambia el modelo.</dd>
+</dl></div>
+<!--CODIGO PantallaCamara.cs|private bool ClaxonSecreto()-->
+<div class="ficha"><header><img src="img/ins_copa.png"><div><small>Easter egg 2</small><h4>Copa escondida</h4></div></header><dl>
+  <dt>Propósito</dt><dd>Hacer que el lector mire la revista impresa con atención, no solo las páginas marcadas.</dd>
+  <dt>Pista</dt><dd>Contraportada: «AHORA MIRA MÁS DE CERCA» y «Pssst… esta página también tiene algo.»</dd>
+  <dt>Activación</dt><dd>Escanear la contraportada: es un undécimo Image Target sin sello AR.</dd>
+  <dt>Recompensa</dt><dd>Aparece la Copa AutoMundo (modelada por el equipo); «Levantar la copa» la eleva y la gira; logro Copa escondida.</dd>
+  <dt>Funcionamiento</dt><dd>El target secreto usa el índice 10 (<code>Revista.ModeloSecreto</code>), fuera de las 10 páginas: no suma a la barra ni a la galería.</dd>
+</dl></div>
+<!--CODIGO PantallaCamara.cs|private void Mostrar(int modelo, ControladorModelo controlador)-->
+<div class="ficha"><header><img src="img/ins_oro.png"><div><small>Easter egg 3</small><h4>Pintura de oro</h4></div></header><dl>
+  <dt>Propósito</dt><dd>Dar un reto final a quien ya aprobó.</dd>
+  <dt>Pista</dt><dd>Página 14 (fila 15/15 de la tabla de evaluación) y el aviso al tocar el color con candado.</dd>
+  <dt>Activación</dt><dd>Sacar 15 de 15 en el examen.</dd>
+  <dt>Recompensa</dt><dd>Se abre el sexto color, dorado y metálico, en el botón Color de todos los modelos; logro Pintura de oro.</dd>
+  <dt>Funcionamiento</dt><dd>Se activa en el resultado y se consulta cada vez que se abre la tira de colores.</dd>
+</dl></div>
+<!--CODIGO ControlesModelo.cs|public void ElegirColor(int indice)-->
+
+<!-- ============================== CAPÍTULO 6 ============================== -->
+<h1 class="capitulo" id="c6"><small>CAPÍTULO 6</small>Documentación técnica de implementación en Unity</h1>
+<p>La app se desarrolló en <b>Unity 6 (6000.5.7f1)</b> con Universal Render Pipeline, <b>Vuforia Engine 11.4.4</b>, TextMesh Pro e Input System, para iPhone en orientación vertical. El código completo está en GitHub: <b>github.com/elfidelon/AutoMundoAR</b>. Los fragmentos de este capítulo se copiaron automáticamente de los scripts de esa versión; cada uno indica su archivo y sus líneas.</p>
+<figure class="fig">
+<svg viewBox="0 0 700 250" width="100%">
+  <g font-size="11" text-anchor="middle">
+    <rect x="10" y="10" width="680" height="62" rx="10" fill="#0B2A5E"/>
+    <text x="350" y="32" fill="#F5C211" font-weight="600">Global (Resources/Global.prefab) · se crea solo al abrir la app y vive en las tres escenas</text>
+    <text x="350" y="52" fill="#fff">Música · Sonidos · AvisoPuntos · PanelAjustes (engrane) · Diálogo · fundido entre escenas</text>
+    <rect x="10" y="88" width="215" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="117" y="110" font-weight="600" fill="#0B2A5E">Escena Menu</text><text x="117" y="127">Inicio · Bienvenida · Menú</text><text x="117" y="142">Logros · Créditos</text>
+    <rect x="242" y="88" width="215" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="349" y="110" font-weight="600" fill="#0B2A5E">Escena Revista</text><text x="349" y="127">Portada · Cámara AR (11 targets)</text><text x="349" y="142">Galería · Visor 3D · Cómo usar</text>
+    <rect x="474" y="88" width="216" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="582" y="110" font-weight="600" fill="#0B2A5E">Escena Examen</text><text x="582" y="127">15 preguntas</text><text x="582" y="142">Resultado</text>
+    <rect x="10" y="170" width="160" height="40" rx="8" fill="#1F4E9C"/><text x="90" y="194" fill="#fff">Usuario (nombre, audio)</text>
+    <rect x="183" y="170" width="160" height="40" rx="8" fill="#1F4E9C"/><text x="263" y="194" fill="#fff">Progreso (puntos, examen)</text>
+    <rect x="356" y="170" width="160" height="40" rx="8" fill="#1F4E9C"/><text x="436" y="194" fill="#fff">Logros (8 logros)</text>
+    <rect x="529" y="170" width="161" height="40" rx="8" fill="#1F4E9C"/><text x="609" y="194" fill="#fff">Revista (contenido)</text>
+    <rect x="183" y="222" width="333" height="24" rx="6" fill="#F5C211"/><text x="350" y="239" fill="#0B2A5E" font-weight="600">PlayerPrefs del teléfono</text>
+    <path d="M90 210 V222 H183 M263 210 V222 M436 210 V222 M436 222 H516" stroke="#0B2A5E" stroke-width="1.5" fill="none"/>
+  </g>
+</svg>
+  <figcaption>Arquitectura: tres escenas, un objeto global persistente y cuatro clases estáticas que guardan en PlayerPrefs.</figcaption>
+</figure>
+
+<h2 id="c6-1">6.1 Progreso de actividades y actualización de la UI</h2>
+<div class="dos evitar">
+  <div><p><b>Descripción funcional.</b> Cada vez que la cámara reconoce una página se llama a <code>Progreso.Descubrir(modelo)</code>. Si la página es nueva, se guarda, se suman 20 puntos y se avisa a la interfaz. Las pantallas leen <code>Progreso.Descubiertos</code> al entrar y fijan su barra.</p>
+  <p><b>Implementación técnica.</b> Clase estática <code>Progreso</code> (sin componente); evento <code>AlCambiar</code> al que se suscriben los contadores de puntos; componente <code>Barra</code> con un <code>RectTransform relleno</code> cuyo <code>anchorMax.x</code> es el avance; constantes <code>Revista.TotalTargets = 10</code> y <code>PuntosTarget = 20</code>.</p></div>
+  <div class="telefonos"><div><img src="cap/10_portada_revista.jpg"><span>0 de 10</span></div><div><img src="cap/30_portada_10_de_10.jpg"><span>10 de 10</span></div></div>
+</div>
+<!--CODIGO Progreso.cs|public static bool Descubrir(int modelo)-->
+<!--CODIGO Barra.cs|public void Fijar(float avance)-->
+<p><b>Explicación del código.</b> <code>Descubrir</code> devuelve <code>true</code> solo la primera vez: si el modelo ya estaba desbloqueado (o es la contraportada, índice 10), sale sin cambiar nada. Así la cámara puede llamarlo cada vez que ve una página sin duplicar puntos. <code>Fijar</code> oculta el relleno cuando el avance es cero y lo estira proporcionalmente; el usuario recibe la retroalimentación con el aviso «+20 pts» y la barra más larga.</p>
+
+<h2 id="c6-2">6.2 Condiciones y desbloqueo de logros</h2>
+<p><b>Descripción funcional.</b> Los logros se comprueban en el lugar donde ocurre la acción (la cámara, la ficha, el resultado del examen) y se desbloquean con un único método. <b>Implementación técnica.</b> Clase estática <code>Logros</code> con el catálogo <code>Logro[] Todos</code> (id, nombre, condición, insignia, secreto y pista); pantalla <code>PantallaLogros</code> que muestra cada fila con su sprite a color o gris.</p>
+<!--CODIGO Logros.cs|public static bool Desbloquear(string id)-->
+<p><b>Explicación del código.</b> Primero comprueba si el logro ya existe para no repetir la recompensa; después guarda <code>logro_&lt;id&gt;</code> con valor 1, fuerza el guardado y muestra el aviso. Devuelve <code>true</code> solo la primera vez, lo que permite encadenar recompensas únicas (por ejemplo, los +50 pts de Piloto).</p>
+<!--CODIGO Logros.cs|public static void LeerFicha(int modelo)-->
+<p>El logro Curioso cuenta las fichas leídas con claves <code>ficha_&lt;id&gt;</code> y se desbloquea al llegar a diez. La pantalla de logros calcula para cada logro pendiente cuánto falta:</p>
+<!--CODIGO PantallaLogros.cs|private void Mostrar(int indice, Logros.Logro logro)-->
+
+<h2 id="c6-3">6.3 Recompensas y mensajes de retroalimentación</h2>
+<p><b>Descripción funcional.</b> Cada botón de interacción registra su uso; la primera vez por modelo da +10 pts y un aviso. Los avisos se encolan para que no se encimen cuando varias recompensas llegan juntas (por ejemplo, página nueva + Primera vuelta). <b>Implementación técnica.</b> <code>ControlesModelo</code> (botones R Z C S compartidos por la cámara y el visor), <code>Progreso.Interactuar</code> y el componente <code>AvisoPuntos</code> con una <code>Queue&lt;string&gt;</code> y una corrutina de fundido.</p>
+<!--CODIGO ControlesModelo.cs|public void Registrar(string accion)-->
+<!--CODIGO Progreso.cs|public static bool Interactuar(int modelo, string accion)-->
+<!--CODIGO AvisoPuntos.cs|private IEnumerator Reproducir()-->
+<p><b>Explicación del código.</b> La clave combina el modelo y la acción (<code>interaccion_v8_accion</code>), de modo que tocar «Rotar» en diez modelos distintos son diez recompensas, pero tocarlo diez veces en el mismo es una. <code>Reproducir</code> saca los mensajes uno por uno: aparece con fundido, se queda 1.6 s y desaparece; suena el efecto de logro con cada aviso.</p>
+
+<h2 id="c6-4">6.4 Easter eggs y su activación</h2>
+<p>Los fragmentos de activación del claxon, la contraportada y la pintura de oro están en el apartado 5.3. Falta la parte que entrega la recompensa del claxon (la animación del despegue) y la del oro en el resultado:</p>
+<!--CODIGO ControladorModelo.cs|private IEnumerator AnimarVuelo()-->
+<p><b>Explicación del código.</b> Durante <code>duracionVuelo</code> segundos el auto sube y baja siguiendo una media onda senoidal, gira 720° con suavizado y se inclina en el punto más alto; al terminar vuelve exactamente a su posición. El usuario lo percibe junto con el sonido de logro, la vibración y el aviso.</p>
+
+<h2 id="c6-5">6.5 Examen: comprobación de respuestas y cálculo de resultados</h2>
+<div class="dos evitar">
+  <div><p><b>Descripción funcional.</b> Al tocar una opción se compara con la respuesta correcta de <code>Revista.Preguntas</code>, se suman los aciertos, se colorean las opciones, se bloquean los botones y aparece la explicación con el botón Siguiente. Al terminar, la pantalla de resultado guarda el intento y decide el mensaje, el logro Piloto y el secreto de oro.</p>
+  <p><b>Implementación técnica.</b> <code>PantallaExamen</code> con arreglos de botones, fondos, textos y marcas; <code>PantallaResultado</code>; <code>Revista.Calificar</code> con los cinco niveles; <code>Progreso.GuardarExamen</code>.</p></div>
+  <div class="telefonos"><div><img src="cap/37_examen_incorrecta.jpg"><span>Error con explicación</span></div><div><img src="cap/38_resultado_11_de_15.jpg"><span>Resultado</span></div></div>
+</div>
+<!--CODIGO PantallaExamen.cs|public void Responder(int opcion)-->
+<!--CODIGO Progreso.cs|public static void GuardarExamen(int correctas)-->
+<!--CODIGO PantallaResultado.cs|public override void AlEntrar()-->
+<p><b>Explicación del código.</b> El porcentaje se redondea a entero (<code>Mathf.RoundToInt(100f * correctas / 15)</code>, así 11/15 = 73 %). <code>GuardarExamen</code> guarda el último intento, conserva el mejor porcentaje con <code>Mathf.Max</code> y suma un intento. El resultado se guarda una sola vez aunque se regrese a la pantalla (bandera <code>guardado</code>). Si es 15/15 y aún no se tiene el oro, vibra, avisa y desbloquea el logro.</p>
+
+<h2 id="c6-6">6.6 Persistencia con PlayerPrefs</h2>
+<p><b>Descripción funcional.</b> Todo se guarda en el teléfono: nombre, volúmenes y música, páginas, interacciones, fichas, puntos, examen y logros. «Iniciar nueva experiencia» lo borra todo después de pedir confirmación. <b>Implementación técnica.</b> Clases estáticas <code>Usuario</code>, <code>Progreso</code> y <code>Logros</code>; la lista completa de claves está en el Anexo A.</p>
+<!--CODIGO Usuario.cs|public static void BorrarTodo()-->
+<!--CODIGO PantallaMenu.cs|public void NuevaExperiencia()-->
+<p><b>Explicación del código.</b> <code>PlayerPrefs.DeleteAll()</code> borra todas las claves de la app; después se disparan los eventos para que el saludo, el audio y los contadores se actualicen al momento. Antes de borrar se pregunta «¿Empezar de cero?»; si todavía no hay partida (sin nombre), se empieza directamente. Los deslizadores de volumen escriben en memoria mientras se arrastran y se guardan en disco al cerrar la Configuración, para no escribir decenas de veces por segundo.</p>
+
+<h2 id="c6-7">6.7 Otras mecánicas: navegación y configuración global</h2>
+<p>Además de los sistemas que pide el lineamiento, la experiencia depende de dos mecánicas de apoyo: el cambio entre escenas, que puede abrir una pantalla concreta (por ejemplo, Logros desde la revista), y la configuración disponible en todas las pantallas con el engrane.</p>
+<!--CODIGO Escenas.cs|public static void Cargar(string escena, string pantalla = null)-->
+<figure class="fig">
+  <div class="telefonos"><div><img src="cap/07_configuracion.jpg"><span>Configuración</span></div><div><img src="cap/08_configuracion_musica_apagada.jpg"><span>Música apagada</span></div><div><img src="cap/09_dialogo_nueva_experiencia.jpg"><span>Confirmar borrado</span></div><div><img src="cap/48_dialogo_salir.jpg"><span>Salir</span></div></div>
+  <figcaption>Configuración global (volumen de música, de efectos, música sí/no y nombre) y diálogos de confirmación.</figcaption>
+</figure>
+
+<!-- ============================== CAPÍTULO 7 ============================== -->
+<h1 class="capitulo" id="c7"><small>CAPÍTULO 7</small>Pruebas, análisis y mejoras</h1>
+
+<h2 id="c7-1">7.1 Registro de pruebas</h2>
+<h3>Prueba automatizada del recorrido completo en Unity</h3>
+<p>El 6 de diciembre de 2026 se ejecutó en el editor de Unity (Play Mode) un recorrido automático de la app tal como la usaría un lector: escribe su nombre, ajusta la configuración, escanea las diez páginas con el botón «Simular página», prueba los botones de cada modelo, encuentra los tres secretos, presenta el examen dos veces (11/15 y 15/15), revisa los logros y los créditos. El recorrido no llama a funciones internas para avanzar: toca los botones de la interfaz invocando su evento <code>onClick</code>, igual que un dedo, y en cada punto comprueba los valores guardados. Después se cerró la app (fin del Play Mode) y se volvió a abrir para comprobar la persistencia y el borrado de «Iniciar nueva experiencia». El script está en el repositorio (<code>Assets/AutoMundo/Demo/Demostracion.cs</code>) y no forma parte del build del iPhone.</p>
+<!--PRUEBAS-->
+<p class="nota">Limitación: esta prueba usa «Simular página» en lugar de la cámara, por lo que no comprueba el reconocimiento de los marcadores impresos. Esa parte se comprueba en el iPhone con la revista impresa al 100 % (tabla siguiente).</p>
+<h3>Prueba en el dispositivo</h3>
+<p>La app se compila para iPhone (iOS 15 o superior). El lineamiento menciona Android; el equipo trabaja con iPhone, que la rúbrica de Realidad Aumentada acepta («dispositivo móvil Android o iOS»).</p>
+<!--PRUEBAS_IPHONE-->
+<figure class="fig">
+  <div class="telefonos cinco"><div><img src="cap/49_reabrir_menu.jpg"><span>Al volver a abrir</span></div><div><img src="cap/50_reabrir_logros.jpg"><span>Logros guardados</span></div><div><img src="cap/51_nueva_experiencia_bienvenida.jpg"><span>Tras borrar todo</span></div><div><img src="cap/40_avisos_oro.jpg"><span>Avisos de oro</span></div><div><img src="cap/17_ficha.jpg"><span>Ficha del modelo</span></div></div>
+  <figcaption>Evidencias de la prueba de persistencia: la app recuerda el nombre, el progreso y los logros, y «Iniciar nueva experiencia» vuelve a la bienvenida.</figcaption>
+</figure>
+
+<h2 id="c7-2" class="salto">7.2 Registro de iteraciones</h2>
+<p>Estos son los cambios reales que se hicieron durante el desarrollo, con la fecha en que se detectó el problema. Provienen de las revisiones del equipo, de las pruebas en Unity y de la comparación con la rúbrica y los lineamientos.</p>
+<table>
+  <caption>Iteraciones del proyecto</caption>
+  <thead><tr><th style="width:12%">Fecha</th><th style="width:15%">Elemento</th><th style="width:27%">Problema encontrado</th><th style="width:27%">Modificación realizada</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>4 nov</td><td>Menú principal</td><td>El auto del menú se recortaba a los lados en pantallas 21:9 (1080×2520).</td><td>Se quitaron los márgenes negativos de la imagen.</td><td>Verificado en 1080×1920, 1080×2400 y 1080×2520.</td></tr>
+    <tr><td>4 nov</td><td>Examen</td><td>Las preguntas de «escanea la página» mostraban la ilustración que revelaba la respuesta.</td><td>Visor vacío con la pista «Busca la página en tu revista».</td><td>Las preguntas de escaneo ya no dan la respuesta.</td></tr>
+    <tr><td>11 nov</td><td>Revista</td><td>La portada era target: cambiarla rompía la AR.</td><td>El target del deportivo pasó a la página 4.</td><td>La portada se puede rediseñar libremente.</td></tr>
+    <tr><td>11 nov</td><td>Gamificación</td><td>Con los lineamientos: 3 insignias, 8 preguntas y easter egg sin programar.</td><td>6 logros, 15 preguntas de tres tipos y el claxon secreto programado.</td><td>Se cumplen los mínimos de logros, examen y easter egg.</td></tr>
+    <tr><td>23 nov</td><td>Marcadores</td><td>Solo 5 páginas con AR; la llanta era un premio sin página.</td><td>10 Image Targets; la llanta pasó a la página 9; Coleccionista y Curioso a 10.</td><td>10 secciones con modelo y acción propia.</td></tr>
+    <tr><td>28 nov</td><td>Interacción</td><td>Se usaban gestos (arrastrar y pellizcar), que la rúbrica prohíbe.</td><td>Se quitaron los gestos; todo se hace con botones.</td><td>Rotar y Zoom funcionan con botones en cámara y visor.</td></tr>
+    <tr><td>28 nov</td><td>Menú</td><td>No tenía las seis opciones de la rúbrica ni varias escenas.</td><td>Tres escenas y menú con Nueva experiencia, Continuar, Logros, Configuración, Créditos y Salir.</td><td>Navegación entre escenas con fundido.</td></tr>
+    <tr><td>28 nov</td><td>Configuración</td><td>Solo existía en el menú y no tenía volúmenes separados.</td><td>Engrane en todas las pantallas; música y efectos por separado; música sí/no.</td><td>Configuración accesible en todo momento.</td></tr>
+    <tr><td>28 nov</td><td>Persistencia</td><td>«Reiniciar progreso» conservaba el nombre; la rúbrica pide borrar todo.</td><td>«Iniciar nueva experiencia» borra todo con confirmación.</td><td>Comprobado en la prueba de reapertura.</td></tr>
+    <tr><td>28 nov</td><td>Revista</td><td>Faltaban una sección de evaluación y una de logros, y los créditos no tenían música ni responsabilidades.</td><td>Páginas 14 (Evaluación) y 15 (Logros y progreso); créditos desde un solo archivo para app y revista.</td><td>Revista de 18 páginas.</td></tr>
+    <tr><td>28 nov</td><td>Easter eggs</td><td>Un solo secreto, sin pista en la revista.</td><td>Tres secretos con logro, pista y vibración; se muestran como «Logro secreto».</td><td>8 logros (5 + 3 secretos).</td></tr>
+    <tr><td>28 nov</td><td>iPhone</td><td>Pantalla de arranque gris y barra extra sobre el teclado al escribir el nombre.</td><td>Arranque azul marino; teclado sin barra extra.</td><td>Primer arranque coherente con la marca.</td></tr>
+    <tr><td>6 dic</td><td>Pruebas</td><td>No había una prueba repetible del recorrido completo.</td><td>Recorrido automático con comprobaciones (7.1).</td><td>Todas las comprobaciones se registran en el documento.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="c7-3">7.3 Análisis de la experiencia</h2>
+<p><b>Qué funciona según sus objetivos.</b> La prueba automatizada confirma que las reglas hacen lo que se diseñó: las recompensas se dan una sola vez, los logros aparecen únicamente cuando se cumple su condición (Coleccionista no sale con nueve páginas; el claxon no se activa con cuatro toques; Piloto no se gana con 11/15), el examen calcula y guarda bien sus resultados y todo sobrevive al cierre de la app. El sistema de logros secretos con pista resolvió un problema de diseño: un secreto sin pista solo lo encuentra quien ya sabe que existe.</p>
+<p><b>Dificultades detectadas.</b> Las observaciones vienen de las revisiones internas del equipo; no se hicieron sesiones con usuarios externos, por lo que no se reportan mediciones de comportamiento de usuarios. Las dificultades principales fueron de uso, no de reglas: los gestos competían con los botones en la cámara, la portada como marcador hacía frágil la AR, y la guía de uso de la revista se quedó atrás cuando cambió el menú. Todas se corrigieron (tabla de iteraciones).</p>
+<p><b>Mejoras implementadas.</b> Se pasó de un visor de modelos con tres insignias a un recorrido con progreso visible en cuatro pantallas, ocho logros con condición explícita, retroalimentación por pregunta y tres secretos que regresan al lector a la revista. Como siguiente paso, el equipo propone observar a tres o cuatro lectores reales con la revista impresa y medir cuántas páginas recorren antes de presentar el examen.</p>
+
+<!-- ============================== CAPÍTULO 8 ============================== -->
+<h1 class="capitulo" id="c8"><small>CAPÍTULO 8</small>Conclusiones</h1>
+<h3>¿Qué aportó la gamificación a la experiencia educativa de realidad aumentada?</h3>
+<p>Le dio dirección. Sin ella, la realidad aumentada era una novedad que se agotaba en dos páginas; con ella, la revista se convierte en un recorrido con meta (diez páginas), reglas (cada acción nueva cuenta una vez) y cierre (el examen). Los puntos y logros no enseñan por sí mismos, pero hacen visible lo que falta y llevan al lector a las fichas y a las secciones que todavía no ha visto.</p>
+<h3>¿Cómo influyeron los tipos de jugadores en las decisiones de diseño?</h3>
+<p>Definir al lector como explorador con ganas de completar llevó a priorizar descubrimientos sobre competencia: acciones distintas en cada modelo, secretos con pista y logros con condición visible. También permitió decir que no a mecánicas que no corresponden a una experiencia individual, como tablas de clasificación o chat.</p>
+<h3>¿Qué elementos funcionaron de acuerdo con los objetivos?</h3>
+<p>La barra de progreso en varias pantallas, la recompensa única por interacción (empuja a probar todos los botones), la explicación en cada pregunta del examen y los easter eggs ligados a la revista impresa. Todos se comprobaron en la prueba automatizada.</p>
+<h3>¿Qué decisiones visuales o técnicas se modificaron?</h3>
+<p>Se quitaron los gestos para cumplir la rúbrica y se rehízo el menú con las seis opciones; se pasó de una escena a tres con un objeto global; el examen creció de 8 a 15 preguntas y los logros de 3 a 8; la portada dejó de ser marcador; la plataforma final fue iPhone en lugar de Android.</p>
+<h3>¿Qué limitaciones presenta el sistema de gamificación?</h3>
+<p>No tiene dimensión social ni competencia entre usuarios; los puntos no se pueden gastar, así que pierden valor una vez completada la revista; el examen siempre presenta las mismas preguntas en el mismo orden, lo que facilita memorizarlo; y el progreso vive solo en el teléfono, sin respaldo en la nube.</p>
+<h3>¿Qué aprendimos más allá de implementar recompensas?</h3>
+<p>Que una recompensa vale lo que vale la acción que premia. Las insignias funcionaron cuando estaban amarradas a algo con contenido (leer la ficha, desarmar el motor, aprobar) y la mejor retroalimentación fue la más inmediata: un sonido y un aviso en el instante. También aprendimos que la revista impresa debe ser parte del juego: las pistas de los secretos hacen que el papel importe después de escanearlo.</p>
+
+<!-- ============================== CAPÍTULO 9 ============================== -->
+<h1 class="capitulo" id="c9"><small>CAPÍTULO 9</small>Referencias y anexos</h1>
+<h2 id="c9-1">9.1 Referencias</h2>
+<ul style="list-style:none;padding:0">
+  <li style="padding-left:1.2em;text-indent:-1.2em">Bartle, R. (1996). Hearts, clubs, diamonds, spades: Players who suit MUDs. <i>Journal of MUD Research, 1</i>(1).</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">Chou, Y. (2015). <i>Actionable gamification: Beyond points, badges, and leaderboards</i>. Octalysis Media.</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">Csikszentmihalyi, M. (1990). <i>Flow: The psychology of optimal experience</i>. Harper &amp; Row.</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">Hunicke, R., LeBlanc, M. y Zubek, R. (2004). MDA: A formal approach to game design and game research. <i>Proceedings of the AAAI Workshop on Challenges in Game AI</i>.</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">Kim, A. J. (2014). <i>Beyond player types: Kim's social action matrix</i>. amyjokim.com.</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">Marczewski, A. (2015). <i>Even ninja monkeys like to play: Gamification, game thinking and motivational design</i>. Gamified UK.</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">PTC. (2026). <i>Vuforia Engine developer library: Image Targets</i>. developer.vuforia.com.</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">Rodríguez, J. (2026). <i>Planeación Inmersión y Gamificación</i>. Universidad La Salle Bajío.</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">Rodríguez, J. (2026). <i>Lineamientos proyecto final</i>. Universidad La Salle Bajío.</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">Ryan, R. M. y Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. <i>American Psychologist, 55</i>(1), 68–78.</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">Skinner, B. F. (1953). <i>Science and human behavior</i>. Macmillan.</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">Unity Technologies. (2026). <i>Unity 6 manual: PlayerPrefs</i>. docs.unity3d.com.</li>
+  <li style="padding-left:1.2em;text-indent:-1.2em">Zichermann, G. y Cunningham, C. (2011). <i>Gamification by design</i>. O'Reilly Media.</li>
+</ul>
+<h3>Recursos externos y créditos</h3>
+<p>Modelos 3D de BlenderKit con licencia royalty free: Low Poly JDM Sports Car (Sachin H), Ford Mustang 1968 Cabrio (AIR3D), Stylized Tesla Cybertruck (3D Nation), Kathrina Wheel 5 Spokes (Pierre-Louis Baril), brake caliper (Amirreza Faraji), Shock absorber (Joachim Bornemann) y Animated planetary gears (Hamid Bairouk); modelo base Sports Car de Quaternius (CC0). El Fórmula 1, el motor V8, el turbocompresor y la Copa AutoMundo los modeló el equipo en Blender. La música («Ruta AutoMundo») y los efectos de sonido se sintetizaron por código para el proyecto; las ilustraciones, íconos, insignias y marcadores son dibujo vectorial original hecho por código. Tipografías Barlow y Barlow Condensed (Jeremy Tribby, SIL Open Font License). Herramientas: Unity 6, Vuforia Engine 11.4, Blender 5.</p>
+
+<h2 id="c9-2">Anexo A. Claves de PlayerPrefs</h2>
+<table>
+  <caption>Datos que guarda la aplicación</caption>
+  <thead><tr><th style="width:34%">Clave</th><th style="width:12%">Tipo</th><th>Qué guarda</th></tr></thead>
+  <tbody>
+    <tr><td><code>nombre</code></td><td>texto</td><td>Nombre del lector (máximo 14 caracteres).</td></tr>
+    <tr><td><code>volumen_musica</code> / <code>volumen_efectos</code></td><td>decimal</td><td>Volúmenes de 0 a 1 (iniciales 0.6 y 0.9).</td></tr>
+    <tr><td><code>musica_activa</code></td><td>entero</td><td>1 encendida, 0 apagada.</td></tr>
+    <tr><td><code>puntos</code></td><td>entero</td><td>Puntos acumulados.</td></tr>
+    <tr><td><code>descubierto_&lt;modelo&gt;</code></td><td>entero</td><td>Página escaneada (10 claves).</td></tr>
+    <tr><td><code>interaccion_&lt;modelo&gt;_&lt;acción&gt;</code></td><td>entero</td><td>Interacción ya premiada (rotar, zoom, color, sonido, accion).</td></tr>
+    <tr><td><code>ficha_&lt;modelo&gt;</code></td><td>entero</td><td>Ficha leída (para Curioso).</td></tr>
+    <tr><td><code>logro_&lt;id&gt;</code></td><td>entero</td><td>Logro desbloqueado (8 claves).</td></tr>
+    <tr><td><code>examen_correctas</code>, <code>examen_incorrectas</code>, <code>examen_porcentaje</code></td><td>entero</td><td>Último intento.</td></tr>
+    <tr><td><code>examen_mejor</code>, <code>examen_intentos</code></td><td>entero</td><td>Mejor porcentaje y número de intentos.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="c9-3">Anexo B. Preguntas del examen</h2>
+<!--PREGUNTAS-->
+
+<h2 id="c9-4">Anexo C. Páginas de la revista ligadas a la gamificación</h2>
+<figure class="fig">
+  <div class="dos"><img class="ancha" src="img/revista-14-evaluacion.jpg"><img class="ancha" src="img/revista-15-logros-progreso.jpg"></div>
+  <figcaption>Páginas 14 (Evaluación, con la tabla de mensajes) y 15 (Logros y progreso) de la revista.</figcaption>
+</figure>
+<figure class="fig">
+  <div class="dos"><img class="ancha" src="img/revista-05-clasicos.jpg"><img class="ancha" src="img/revista-18-contraportada.jpg"></div>
+  <figcaption>Página 5 (Clásicos, pista del claxon) y contraportada (marcador secreto de la copa).</figcaption>
+</figure>
+
+<h2 id="c9-5">Anexo D. Pantallas de la aplicación</h2>
+<figure class="fig">
+  <div class="telefonos cinco"><div><img src="cap/00_splash.jpg"><span>Inicio</span></div><div><img src="cap/03_bienvenida_nombre.jpg"><span>Bienvenida</span></div><div><img src="cap/04_saludo_con_nombre.jpg"><span>Saludo</span></div><div><img src="cap/13_rotando.jpg"><span>Rotar</span></div><div><img src="cap/15_panel_color_con_candado.jpg"><span>Color</span></div></div>
+  <div class="telefonos cinco" style="margin-top:8pt"><div><img src="cap/20_f1_arranca.jpg"><span>F1: arrancar</span></div><div><img src="cap/22_v8_desarmado.jpg"><span>V8: desarmar</span></div><div><img src="cap/24_frenos.jpg"><span>Frenos</span></div><div><img src="cap/26_transmision.jpg"><span>Transmisión</span></div><div><img src="cap/27_turbo.jpg"><span>Turbo</span></div></div>
+  <figcaption>Pantallas y acciones de los modelos (capturas en Unity con la app en ejecución).</figcaption>
+</figure>
+<figure class="fig">
+  <div class="telefonos cinco"><div><img src="cap/31_galeria.jpg"><span>Galería 3D</span></div><div><img src="cap/32_visor_v8.jpg"><span>Visor 3D</span></div><div><img src="cap/29_copa_levantada.jpg"><span>Levantar la copa</span></div><div><img src="cap/46_creditos.jpg"><span>Créditos</span></div><div><img src="cap/47_creditos_abajo.jpg"><span>Créditos (recursos)</span></div></div>
+  <figcaption>Galería, visor, secreto de la copa y créditos de la aplicación.</figcaption>
+</figure>
+
+</body>
+</html>
