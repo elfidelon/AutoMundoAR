@@ -4,8 +4,8 @@
   "escuela": "Universidad La Salle Bajío · Diciembre de 2026",
   "equipo": [
     { "nombre": "Fidel Reynoso", "iniciales": "FR", "responsabilidad": "Programación en Unity y Vuforia, sistema de logros, examen y persistencia." },
-    { "nombre": "Juan Pablo Luna", "iniciales": "JL", "responsabilidad": "Diseño editorial de la revista, textos e ilustraciones." },
-    { "nombre": "Carlos Reynoso", "iniciales": "CR", "responsabilidad": "Modelos 3D, pruebas en iPhone y video demostrativo." }
+    { "nombre": "Juan Pablo Luna", "iniciales": "JL", "responsabilidad": "Modelos 3D, pruebas en iPhone y video demostrativo." },
+    { "nombre": "Carlos Reynoso", "iniciales": "CR", "responsabilidad": "Diseño editorial de la revista, textos e ilustraciones." }
   ],
   "modelos": [
     { "pagina": "Deportivos", "modelo": "Low Poly JDM Sports Car (Skyline)", "autor": "Sachin H", "fuente": "BlenderKit", "licencia": "Royalty free" },
