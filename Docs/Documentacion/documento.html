@@ -492,7 +492,7 @@ svg text { font-family: "Barlow", sans-serif; }
   </tbody>
 </table>
 <p><b>Elecciones del usuario.</b> El lector decide el orden de las páginas, qué interacciones prueba, si lee o no las fichas, cuándo presenta el examen y cuántas veces lo repite, y si busca los secretos. Lo único condicionado es la galería (requiere haber escaneado) y el color dorado (requiere 15/15).</p>
-<p><b>Dificultad y flujo.</b> Los primeros desafíos no tienen forma de fallar; la dificultad aparece con las metas de colección (diez páginas, diez fichas) y llega al máximo en el examen. Las preguntas combinan tres tipos —opción múltiple, «toca la pieza» y «escanea la página»— y muestran la sección de la revista donde está la respuesta, salvo las de escaneo, que solo dicen «Busca la página en tu revista» para no revelarla. El umbral de 12/15 deja margen de error; el 15/15 es el reto para quien ya domina el tema.</p>
+<p><b>Dificultad y flujo.</b> Los primeros desafíos no tienen forma de fallar; la dificultad aparece con las metas de colección (diez páginas, diez fichas) y llega al máximo en el examen. Las 15 preguntas son de opción múltiple y cada una muestra el dibujo y la sección de la revista donde está la respuesta. El umbral de 12/15 deja margen de error; el 15/15 es el reto para quien ya domina el tema.</p>
 <p><b>Teoría de juegos.</b> Como la experiencia es individual, no existe una situación estratégica entre jugadores en la que tenga sentido un equilibrio de Nash. Sí se puede notar que, dentro de las reglas, explorar todo es una estrategia dominante: ninguna acción resta puntos, así que el sistema empuja al lector a probarlo todo, que es justamente el objetivo educativo.</p>
 
 <!-- ============================== CAPÍTULO 4 ============================== -->
@@ -619,7 +619,7 @@ svg text { font-family: "Barlow", sans-serif; }
 </dl></div>
 
 <div class="ficha"><header><img src="img/ic_examen.png" style="background:#1F4E9C;border-radius:50%;padding:4pt"><div><small>Sistema</small><h4>Examen AR</h4></div></header><dl>
-  <dt>Descripción</dt><dd>15 preguntas de tres tipos (opción múltiple, toca la pieza, escanea la página), al menos una por sección, con tres opciones A/B/C. Se responde con botones.</dd>
+  <dt>Descripción</dt><dd>15 preguntas de opción múltiple, al menos una por sección, con tres opciones A/B/C. Se responde con botones.</dd>
   <dt>Condición</dt><dd>Aprobar con 12; 15 de 15 abre el secreto de la pintura de oro.</dd>
   <dt>Feedback</dt><dd>En cada pregunta: verde o rojo, «¡Correcto!» o «Casi.» con la explicación. Al final: porcentaje, correctas, incorrectas y uno de cinco mensajes.</dd>
   <dt>Implementación</dt><dd><code>PantallaExamen.Responder</code>, <code>PantallaResultado.AlEntrar</code>, <code>Revista.Calificar</code>.</dd>
@@ -836,6 +836,7 @@ svg text { font-family: "Barlow", sans-serif; }
     <tr><td>6 dic</td><td>Pruebas</td><td>No había una prueba repetible del recorrido completo.</td><td>Recorrido automático con comprobaciones (7.1).</td><td>Todas las comprobaciones se registran en el documento.</td></tr>
     <tr><td>8 dic</td><td>Acciones</td><td>«Abrir puertas» y «Ver batería» solo hacían saltar al modelo: las puertas separadas y la batería modelada en Blender aún no estaban en la app.</td><td>Se exportaron de Blender con su papel en el nombre (<code>Puerta_</code>, <code>Sube_</code>, <code>Bateria_</code>) y se les hizo su animación de abrir puertas y de ver batería.</td><td>Los diez modelos tienen una acción propia; comprobado en el recorrido automático.</td></tr>
     <tr><td>9 dic</td><td>Animaciones</td><td>Las acciones se movían por código y, con la revista abierta en la computadora, el modelo salía de la pantalla.</td><td>Cada acción pasó a un clip de animación con su Animator (Quieto → Accion) y el modelo aparece parado sobre el teclado.</td><td>Las animaciones se pueden abrir y editar en la ventana Animation de Unity; scripts más cortos.</td></tr>
+    <tr><td>9 dic</td><td>Examen</td><td>Cinco preguntas decían «escanea la página» o «toca la pieza», aunque en el examen solo se elige una opción.</td><td>Las 15 quedaron como preguntas de opción múltiple, cada una con el dibujo de su sección.</td><td>Examen más claro; se sigue desbloqueando la pintura de oro con 15 de 15.</td></tr>
   </tbody>
 </table>
 

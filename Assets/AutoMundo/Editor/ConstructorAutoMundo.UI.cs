@@ -787,11 +787,11 @@ public static partial class ConstructorAutoMundo
 
         RectTransform tipo = Nuevo("Tipo", area);
         FranjaAbajo(tipo, margen, margen, 858f, 44f);
-        var textoTipo = Texto(tipo, "TOCA LA PIEZA", fuerte, 34f, gris);
+        var textoTipo = Texto(tipo, "OPCIÓN MÚLTIPLE", fuerte, 34f, gris);
 
         RectTransform pregunta = Nuevo("Pregunta", area);
         FranjaAbajo(pregunta, margen, margen, 696f, 156f);
-        var textoPregunta = Texto(pregunta, "Toca el pistón del motor", fuerte, 58f, marino, TextAlignmentOptions.TopLeft);
+        var textoPregunta = Texto(pregunta, "¿Qué pieza sube y baja dentro del cilindro?", fuerte, 58f, marino, TextAlignmentOptions.TopLeft);
         textoPregunta.lineSpacing = -8f;
 
         var botones = new Object[3];
@@ -859,7 +859,6 @@ public static partial class ConstructorAutoMundo
             sprites["auto_deportivo"], sprites["auto_clasico"], sprites["auto_f1"], sprites["auto_electrico"], sprites["motor_v8"],
             sprites["llanta"], sprites["freno_disco"], sprites["suspension"], sprites["transmision"], sprites["turbo"],
         });
-        Asignar(pantalla, "spriteEscaneo", sprites["ui_visor"]);
         AsignarLista(pantalla, "botones", botones);
         AsignarLista(pantalla, "fondos", fondos);
         AsignarLista(pantalla, "textos", textos);

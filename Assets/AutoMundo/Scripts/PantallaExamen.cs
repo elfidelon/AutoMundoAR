@@ -7,7 +7,6 @@ using Image = UnityEngine.UI.Image;
 public class PantallaExamen : Pantalla
 {
     private const string pistaInicial = "Observa el modelo y elige una respuesta.";
-    private const string pistaEscaneo = "Busca la página en tu revista";
 
     private static readonly Color fondoNormal = new Color32(0xE8, 0xEE, 0xF8, 0xFF);
     private static readonly Color textoNormal = new Color32(0x0B, 0x2A, 0x5E, 0xFF);
@@ -23,7 +22,6 @@ public class PantallaExamen : Pantalla
     [SerializeField] private TMP_Text pagina;
     [SerializeField] private Image dibujo;
     [SerializeField] private Sprite[] dibujos;
-    [SerializeField] private Sprite spriteEscaneo;
     [SerializeField] private Button[] botones;
     [SerializeField] private Image[] fondos;
     [SerializeField] private TMP_Text[] textos;
@@ -92,9 +90,8 @@ public class PantallaExamen : Pantalla
         barra.Fijar((float)(indice + 1) / total);
         tipo.text = actual.tipo.ToUpperInvariant();
         pregunta.text = actual.texto;
-        bool sinPista = actual.modelo == Revista.SinPista;
-        pagina.text = sinPista ? pistaEscaneo : "Página: " + Revista.Modelos[actual.modelo].pagina;
-        dibujo.sprite = sinPista ? spriteEscaneo : dibujos[actual.modelo];
+        pagina.text = "Página: " + Revista.Modelos[actual.modelo].pagina;
+        dibujo.sprite = dibujos[actual.modelo];
         retroalimentacion.text = pistaInicial;
         botonSiguiente.SetActive(false);
         for (int i = 0; i < botones.Length; i++)

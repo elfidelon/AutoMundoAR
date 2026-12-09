@@ -9,7 +9,6 @@ public static class Revista
     public const int PuntosTarget = 20;
     public const int PuntosInteraccion = 10;
     public const int PuntosAprobar = 50;
-    public const int SinPista = -1;
 
     // Los prefabs de Blendkit se comparten entre cámara, simulación y galería.
     // Los contenidos que aún no tienen recurso conservan su aviso provisional.
@@ -123,17 +122,15 @@ public static class Revista
     };
 
     private const string opcionMultiple = "Opción múltiple";
-    private const string tocaPieza = "Toca la pieza";
-    private const string escaneaPagina = "Escanea la página";
 
-    // Al menos una pregunta por cada una de las diez secciones de la revista; se mezclan los tres tipos.
+    // Al menos una pregunta por cada una de las diez secciones de la revista; todas son de opción múltiple.
     public static readonly Pregunta[] Preguntas =
     {
         new Pregunta { tipo = opcionMultiple, modelo = 1, correcta = 1, texto = "¿En qué década salió este auto?", explicacion = "Este clásico es de los años 60.",
             opciones = new[] { "Años 40", "Años 60", "Años 80" } },
-        new Pregunta { tipo = escaneaPagina, modelo = SinPista, correcta = 1, texto = "Escanea el auto que no usa gasolina", explicacion = "El eléctrico funciona con batería.",
-            opciones = new[] { "Deportivo", "Eléctrico", "Clásico" } },
-        new Pregunta { tipo = tocaPieza, modelo = 4, correcta = 1, texto = "Toca el pistón del motor", explicacion = "El pistón sube y baja dentro del cilindro.",
+        new Pregunta { tipo = opcionMultiple, modelo = 3, correcta = 1, texto = "¿Qué usa este auto en lugar de gasolina?", explicacion = "El eléctrico funciona con la energía de su batería.",
+            opciones = new[] { "Diésel", "Electricidad", "Gas" } },
+        new Pregunta { tipo = opcionMultiple, modelo = 4, correcta = 1, texto = "¿Qué pieza sube y baja dentro del cilindro?", explicacion = "El pistón sube y baja dentro del cilindro.",
             opciones = new[] { "Biela", "Pistón", "Válvula" } },
         new Pregunta { tipo = opcionMultiple, modelo = 0, correcta = 0, texto = "¿En cuánto tiempo acelera este auto de 0 a 100 km/h?", explicacion = "El deportivo llega de 0 a 100 km/h en 3.8 s.",
             opciones = new[] { "3.8 s", "9.5 s", "15 s" } },
@@ -143,14 +140,14 @@ public static class Revista
             opciones = new[] { "Empujarlo contra la pista", "Enfriar el motor", "Frenar las llantas" } },
         new Pregunta { tipo = opcionMultiple, modelo = 7, correcta = 1, texto = "¿Qué pieza frena el rebote del resorte?", explicacion = "El amortiguador frena el rebote para que la llanta no despegue del piso.",
             opciones = new[] { "El rin", "El amortiguador", "El turbo" } },
-        new Pregunta { tipo = escaneaPagina, modelo = SinPista, correcta = 2, texto = "Escanea el auto de faros redondos y mucho cromo", explicacion = "El clásico de los años 60 lleva cromo y faros redondos.",
-            opciones = new[] { "Eléctrico", "Fórmula 1", "Clásico" } },
-        new Pregunta { tipo = tocaPieza, modelo = 4, correcta = 0, texto = "Toca la pieza que da la chispa al motor", explicacion = "La bujía da la chispa que enciende la mezcla.",
+        new Pregunta { tipo = opcionMultiple, modelo = 1, correcta = 0, texto = "¿Qué brilla en las defensas de este clásico?", explicacion = "El clásico de los años 60 lleva cromo y faros redondos.",
+            opciones = new[] { "Cromo", "Fibra de carbono", "Plástico" } },
+        new Pregunta { tipo = opcionMultiple, modelo = 4, correcta = 0, texto = "¿Qué pieza da la chispa al motor?", explicacion = "La bujía da la chispa que enciende la mezcla.",
             opciones = new[] { "Bujía", "Cárter", "Biela" } },
         new Pregunta { tipo = opcionMultiple, modelo = 8, correcta = 0, texto = "¿En qué marcha tiene más fuerza el auto?", explicacion = "Primera da más fuerza; tercera, más velocidad.",
             opciones = new[] { "Primera", "Segunda", "Tercera" } },
-        new Pregunta { tipo = escaneaPagina, modelo = SinPista, correcta = 2, texto = "Escanea el auto más rápido de la revista", explicacion = "El Fórmula 1 llega a 350 km/h.",
-            opciones = new[] { "Clásico", "Deportivo", "Fórmula 1" } },
+        new Pregunta { tipo = opcionMultiple, modelo = 2, correcta = 2, texto = "¿A qué velocidad máxima llega este auto?", explicacion = "El Fórmula 1 llega a 350 km/h.",
+            opciones = new[] { "120 km/h", "200 km/h", "350 km/h" } },
         new Pregunta { tipo = opcionMultiple, modelo = 4, correcta = 1, texto = "¿Cuántos cilindros tiene un motor V8?", explicacion = "V8 significa ocho cilindros acomodados en V.",
             opciones = new[] { "6", "8", "12" } },
         new Pregunta { tipo = opcionMultiple, modelo = 9, correcta = 0, texto = "¿Qué hace girar la turbina del turbo?", explicacion = "Los gases de escape giran la turbina y el compresor mete más aire al motor.",
