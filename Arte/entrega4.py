@@ -380,7 +380,6 @@ Comprobar identidad de los once JPG contra Unity desde la raíz:
 Revisar el marcador: `.tools/venv/bin/python Arte/revisar_targets.py`.
 Resultados: `targets/revision/REPORTE.md` y `conteos.json`, con láminas en gris y ORB.
 
-
 La guía usa bocetos de UI: no son capturas de una build móvil. El reconocimiento
 físico debe probarse con cámara y hojas impresas; ORB no equivale al rating de
 Vuforia. La configuración actual usa Image Targets desde texturas en tiempo de
