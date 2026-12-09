@@ -181,7 +181,7 @@ def main():
     escribir(tarjeta([("AUTOMUNDO AR", f_titulo, (255, 255, 255)),
                       ("VIDEO DEMOSTRATIVO", titulo_f(64), AMBAR),
                       ("Revista didáctica de autos con realidad aumentada", f_texto, HIELO),
-                      ("Fidel Reynoso · Pablo Luna · Carlos Reynoso", texto_f(34, "Medium"), (255, 255, 255)),
+                      ("Fidel Reynoso · Juan Pablo Luna · Carlos Reynoso", texto_f(34, "Medium"), (255, 255, 255)),
                       ("Universidad La Salle Bajío · Diciembre 2026", texto_f(28), (166, 181, 198)),
                       ("Diseño de Apps de RA · Inmersión y Gamificación", texto_f(28), (166, 181, 198))]), 4 * FPS)
 

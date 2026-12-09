@@ -1,0 +1,158 @@
+{
+  "slot": "deportivo",
+  "length_m": 0.16,
+  "objects": [
+    "Fijo_Carroceria",
+    "Fijo_Interior",
+    "Puerta_Izq",
+    "Puerta_Der",
+    "Gira_Rueda1",
+    "Gira_Rueda2",
+    "Gira_Rueda3",
+    "Gira_Rueda4"
+  ],
+  "routes": [],
+  "triangles": 8178,
+  "materials": [
+    {
+      "name": "deportivo_TailLight",
+      "source": "deportivo_TailLight.005",
+      "color": [
+        0.8001892566680908,
+        0.017557797953486443,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "Carroceria_deportivo",
+      "source": "Carroceria_deportivo.005",
+      "color": [
+        0.022173510864377022,
+        0.08437622338533401,
+        0.29613837599754333,
+        1.0
+      ],
+      "metallic": 0.44999998807907104,
+      "roughness": 0.30000001192092896,
+      "paintable": true,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Lamp",
+      "source": "deportivo_Lamp.005",
+      "color": [
+        0.4470735490322113,
+        0.4470735490322113,
+        0.4470735490322113,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Carbon",
+      "source": "deportivo_Carbon.005",
+      "color": [
+        0.010960021056234837,
+        0.010960102081298828,
+        0.010960097424685955,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.25,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Glass",
+      "source": "deportivo_Glass.005",
+      "color": [
+        0.0,
+        0.001998806605115533,
+        0.014065172523260117,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.11818181723356247,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Tire",
+      "source": "deportivo_Tire.005",
+      "color": [
+        0.011454243212938309,
+        0.011454243212938309,
+        0.011454243212938309,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7590909004211426,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Rims",
+      "source": "deportivo_Rims.005",
+      "color": [
+        0.34656915068626404,
+        0.34656915068626404,
+        0.34656915068626404,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.18533334136009216,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Indicator",
+      "source": "deportivo_Indicator.005",
+      "color": [
+        0.8001892566680908,
+        0.017557797953486443,
+        0.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Interiror",
+      "source": "deportivo_Interiror.005",
+      "color": [
+        0.010210731066763401,
+        0.010210731066763401,
+        0.010210731066763401,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.949999988079071,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "deportivo_Mirrors",
+      "source": "deportivo_Mirrors.005",
+      "color": [
+        0.007498977240175009,
+        0.010329829528927803,
+        0.014443844556808472,
+        1.0
+      ],
+      "metallic": 1.0,
+      "roughness": 0.07999999821186066,
+      "paintable": false,
+      "textures": {}
+    }
+  ]
+}

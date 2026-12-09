@@ -4,7 +4,7 @@
   "escuela": "Universidad La Salle Bajío · Diciembre de 2026",
   "equipo": [
     { "nombre": "Fidel Reynoso", "iniciales": "FR", "responsabilidad": "Programación en Unity y Vuforia, sistema de logros, examen y persistencia." },
-    { "nombre": "Pablo Luna", "iniciales": "PL", "responsabilidad": "Diseño editorial de la revista, textos e ilustraciones." },
+    { "nombre": "Juan Pablo Luna", "iniciales": "JL", "responsabilidad": "Diseño editorial de la revista, textos e ilustraciones." },
     { "nombre": "Carlos Reynoso", "iniciales": "CR", "responsabilidad": "Modelos 3D, pruebas en iPhone y video demostrativo." }
   ],
   "modelos": [
@@ -36,6 +36,7 @@
     "Unity 6 (6000.5) con Universal Render Pipeline, TextMesh Pro e Input System.",
     "Vuforia Engine 11.4 (PTC) para el reconocimiento de imágenes.",
     "Blender 5 con el complemento BlenderKit.",
+    "Puertas del deportivo y batería con motores del eléctrico: modeladas por el equipo en Blender.",
     "Modelo base Sports Car, de Quaternius (CC0)."
   ]
 }

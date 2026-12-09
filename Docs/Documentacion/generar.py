@@ -4,7 +4,6 @@
 # - Lee documento.html y rellena:
 #     <!--CODIGO Archivo.cs|firma del método-->  fragmento real del script (de la firma a su llave de cierre)
 #     <!--PRUEBAS-->                             resultados de Docs/Video/pruebas*.tsv (grabación de Unity)
-#     <!--PRUEBAS_IPHONE-->                      Docs/Documentacion/pruebas_iphone.json (las llena el equipo)
 #     <!--INDICE-->                              índice con el número de página real de cada título
 # - Copia y reduce las capturas de Docs/Video/fotos a cap/ y las imágenes de la revista a img/.
 # - Imprime con Google Chrome dos veces: la primera para saber en qué página cae cada título.
@@ -62,7 +61,8 @@ def fragmento(archivo, firma):
     sangria = min(len(l) - len(l.lstrip()) for l in bloque if l.strip())
     texto = "\n".join(l[sangria:] for l in bloque)
     clase = archivo.replace(".cs", "")
-    return (f'<figure class="codigo"><figcaption><span>{clase}.cs</span>'
+    larga = " larga" if len(bloque) > 16 else ""
+    return (f'<figure class="codigo{larga}"><figcaption><span>{clase}.cs</span>'
             f'<span class="linea">líneas {inicio + 1}–{fin + 1}</span></figcaption>'
             f"<pre>{resaltar(texto)}</pre></figure>")
 
@@ -139,22 +139,6 @@ def tabla_pruebas():
             f"<tbody>{cuerpo}</tbody></table>")
 
 
-def tabla_iphone():
-    ruta = AQUI / "pruebas_iphone.json"
-    datos = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {"dispositivo": "", "fecha": "", "pruebas": []}
-    filas = []
-    for p in datos["pruebas"]:
-        resultado = p.get("resultado", "").strip()
-        clase = "pendiente" if not resultado else ("ok" if resultado.lower().startswith("correct") else "falla")
-        filas.append(f"<tr><td>{html.escape(p['prueba'])}</td><td class='{clase}'>{html.escape(resultado or 'Por registrar')}</td>"
-                     f"<td>{html.escape(p.get('observacion', ''))}</td></tr>")
-    encabezado = ""
-    if datos.get("dispositivo"):
-        encabezado = f"<p>Dispositivo: <b>{html.escape(datos['dispositivo'])}</b> · Fecha: {html.escape(datos.get('fecha', ''))}</p>"
-    return (encabezado + '<table class="pruebas"><thead><tr><th>Prueba en el iPhone con la revista impresa</th><th>Resultado</th><th>Observación</th></tr></thead>'
-            f"<tbody>{''.join(filas)}</tbody></table>")
-
-
 def preparar_imagenes(texto):
     (AQUI / "cap").mkdir(exist_ok=True)
     (AQUI / "img").mkdir(exist_ok=True)
@@ -223,7 +207,6 @@ def main():
     texto = texto.replace("<!--PRUEBAS-->", tabla_pruebas())
     texto = texto.replace("<!--OCTALYSIS-->", octalysis_svg())
     texto = texto.replace("<!--PREGUNTAS-->", anexo_preguntas())
-    texto = texto.replace("<!--PRUEBAS_IPHONE-->", tabla_iphone())
     preparar_imagenes(texto)
 
     # Títulos para el índice: <h1 id="..">, <h2 id=".."> con data-indice.

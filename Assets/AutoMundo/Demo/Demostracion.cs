@@ -211,6 +211,9 @@ public class Demostracion : MonoBehaviour
         yield return Tocar("Cerrar", 0.5f);
         yield return Tocar("Accion", 1.2f);
         Foto("18_abrir_puertas");
+        AccionPuertas puertas = FindFirstObjectByType<AccionPuertas>();
+        Comprobar("Acciones", "«Abrir puertas» abre las dos puertas del deportivo", puertas != null && puertas.Abierto > 0.9f,
+            "apertura = " + (puertas != null ? puertas.Abierto.ToString("0.00") : "sin acción"));
         yield return Esperar(1.0f);
 
         Titulo("Easter egg 1: cinco toques al claxon del clásico");
@@ -240,6 +243,12 @@ public class Demostracion : MonoBehaviour
             }
             yield return Tocar("Accion", 1.2f);
             Foto(fotosAccion[modelo]);
+            if (modelo == 3)
+            {
+                AccionBateria bateria = FindFirstObjectByType<AccionBateria>();
+                Comprobar("Acciones", "«Ver batería» levanta la carrocería y muestra la batería", bateria != null && bateria.BateriaVisible,
+                    "batería visible = " + (bateria != null && bateria.BateriaVisible));
+            }
             yield return Esperar(modelo == 4 || modelo == 2 ? 1.6f : 0.8f);
         }
         Comprobar("Logros", "El motor V8 desarmado da el logro Mecánico", Logros.Tiene(Logros.Mecanico), "logro mecánico = " + Logros.Tiene(Logros.Mecanico));

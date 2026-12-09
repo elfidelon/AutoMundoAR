@@ -7,10 +7,12 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-// Importa los modelos hechos o preparados en Blender: el F1 (pág. 6), el motor V8 (pág. 8), las piezas
-// de las páginas 9 a 13 (llanta, freno, suspensión, caja planetaria y turbo) y la copa secreta de la contraportada.
+// Importa los modelos hechos o preparados en Blender: el deportivo con puertas que abren (pág. 4), el F1 (pág. 6),
+// el eléctrico con su batería (pág. 7), el motor V8 (pág. 8), las piezas de las páginas 9 a 13 (llanta, freno,
+// suspensión, caja planetaria y turbo) y la copa secreta de la contraportada.
 // Las piezas vienen de BlenderKit (gratis); el turbo, el F1, el V8 y la copa se modelaron en Blender; los convierte
-// Docs/../work/blendkit/convertir_piezas.py a FBX + materials.json en Modelo/Piezas/<pieza>/.
+// Docs/../work/blendkit/convertir_piezas.py (y autos_con_partes_blender.py para los dos autos) a FBX + materials.json
+// en Modelo/Piezas/<pieza>/.
 // Cada objeto trae en su nombre su papel en la animación (Gira_, Arriba_, Resorte_, Portador_, ...):
 // aquí se agrupan en nodos que las acciones de la app mueven (AccionLlanta, AccionFrenos, ...).
 public static class ImportarPiezas
@@ -19,7 +21,10 @@ public static class ImportarPiezas
     private const string prefabs = "Assets/AutoMundo/Resources/Modelos/";
     private const float largo = 0.16f;
 
-    private static readonly string[] piezas = { "f1", "v8", "llantas", "frenos", "suspension", "transmision", "turbo", "copa" };
+    private static readonly string[] piezas =
+    {
+        "deportivo", "f1", "electrico", "v8", "llantas", "frenos", "suspension", "transmision", "turbo", "copa",
+    };
 
     // Cómo se orienta cada pieza frente al celular (la cámara mira hacia +Z): la dirección que va
     // del centro de la primera parte al centro de la segunda se gira en Y hasta quedar como la tercera.
@@ -34,6 +39,9 @@ public static class ImportarPiezas
             { "turbo", ("Fijo_Cuerpo", "Fijo_BocaCompresor", Quaternion.Euler(0f, -55f, 0f) * Vector3.back) },
             // La nariz del F1 apunta hacia el celular, de tres cuartos.
             { "f1", ("Fijo_Cola", "Fijo_Nariz", Quaternion.Euler(0f, -50f, 0f) * Vector3.back) },
+            // Los dos autos igual que el F1: de tres cuartos, con el frente hacia el celular (de las ruedas traseras a las delanteras).
+            { "deportivo", ("Gira_Rueda3", "Gira_Rueda1", Quaternion.Euler(0f, -50f, 0f) * Vector3.back) },
+            { "electrico", ("Fijo_RuedaTraIzq", "Fijo_RuedaDelIzq", Quaternion.Euler(0f, -50f, 0f) * Vector3.back) },
             // El frente del V8 (polea) mira al celular para que se vea la V.
             { "v8", ("Volante", "Polea", Quaternion.Euler(0f, 35f, 0f) * Vector3.back) },
             // La placa «AUTOMUNDO» de la copa secreta mira al celular.
@@ -133,6 +141,14 @@ public static class ImportarPiezas
 
         switch (pieza)
         {
+            case "deportivo":
+                ArmarDeportivo(raiz.transform, nodo, partes);
+                raiz.AddComponent<AccionPuertas>();
+                break;
+            case "electrico":
+                ArmarElectrico(raiz.transform, partes);
+                raiz.AddComponent<AccionBateria>();
+                break;
             case "f1":
                 ArmarF1(raiz.transform, nodo, partes);
                 raiz.AddComponent<AccionF1>();
@@ -230,6 +246,71 @@ public static class ImportarPiezas
         var nodoAdelante = new GameObject("Adelante").transform;
         nodoAdelante.SetParent(raiz, false);
         nodoAdelante.localPosition = adelante.normalized;
+    }
+
+    // Deportivo: cada rueda en su nodo y cada puerta en una bisagra vertical sobre su borde delantero
+    // (las puertas se separaron de la carrocería en Blender). "Adelante" guarda hacia dónde mira la nariz.
+    private static void ArmarDeportivo(Transform raiz, Transform pieza, Renderer[] partes)
+    {
+        for (int i = 1; i <= 4; i++)
+        {
+            Agrupar(pieza, "Rueda" + i, Nombres(partes, "Gira_Rueda" + i));
+        }
+        Vector3 adelante = Centro(partes, "Gira_Rueda1") - Centro(partes, "Gira_Rueda3");
+        adelante.y = 0f;
+        adelante.Normalize();
+        foreach (string lado in new[] { "Izq", "Der" })
+        {
+            Renderer[] puerta = Nombres(partes, "Puerta_" + lado);
+            if (puerta.Length != 1)
+            {
+                throw new System.Exception("El deportivo no tiene la puerta " + lado);
+            }
+            // La bisagra es el promedio de los vértices del borde delantero de la puerta (el 8 % más adelantado).
+            Vector3[] puntos = puerta[0].GetComponent<MeshFilter>().sharedMesh.vertices
+                .Select(v => puerta[0].transform.TransformPoint(v)).ToArray();
+            float frente = puntos.Max(p => Vector3.Dot(p, adelante));
+            float atras = puntos.Min(p => Vector3.Dot(p, adelante));
+            Vector3[] borde = puntos.Where(p => Vector3.Dot(p, adelante) >= frente - (frente - atras) * 0.08f).ToArray();
+            Vector3 bisagra = borde.Aggregate(Vector3.zero, (suma, p) => suma + p) / borde.Length;
+            Transform nodoPuerta = Nodo("Puerta" + lado, pieza, bisagra, Vector3.up);
+            puerta[0].transform.SetParent(nodoPuerta, true);
+        }
+        Vector3 nariz = raiz.InverseTransformDirection(adelante);
+        nariz.y = 0f;
+        var nodoAdelante = new GameObject("Adelante").transform;
+        nodoAdelante.SetParent(raiz, false);
+        nodoAdelante.localPosition = nariz.normalized;
+    }
+
+    // Eléctrico: la carrocería (Sube_*) va en "Carroceria" con el pivote en su base; la batería y los dos
+    // motores (Bateria_*, modelados en Blender) van en "Bateria", apagada hasta que se pide.
+    // "Arriba" guarda cuánto sube la carrocería para que se vea todo el piso, en coordenadas de la raíz.
+    private static void ArmarElectrico(Transform raiz, Renderer[] partes)
+    {
+        Renderer[] carroceria = Nombres(partes, "Sube_");
+        Renderer[] bateria = Nombres(partes, "Bateria_");
+        if (carroceria.Length == 0 || bateria.Length == 0)
+        {
+            throw new System.Exception("El eléctrico no tiene carrocería o batería separadas");
+        }
+        Bounds cuerpo = Limites(carroceria);
+        Bounds paquete = Limites(bateria);
+        Transform nodoCarroceria = Nodo("Carroceria", raiz, new Vector3(cuerpo.center.x, cuerpo.min.y, cuerpo.center.z), Vector3.forward);
+        foreach (Renderer parte in carroceria)
+        {
+            parte.transform.SetParent(nodoCarroceria, true);
+        }
+        Transform nodoBateria = Nodo("Bateria", raiz, paquete.center, Vector3.forward);
+        foreach (Renderer parte in bateria)
+        {
+            parte.transform.SetParent(nodoBateria, true);
+        }
+        nodoBateria.gameObject.SetActive(false);
+        var arriba = new GameObject("Arriba").transform;
+        arriba.SetParent(raiz, false);
+        float subida = paquete.max.y - cuerpo.min.y + cuerpo.size.y * 0.45f;
+        arriba.localPosition = raiz.InverseTransformVector(Vector3.up * subida);
     }
 
     // Vista explotada del V8: un nodo por grupo dentro de "Desarme" y el centro del bloque como referencia.
@@ -531,7 +612,7 @@ public static class ImportarPiezas
         var pagina = GameObject.CreatePrimitive(PrimitiveType.Quad);
         pagina.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
         pagina.transform.localScale = new Vector3(0.18f, 0.12f, 1f);
-        foreach (string pieza in piezas.Concat(new[] { "deportivo" }))
+        foreach (string pieza in piezas)
         {
             var modelo = (GameObject)Object.Instantiate(Resources.Load<GameObject>("Modelos/" + pieza));
             Foto(camara, Path.Combine(salida, pieza + ".png"));
@@ -543,6 +624,8 @@ public static class ImportarPiezas
                 switch (accion)
                 {
                     case AccionTransmision _: Invocar(accion, "Colocar", 30f); break;
+                    case AccionPuertas _: Invocar(accion, "Colocar", 1f); break;
+                    case AccionBateria _: Invocar(accion, "Colocar", 1f, 1f); break;
                     case AccionMotor _: Invocar(accion, "Colocar", 1f); break;
                     case AccionF1 _: modelo.transform.Find("Pieza/DRS").Rotate(0f, 0f, 28f, Space.Self); break;
                     case AccionCopa _:

@@ -47,3 +47,5 @@ __pycache__/
 # macOS
 .DS_Store
 Docs/Video/
+Docs/Preguntas/
+Docs/ComoFunciona/

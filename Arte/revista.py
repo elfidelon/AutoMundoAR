@@ -387,7 +387,7 @@ def intro():
   s+=asset('insignias','ins_'+badge_name+suffix,x,y,80)+txt(x+40,y+103,title_,12.5,N,600,anchor='middle')
  s+=txt(52,695,'Universidad La Salle Bajío · Realidad Aumentada · 2026',14,GR)
  s+=txt(52,726,'EL EQUIPO EDITORIAL',20,N,title=True)+line(52,735,708,735,N,1)
- s+=txt(52,756,'Fidel Reynoso · Pablo Luna · Carlos Reynoso',14,T)
+ s+=txt(52,756,'Fidel Reynoso · Juan Pablo Luna · Carlos Reynoso',14,T)
  s+=txt(732,190,'EN ESTE NÚMERO',29,N,title=True)
  for i,m in enumerate(META):
   y=214+i*96

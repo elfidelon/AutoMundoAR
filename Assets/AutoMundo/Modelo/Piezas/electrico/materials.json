@@ -1,0 +1,163 @@
+{
+  "slot": "electrico",
+  "length_m": 0.16,
+  "objects": [
+    "Sube_Carroceria",
+    "Fijo_RuedaDelIzq",
+    "Fijo_RuedaDelDer",
+    "Fijo_RuedaTraIzq",
+    "Fijo_RuedaTraDer",
+    "Bateria_Bandeja",
+    "Bateria_Modulos",
+    "Bateria_MotorDel",
+    "Bateria_MotorTra"
+  ],
+  "routes": [],
+  "triangles": 25250,
+  "materials": [
+    {
+      "name": "electrico_tyre",
+      "source": "electrico_tyre.004",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {
+        "baseColor": "electrico_tesla_car_model_tyre_BaseColor_png_004.png"
+      }
+    },
+    {
+      "name": "Carroceria_electrico",
+      "source": "Carroceria_electrico.004",
+      "color": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "paintable": true,
+      "textures": {
+        "baseColor": "electrico_tesla_car_model_carbody_BaseColor_png_004.png"
+      }
+    },
+    {
+      "name": "bateria_Bandeja",
+      "source": "bateria_Bandeja",
+      "color": [
+        0.019999999552965164,
+        0.024000000208616257,
+        0.03400000184774399,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.5,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "bateria_Aluminio",
+      "source": "bateria_Aluminio",
+      "color": [
+        0.6200000047683716,
+        0.6499999761581421,
+        0.699999988079071,
+        1.0
+      ],
+      "metallic": 0.800000011920929,
+      "roughness": 0.3499999940395355,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "bateria_Cable",
+      "source": "bateria_Cable",
+      "color": [
+        0.8879231214523315,
+        0.1441284716129303,
+        0.010960093699395657,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.44999998807907104,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "bateria_Borne",
+      "source": "bateria_Borne",
+      "color": [
+        0.9130986332893372,
+        0.5394794940948486,
+        0.005605391692370176,
+        1.0
+      ],
+      "metallic": 0.30000001192092896,
+      "roughness": 0.3499999940395355,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "bateria_Modulo",
+      "source": "bateria_Modulo",
+      "color": [
+        0.013702083379030228,
+        0.07618538290262222,
+        0.3324515223503113,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.41999998688697815,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "bateria_Tapa",
+      "source": "bateria_Tapa",
+      "color": [
+        0.04373503103852272,
+        0.15292614698410034,
+        0.4793201684951782,
+        1.0
+      ],
+      "metallic": 0.10000000149011612,
+      "roughness": 0.3799999952316284,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "bateria_Acero",
+      "source": "bateria_Acero",
+      "color": [
+        0.41999998688697815,
+        0.4399999976158142,
+        0.47999998927116394,
+        1.0
+      ],
+      "metallic": 0.8999999761581421,
+      "roughness": 0.2800000011920929,
+      "paintable": false,
+      "textures": {}
+    },
+    {
+      "name": "bateria_Hule",
+      "source": "bateria_Hule",
+      "color": [
+        0.012000000104308128,
+        0.012000000104308128,
+        0.014000000432133675,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.800000011920929,
+      "paintable": false,
+      "textures": {}
+    }
+  ]
+}

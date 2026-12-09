@@ -51,7 +51,9 @@ code { font-family: "SF Mono", Menlo, monospace; font-size: 0.86em; background: 
 .portada .datos div { color: #fff; line-height: 1.35; }
 
 /* Títulos */
-h1.capitulo { break-before: page; font: italic 700 30pt/1 "Barlow Condensed"; color: var(--marino); margin: 0 0 0.45cm; padding-top: 0.2cm; text-transform: uppercase; }
+h1.capitulo { break-before: auto; break-after: avoid; font: italic 700 30pt/1 "Barlow Condensed"; color: var(--marino); margin: 0.9cm 0 0.45cm; padding-top: 0.45cm; border-top: 1px solid #D6DEEB; text-transform: uppercase; }
+h1.capitulo.salto { margin-top: 0; padding-top: 0.2cm; border-top: 0; }
+h1.capitulo + .objetivo, h1.capitulo + p, h1.capitulo + h2, h1.capitulo + h3 { break-before: avoid; }
 h1.capitulo small { display: block; font: 600 9pt "Barlow"; color: var(--gris); letter-spacing: 0.14em; margin-bottom: 4pt; font-style: normal; }
 h1.capitulo::after { content: ""; display: block; width: 2.2cm; height: 5pt; margin-top: 8pt;
   background: repeating-linear-gradient(110deg, var(--ambar) 0 8pt, transparent 8pt 13pt); }
@@ -74,6 +76,11 @@ figure.fig > figcaption::before { content: "Figura " counter(figura) ". "; font-
 .telefonos { display: flex; justify-content: center; gap: 0.32cm; align-items: flex-start; }
 .telefonos img { width: 3.55cm; border-radius: 8pt; border: 1px solid #C9D3E3; box-shadow: 0 2pt 5pt rgba(11,42,94,0.12); }
 .telefonos.cinco img { width: 2.95cm; }
+.telefonos.cinco.anexo img { width: 2.6cm; }
+.telefonos.mosaico { flex-wrap: wrap; gap: 8pt 0.22cm; }
+.telefonos.mosaico img { width: 1.95cm; border-radius: 5pt; }
+.telefonos.mosaico div { width: 1.95cm; font-size: 7pt; }
+.telefonos.compacta img { width: 3.1cm; }
 .telefonos.grande img { width: 4.3cm; }
 .telefonos div { text-align: center; font: 500 8pt "Barlow"; color: var(--gris); }
 .telefonos div span { display: block; margin-top: 3pt; }
@@ -106,6 +113,8 @@ td.obtenido { font-family: Menlo, monospace; font-size: 7.6pt; color: var(--gris
 
 /* Código */
 figure.codigo { margin: 0.2cm 0 0.35cm; border-radius: 6pt; overflow: hidden; background: #0E2147; break-inside: avoid; }
+figure.codigo.larga { break-inside: auto; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+figure.codigo figcaption { break-after: avoid; }
 figure.codigo figcaption { display: flex; justify-content: space-between; background: var(--nocturno); color: var(--ambar); font: 600 8.3pt "Barlow"; padding: 4pt 9pt; }
 figure.codigo figcaption .linea { color: #8FA3C6; font-weight: 500; }
 figure.codigo pre { margin: 0; padding: 7pt 10pt 8pt; color: #E8EEF8; font: 7.7pt/1.42 Menlo, "SF Mono", monospace; white-space: pre-wrap; }
@@ -118,6 +127,8 @@ figure.codigo pre { margin: 0; padding: 7pt 10pt 8pt; color: #E8EEF8; font: 7.7p
 .paleta div span { display: block; padding: 3pt 5pt; }
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5cm; }
 .caja { background: var(--hielo); border-radius: 6pt; padding: 7pt 10pt; font-size: 9.6pt; break-inside: avoid; }
+.caja.leyenda { margin: 0.2cm 0 0.3cm; }
+.caja.leyenda p { margin: 0; }
 .caja h4 { margin: 0 0 4pt; font: italic 700 12.5pt "Barlow Condensed"; color: var(--marino); text-transform: uppercase; }
 .caja.oscura { background: var(--marino); color: #fff; }
 .caja.oscura h4 { color: var(--ambar); }
@@ -147,17 +158,17 @@ svg text { font-family: "Barlow", sans-serif; }
   <div class="datos">
     <div><b>Materias</b>Inmersión y Gamificación<br>Diseño de Aplicaciones de Realidad Aumentada</div>
     <div><b>Profesor</b>Ing. Juan Fernando Ángel Rodríguez Aguiñaga</div>
-    <div><b>Equipo</b>Fidel Reynoso · Pablo Luna · Carlos Reynoso</div>
+    <div><b>Equipo</b>Fidel Reynoso · Juan Pablo Luna · Carlos Reynoso</div>
     <div><b>Grupo y fecha</b>Grupo 511 · 9 de diciembre de 2026 · León, Gto.</div>
   </div>
 </section>
 
 <!-- ============================== ÍNDICE ============================== -->
-<h1 class="capitulo" id="sin-indice-indice"><small>CONTENIDO</small>Índice</h1>
+<h1 class="capitulo salto" id="sin-indice-indice"><small>CONTENIDO</small>Índice</h1>
 <!--INDICE-->
 
 <!-- ============================== CAPÍTULO 1 ============================== -->
-<h1 class="capitulo" id="c1"><small>CAPÍTULO 1</small>Presentación y descripción del proyecto</h1>
+<h1 class="capitulo salto" id="c1"><small>CAPÍTULO 1</small>Presentación y descripción del proyecto</h1>
 <p class="objetivo">Objetivo: contextualizar la experiencia y explicar su finalidad educativa.</p>
 
 <h2 id="c1-1">1.1 El proyecto y el equipo</h2>
@@ -168,7 +179,7 @@ svg text { font-family: "Barlow", sans-serif; }
   <thead><tr><th style="width:28%">Integrante</th><th>Responsabilidades</th></tr></thead>
   <tbody>
     <tr><td><b>Fidel Reynoso</b></td><td>Programación en Unity y Vuforia, sistema de logros, examen y persistencia con PlayerPrefs.</td></tr>
-    <tr><td><b>Pablo Luna</b></td><td>Diseño editorial de la revista, textos e ilustraciones.</td></tr>
+    <tr><td><b>Juan Pablo Luna</b></td><td>Diseño editorial de la revista, textos e ilustraciones.</td></tr>
     <tr><td><b>Carlos Reynoso</b></td><td>Modelos 3D, pruebas en iPhone y video demostrativo.</td></tr>
   </tbody>
 </table>
@@ -180,10 +191,10 @@ svg text { font-family: "Barlow", sans-serif; }
   <caption>Las diez secciones con realidad aumentada</caption>
   <thead><tr><th>Pág.</th><th>Sección</th><th>Modelo 3D</th><th>Acción del botón grande</th></tr></thead>
   <tbody>
-    <tr><td>4</td><td>Deportivos</td><td>Auto deportivo</td><td>Abrir puertas</td></tr>
+    <tr><td>4</td><td>Deportivos</td><td>Auto deportivo</td><td>Abrir puertas: las dos puertas giran sobre su bisagra</td></tr>
     <tr><td>5</td><td>Clásicos</td><td>Auto clásico de los años 60</td><td>Tocar claxon</td></tr>
     <tr><td>6</td><td>Carreras</td><td>Fórmula 1 (modelado por el equipo)</td><td>Arrancar: giran las llantas y se abre el DRS</td></tr>
-    <tr><td>7</td><td>El futuro</td><td>Auto eléctrico</td><td>Ver batería</td></tr>
+    <tr><td>7</td><td>El futuro</td><td>Auto eléctrico</td><td>Ver batería: la carrocería se levanta y se ve la batería con sus dos motores</td></tr>
     <tr><td>8</td><td>Bajo el cofre</td><td>Motor V8 (modelado por el equipo)</td><td>Desarmar: vista explosionada</td></tr>
     <tr><td>9</td><td>Llantas</td><td>Llanta y rin</td><td>Girar llanta</td></tr>
     <tr><td>10</td><td>Frenos</td><td>Freno de disco</td><td>Ver el frenado: el disco se pone al rojo</td></tr>
@@ -262,7 +273,7 @@ svg text { font-family: "Barlow", sans-serif; }
   <figcaption>Portada de la revista impresa y menú principal de la aplicación: misma paleta, misma tipografía y el mismo auto deportivo.</figcaption>
 </figure>
 <figure class="fig">
-  <img class="media" src="img/boceto-sistema-visual.jpg" style="width:80%">
+  <img class="media" src="img/boceto-sistema-visual.jpg" style="width:68%">
   <figcaption>Concepto visual: colores con función, tipografía Barlow y el motivo de tres cortes diagonales en ámbar.</figcaption>
 </figure>
 
@@ -376,6 +387,8 @@ svg text { font-family: "Barlow", sans-serif; }
   </tbody>
 </table>
 <p>Ninguna actividad opcional bloquea el avance: se puede presentar el examen sin haber escaneado todo, aunque las preguntas cubren las diez secciones y por eso conviene recorrerlas antes.</p>
+<div class="caja leyenda"><h4>Cómo leer el diagrama</h4>
+<p>Los <b>rombos amarillos</b> son decisiones del sistema (¿hay nombre guardado?, ¿se reconoce una página?, ¿12 o más aciertos?) y sus salidas dicen «Sí» o «No». Las cajas <b>azules</b> son pantallas o actividades principales; las <b>verdes</b>, recompensas (+20, +10, Piloto); las de <b>línea punteada</b>, actividades opcionales como los secretos. Todas las ramas terminan en la tabla de logros y en el guardado con PlayerPrefs, que es lo que da continuidad entre sesiones.</p></div>
 <figure class="fig">
 <svg viewBox="0 0 720 990" width="96%" style="display:block;margin:0 auto">
   <defs>
@@ -669,7 +682,7 @@ svg text { font-family: "Barlow", sans-serif; }
 <h2 id="c5-3">5.3 Easter eggs</h2>
 <p>La rúbrica pide al menos un easter egg con lógica programada; AutoMundo AR tiene tres. Cada uno tiene una pista en la revista impresa, un logro secreto y retroalimentación con vibración y aviso. Su propósito es premiar la observación y la experimentación (perfil explorador) y darle una razón para volver a la revista después de terminar las diez secciones.</p>
 <figure class="fig">
-  <div class="telefonos"><div><img src="cap/19_claxon_despega.jpg"><span>Claxon: el auto despega</span></div><div><img src="cap/28_copa_encontrada.jpg"><span>Contraportada: la copa</span></div><div><img src="cap/16_oro_bloqueado.jpg"><span>Oro con candado</span></div><div><img src="cap/42_deportivo_dorado.jpg"><span>Oro desbloqueado</span></div></div>
+  <div class="telefonos compacta"><div><img src="cap/19_claxon_despega.jpg"><span>Claxon: el auto despega</span></div><div><img src="cap/28_copa_encontrada.jpg"><span>Contraportada: la copa</span></div><div><img src="cap/16_oro_bloqueado.jpg"><span>Oro con candado</span></div><div><img src="cap/42_deportivo_dorado.jpg"><span>Oro desbloqueado</span></div></div>
   <figcaption>Los tres easter eggs en funcionamiento (capturas en Unity).</figcaption>
 </figure>
 <div class="ficha"><header><img src="img/ins_claxon.png"><div><small>Easter egg 1</small><h4>Claxon secreto</h4></div></header><dl>
@@ -769,29 +782,39 @@ svg text { font-family: "Barlow", sans-serif; }
 
 <h2 id="c6-7">6.7 Otras mecánicas: navegación y configuración global</h2>
 <p>Además de los sistemas que pide el lineamiento, la experiencia depende de dos mecánicas de apoyo: el cambio entre escenas, que puede abrir una pantalla concreta (por ejemplo, Logros desde la revista), y la configuración disponible en todas las pantallas con el engrane.</p>
-<!--CODIGO Escenas.cs|public static void Cargar(string escena, string pantalla = null)-->
 <figure class="fig">
-  <div class="telefonos"><div><img src="cap/07_configuracion.jpg"><span>Configuración</span></div><div><img src="cap/08_configuracion_musica_apagada.jpg"><span>Música apagada</span></div><div><img src="cap/09_dialogo_nueva_experiencia.jpg"><span>Confirmar borrado</span></div><div><img src="cap/48_dialogo_salir.jpg"><span>Salir</span></div></div>
+  <div class="telefonos compacta"><div><img src="cap/07_configuracion.jpg"><span>Configuración</span></div><div><img src="cap/08_configuracion_musica_apagada.jpg"><span>Música apagada</span></div><div><img src="cap/09_dialogo_nueva_experiencia.jpg"><span>Confirmar borrado</span></div><div><img src="cap/48_dialogo_salir.jpg"><span>Salir</span></div></div>
   <figcaption>Configuración global (volumen de música, de efectos, música sí/no y nombre) y diálogos de confirmación.</figcaption>
 </figure>
+<!--CODIGO Escenas.cs|public static void Cargar(string escena, string pantalla = null)-->
+
+<h2 id="c6-8">6.8 Acciones propias de cada modelo</h2>
+<p><b>Descripción funcional.</b> El botón grande de la cámara ejecuta una acción distinta en cada modelo: el deportivo abre sus puertas, el F1 arranca, el eléctrico levanta la carrocería para mostrar la batería, el V8 se desarma, y así hasta el turbo. La primera vez por modelo cuenta como interacción nueva (+10 pts). <b>Implementación técnica.</b> Clase abstracta <code>AccionPieza</code> con tres pasos —<code>Buscar</code> las partes por nombre, <code>Animar</code> con una corrutina y <code>Reiniciar</code>— y una clase por acción (<code>AccionPuertas</code>, <code>AccionBateria</code>, <code>AccionMotor</code>…). Los modelos se preparan en Blender con el papel de cada parte en su nombre (<code>Gira_</code>, <code>Puerta_</code>, <code>Sube_</code>, <code>Bateria_</code>) y un script del editor (<code>ImportarPiezas</code>) los agrupa en nodos con el pivote correcto: por ejemplo, la bisagra de cada puerta se calcula con los vértices de su borde delantero.</p>
+<figure class="fig">
+  <div class="telefonos"><div><img src="cap/18_abrir_puertas.jpg"><span>Abrir puertas</span></div><div><img src="cap/21_electrico_bateria.jpg"><span>Ver batería</span></div><div><img src="cap/22_v8_desarmado.jpg"><span>Desarmar el V8</span></div></div>
+  <figcaption>Tres de las diez acciones, a media animación.</figcaption>
+</figure>
+<!--CODIGO AccionPuertas.cs|private float SentidoHaciaAfuera(-->
+<!--CODIGO AccionBateria.cs|protected override IEnumerator Animar()-->
+<p><b>Explicación del código.</b> Las dos puertas comparten el mismo código, pero cada una abre hacia su lado: antes de animar, la puerta se gira 10° de prueba y se mide si su centro se alejó del auto; si no, se usa el sentido contrario. En la batería, <code>Envolvente</code> sube la carrocería con suavidad, la sostiene y la baja; mientras está arriba, una onda senoidal hace que los módulos y los cables brillen como si pasara la corriente. Al terminar, todo vuelve a su posición original para que la acción se pueda repetir.</p>
 
 <!-- ============================== CAPÍTULO 7 ============================== -->
 <h1 class="capitulo" id="c7"><small>CAPÍTULO 7</small>Pruebas, análisis y mejoras</h1>
 
 <h2 id="c7-1">7.1 Registro de pruebas</h2>
 <h3>Prueba automatizada del recorrido completo en Unity</h3>
-<p>El 6 de diciembre de 2026 se ejecutó en el editor de Unity (Play Mode) un recorrido automático de la app tal como la usaría un lector: escribe su nombre, ajusta la configuración, escanea las diez páginas con el botón «Simular página», prueba los botones de cada modelo, encuentra los tres secretos, presenta el examen dos veces (11/15 y 15/15), revisa los logros y los créditos. El recorrido no llama a funciones internas para avanzar: toca los botones de la interfaz invocando su evento <code>onClick</code>, igual que un dedo, y en cada punto comprueba los valores guardados. Después se cerró la app (fin del Play Mode) y se volvió a abrir para comprobar la persistencia y el borrado de «Iniciar nueva experiencia». El script está en el repositorio (<code>Assets/AutoMundo/Demo/Demostracion.cs</code>) y no forma parte del build del iPhone.</p>
+<p>El 6 de diciembre de 2026 se ejecutó por primera vez en el editor de Unity (Play Mode) un recorrido automático de la app tal como la usaría un lector, y se volvió a correr el 8 de diciembre, después de integrar las puertas del deportivo y la batería del eléctrico; la tabla muestra la corrida más reciente. El recorrido escribe el nombre, ajusta la configuración, escanea las diez páginas con el botón «Simular página», prueba los botones de cada modelo, encuentra los tres secretos, presenta el examen dos veces (11/15 y 15/15), revisa los logros y los créditos. El recorrido no llama a funciones internas para avanzar: toca los botones de la interfaz invocando su evento <code>onClick</code>, igual que un dedo, y en cada punto comprueba los valores guardados. Después se cerró la app (fin del Play Mode) y se volvió a abrir para comprobar la persistencia y el borrado de «Iniciar nueva experiencia». El script está en el repositorio (<code>Assets/AutoMundo/Demo/Demostracion.cs</code>) y no forma parte del build del iPhone.</p>
 <!--PRUEBAS-->
-<p class="nota">Limitación: esta prueba usa «Simular página» en lugar de la cámara, por lo que no comprueba el reconocimiento de los marcadores impresos. Esa parte se comprueba en el iPhone con la revista impresa al 100 % (tabla siguiente).</p>
-<h3>Prueba en el dispositivo</h3>
-<p>La app se compila para iPhone (iOS 15 o superior). El lineamiento menciona Android; el equipo trabaja con iPhone, que la rúbrica de Realidad Aumentada acepta («dispositivo móvil Android o iOS»).</p>
-<!--PRUEBAS_IPHONE-->
+<p class="nota">Limitación: esta prueba usa «Simular página» en lugar de la cámara, por lo que no comprueba el reconocimiento de los marcadores impresos. Esa parte solo se puede comprobar en el teléfono, con la revista impresa.</p>
 <figure class="fig">
-  <div class="telefonos cinco"><div><img src="cap/49_reabrir_menu.jpg"><span>Al volver a abrir</span></div><div><img src="cap/50_reabrir_logros.jpg"><span>Logros guardados</span></div><div><img src="cap/51_nueva_experiencia_bienvenida.jpg"><span>Tras borrar todo</span></div><div><img src="cap/40_avisos_oro.jpg"><span>Avisos de oro</span></div><div><img src="cap/17_ficha.jpg"><span>Ficha del modelo</span></div></div>
+  <div class="telefonos cinco anexo"><div><img src="cap/49_reabrir_menu.jpg"><span>Al volver a abrir</span></div><div><img src="cap/50_reabrir_logros.jpg"><span>Logros guardados</span></div><div><img src="cap/51_nueva_experiencia_bienvenida.jpg"><span>Tras borrar todo</span></div><div><img src="cap/40_avisos_oro.jpg"><span>Avisos de oro</span></div><div><img src="cap/17_ficha.jpg"><span>Ficha del modelo</span></div></div>
   <figcaption>Evidencias de la prueba de persistencia: la app recuerda el nombre, el progreso y los logros, y «Iniciar nueva experiencia» vuelve a la bienvenida.</figcaption>
 </figure>
+<h3>Prueba en el dispositivo</h3>
+<p>La app se compila para iPhone (iOS 15 o superior) desde Unity y Xcode, y se instala en el teléfono del equipo. El lineamiento menciona Android; el equipo trabaja con iPhone, que la rúbrica de Realidad Aumentada acepta («dispositivo móvil Android o iOS»).</p>
+<p>La prueba en el dispositivo la hace el equipo en vivo durante la presentación del proyecto, con la revista impresa al 100 % y el iPhone: se escanean las páginas temáticas y la contraportada, se usan los botones de cada modelo, se activan los secretos y se presenta el examen. Por eso este documento no incluye resultados escritos de esa prueba: lo que se ve en la presentación es la evidencia.</p>
 
-<h2 id="c7-2" class="salto">7.2 Registro de iteraciones</h2>
+<h2 id="c7-2">7.2 Registro de iteraciones</h2>
 <p>Estos son los cambios reales que se hicieron durante el desarrollo, con la fecha en que se detectó el problema. Provienen de las revisiones del equipo, de las pruebas en Unity y de la comparación con la rúbrica y los lineamientos.</p>
 <table>
   <caption>Iteraciones del proyecto</caption>
@@ -810,6 +833,7 @@ svg text { font-family: "Barlow", sans-serif; }
     <tr><td>28 nov</td><td>Easter eggs</td><td>Un solo secreto, sin pista en la revista.</td><td>Tres secretos con logro, pista y vibración; se muestran como «Logro secreto».</td><td>8 logros (5 + 3 secretos).</td></tr>
     <tr><td>28 nov</td><td>iPhone</td><td>Pantalla de arranque gris y barra extra sobre el teclado al escribir el nombre.</td><td>Arranque azul marino; teclado sin barra extra.</td><td>Primer arranque coherente con la marca.</td></tr>
     <tr><td>6 dic</td><td>Pruebas</td><td>No había una prueba repetible del recorrido completo.</td><td>Recorrido automático con comprobaciones (7.1).</td><td>Todas las comprobaciones se registran en el documento.</td></tr>
+    <tr><td>8 dic</td><td>Acciones</td><td>«Abrir puertas» y «Ver batería» solo hacían saltar al modelo: las puertas separadas y la batería modelada en Blender aún no estaban en la app.</td><td>Se exportaron de Blender con su papel en el nombre (<code>Puerta_</code>, <code>Sube_</code>, <code>Bateria_</code>) y se programaron <code>AccionPuertas</code> y <code>AccionBateria</code>.</td><td>Los diez modelos tienen una acción propia; comprobado en el recorrido automático.</td></tr>
   </tbody>
 </table>
 
@@ -877,23 +901,18 @@ svg text { font-family: "Barlow", sans-serif; }
 
 <h2 id="c9-4">Anexo C. Páginas de la revista ligadas a la gamificación</h2>
 <figure class="fig">
-  <div class="dos"><img class="ancha" src="img/revista-14-evaluacion.jpg"><img class="ancha" src="img/revista-15-logros-progreso.jpg"></div>
+  <div class="dos" style="width:66%;margin:0 auto"><img class="ancha" src="img/revista-14-evaluacion.jpg"><img class="ancha" src="img/revista-15-logros-progreso.jpg"></div>
   <figcaption>Páginas 14 (Evaluación, con la tabla de mensajes) y 15 (Logros y progreso) de la revista.</figcaption>
 </figure>
 <figure class="fig">
-  <div class="dos"><img class="ancha" src="img/revista-05-clasicos.jpg"><img class="ancha" src="img/revista-18-contraportada.jpg"></div>
+  <div class="dos" style="width:66%;margin:0 auto"><img class="ancha" src="img/revista-05-clasicos.jpg"><img class="ancha" src="img/revista-18-contraportada.jpg"></div>
   <figcaption>Página 5 (Clásicos, pista del claxon) y contraportada (marcador secreto de la copa).</figcaption>
 </figure>
 
 <h2 id="c9-5">Anexo D. Pantallas de la aplicación</h2>
 <figure class="fig">
-  <div class="telefonos cinco"><div><img src="cap/00_splash.jpg"><span>Inicio</span></div><div><img src="cap/03_bienvenida_nombre.jpg"><span>Bienvenida</span></div><div><img src="cap/04_saludo_con_nombre.jpg"><span>Saludo</span></div><div><img src="cap/13_rotando.jpg"><span>Rotar</span></div><div><img src="cap/15_panel_color_con_candado.jpg"><span>Color</span></div></div>
-  <div class="telefonos cinco" style="margin-top:8pt"><div><img src="cap/20_f1_arranca.jpg"><span>F1: arrancar</span></div><div><img src="cap/22_v8_desarmado.jpg"><span>V8: desarmar</span></div><div><img src="cap/24_frenos.jpg"><span>Frenos</span></div><div><img src="cap/26_transmision.jpg"><span>Transmisión</span></div><div><img src="cap/27_turbo.jpg"><span>Turbo</span></div></div>
-  <figcaption>Pantallas y acciones de los modelos (capturas en Unity con la app en ejecución).</figcaption>
-</figure>
-<figure class="fig">
-  <div class="telefonos cinco"><div><img src="cap/31_galeria.jpg"><span>Galería 3D</span></div><div><img src="cap/32_visor_v8.jpg"><span>Visor 3D</span></div><div><img src="cap/29_copa_levantada.jpg"><span>Levantar la copa</span></div><div><img src="cap/46_creditos.jpg"><span>Créditos</span></div><div><img src="cap/47_creditos_abajo.jpg"><span>Créditos (recursos)</span></div></div>
-  <figcaption>Galería, visor, secreto de la copa y créditos de la aplicación.</figcaption>
+  <div class="telefonos mosaico"><div><img src="cap/00_splash.jpg"><span>Inicio</span></div><div><img src="cap/03_bienvenida_nombre.jpg"><span>Bienvenida</span></div><div><img src="cap/04_saludo_con_nombre.jpg"><span>Saludo</span></div><div><img src="cap/13_rotando.jpg"><span>Rotar</span></div><div><img src="cap/15_panel_color_con_candado.jpg"><span>Color</span></div><div><img src="cap/20_f1_arranca.jpg"><span>F1: arrancar</span></div><div><img src="cap/22_v8_desarmado.jpg"><span>V8: desarmar</span></div><div><img src="cap/24_frenos.jpg"><span>Frenos</span></div><div><img src="cap/26_transmision.jpg"><span>Transmisión</span></div><div><img src="cap/27_turbo.jpg"><span>Turbo</span></div><div><img src="cap/31_galeria.jpg"><span>Galería 3D</span></div><div><img src="cap/32_visor_v8.jpg"><span>Visor 3D</span></div><div><img src="cap/29_copa_levantada.jpg"><span>Levantar la copa</span></div><div><img src="cap/46_creditos.jpg"><span>Créditos</span></div><div><img src="cap/47_creditos_abajo.jpg"><span>Créditos (recursos)</span></div></div>
+  <figcaption>Pantallas de la aplicación, acciones de los modelos, galería, visor, secreto de la copa y créditos (capturas en Unity con la app en ejecución).</figcaption>
 </figure>
 
 </body>
