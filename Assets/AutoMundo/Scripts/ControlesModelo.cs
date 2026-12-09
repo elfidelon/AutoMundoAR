@@ -71,7 +71,7 @@ public class ControlesModelo : MonoBehaviour
         bool abrir = !panelColor.activeSelf;
         CerrarPaneles();
         panelColor.SetActive(abrir);
-        candadoOro.SetActive(!Logros.Tiene(Logros.Oro));
+        candadoOro.SetActive(!Datos.Tiene("oro"));
         ActualizarBotones();
     }
 
@@ -92,10 +92,10 @@ public class ControlesModelo : MonoBehaviour
     public void ElegirColor(int indice)
     {
         bool oro = indice == pintura.Length - 1;
-        if (oro && !Logros.Tiene(Logros.Oro))
+        if (oro && !Datos.Tiene("oro"))
         {
-            Sonidos.Instancia.Error();
-            AvisoPuntos.Instancia.Mostrar("Color secreto · " + Logros.Buscar(Logros.Oro).pista);
+            Sonidos.Error();
+            Interfaz.Avisar("Color secreto · " + Revista.BuscarLogro("oro").pista);
             return;
         }
         Modelo.Pintar(pintura[indice], oro);
@@ -104,9 +104,9 @@ public class ControlesModelo : MonoBehaviour
 
     public void Registrar(string accion)
     {
-        if (Progreso.Interactuar(indiceModelo, accion))
+        if (Datos.Interactuar(indiceModelo, accion))
         {
-            AvisoPuntos.Instancia.Mostrar("+" + Revista.PuntosInteraccion + " pts  ·  Nueva interacción");
+            Interfaz.Avisar("+" + Revista.PuntosInteraccion + " pts  ·  Nueva interacción");
         }
     }
 

@@ -2,7 +2,6 @@ public static class Revista
 {
     public const int TotalTargets = 10;
     public const int ModeloSecreto = TotalTargets;
-    public const string TargetSecreto = "secreto";
     public const int MinimoAprobar = 12;
     public const int PuntosTarget = 20;
     public const int PuntosInteraccion = 10;
@@ -45,6 +44,47 @@ public static class Revista
         public string[] opciones;
         public int correcta;
         public int modelo;
+    }
+
+    public class Logro
+    {
+        public string id;
+        public string nombre;
+        public string condicion;
+        public bool secreto;
+        public string pista;
+    }
+
+    public static readonly Logro[] Logros =
+    {
+        new Logro { id = "primera", nombre = "Primera vuelta", condicion = "Escanea tu primera página." },
+        new Logro { id = "coleccionista", nombre = "Coleccionista", condicion = "Escanea las " + TotalTargets + " páginas de la revista." },
+        new Logro { id = "curioso", nombre = "Curioso", condicion = "Lee la ficha de los " + TotalTargets + " modelos." },
+        new Logro { id = "mecanico", nombre = "Mecánico", condicion = "Desarma el motor V8." },
+        new Logro { id = "piloto", nombre = "Piloto", condicion = "Aprueba el Examen AR con " + MinimoAprobar + "/15." },
+        new Logro
+        {
+            id = "claxon", nombre = "Claxon secreto", secreto = true,
+            condicion = "Tocaste 5 veces seguidas el claxon del clásico.",
+            pista = "Hay un secreto escondido en los clásicos.",
+        },
+        new Logro
+        {
+            id = "copa", nombre = "Copa escondida", secreto = true,
+            condicion = "Escaneaste la contraportada: era un marcador secreto.",
+            pista = "La última página también se mira de cerca.",
+        },
+        new Logro
+        {
+            id = "oro", nombre = "Pintura de oro", secreto = true,
+            condicion = "15 de 15 en el examen: ya tienes el color dorado.",
+            pista = "Una vuelta sin errores brilla en dorado.",
+        },
+    };
+
+    public static Logro BuscarLogro(string id)
+    {
+        return System.Array.Find(Logros, logro => logro.id == id);
     }
 
     public static readonly Modelo[] Modelos =

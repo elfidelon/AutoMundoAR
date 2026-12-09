@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
 
-[RequireComponent(typeof(AudioSource))]
 public class Sonidos : MonoBehaviour
 {
-    public static Sonidos Instancia { get; private set; }
+    private static Sonidos instancia;
 
+    [SerializeField] private AudioSource efectos;
+    [SerializeField] private AudioSource musica;
     [SerializeField] private AudioClip clic;
     [SerializeField] private AudioClip deslizar;
     [SerializeField] private AudioClip encontrado;
@@ -12,36 +14,50 @@ public class Sonidos : MonoBehaviour
     [SerializeField] private AudioClip error;
     [SerializeField] private AudioClip claxon;
 
-    private AudioSource fuente;
-
     private void Awake()
     {
-        Instancia = this;
-        fuente = GetComponent<AudioSource>();
+        instancia = this;
     }
 
     private void OnEnable()
     {
-        Usuario.AlCambiarAudio += Aplicar;
-        Aplicar();
+        Datos.AlCambiar += Aplicar;
     }
 
     private void OnDisable()
     {
-        Usuario.AlCambiarAudio -= Aplicar;
+        Datos.AlCambiar -= Aplicar;
+    }
+
+    private void Start()
+    {
+        foreach (Button boton in FindObjectsByType<Button>(FindObjectsInactive.Include))
+        {
+            boton.onClick.AddListener(Clic);
+        }
+        Aplicar();
     }
 
     private void Aplicar()
     {
-        fuente.volume = Usuario.VolumenEfectos;
+        efectos.volume = Datos.VolumenEfectos;
+        musica.volume = Datos.VolumenMusica;
+        if (Datos.MusicaActiva && !musica.isPlaying)
+        {
+            musica.Play();
+        }
+        else if (!Datos.MusicaActiva && musica.isPlaying)
+        {
+            musica.Pause();
+        }
     }
 
-    public void Clic() => Reproducir(clic, 0.8f);
-    public void Deslizar() => Reproducir(deslizar, 0.5f);
-    public void Encontrado() => Reproducir(encontrado, 0.8f);
-    public void Logro() => Reproducir(logro, 0.9f);
-    public void Error() => Reproducir(error, 0.7f);
-    public void Claxon() => Reproducir(claxon, 0.8f);
+    public static void Clic() => instancia.Reproducir(instancia.clic, 0.8f);
+    public static void Deslizar() => instancia.Reproducir(instancia.deslizar, 0.5f);
+    public static void Encontrado() => instancia.Reproducir(instancia.encontrado, 0.8f);
+    public static void Logro() => instancia.Reproducir(instancia.logro, 0.9f);
+    public static void Error() => instancia.Reproducir(instancia.error, 0.7f);
+    public static void Claxon() => instancia.Reproducir(instancia.claxon, 0.8f);
 
     public static void Vibrar()
     {
@@ -52,9 +68,6 @@ public class Sonidos : MonoBehaviour
 
     private void Reproducir(AudioClip clip, float volumen)
     {
-        if (clip != null)
-        {
-            fuente.PlayOneShot(clip, volumen);
-        }
+        efectos.PlayOneShot(clip, volumen);
     }
 }

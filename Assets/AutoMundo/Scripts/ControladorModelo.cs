@@ -107,7 +107,7 @@ public class ControladorModelo : MonoBehaviour
         }
         else
         {
-            motor.volume = Usuario.VolumenEfectos;
+            motor.volume = Datos.VolumenEfectos;
             motor.Play();
         }
     }

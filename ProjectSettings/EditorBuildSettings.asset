@@ -6,13 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/AutoMundo/Escenas/Menu.unity
-    guid: f75ab4c96254c4f10a3a362af6282bfb
-  - enabled: 1
-    path: Assets/AutoMundo/Escenas/Revista.unity
-    guid: a9b59fd82ebfd42fa98f6bfc93783e95
-  - enabled: 1
-    path: Assets/AutoMundo/Escenas/Examen.unity
-    guid: c658ddfdd65314ce684310bbdcaa93fb
+    path: Assets/AutoMundo/Escenas/AutoMundoAR.unity
+    guid: e2584e2cc4e9b4ac8818a880049e3cc3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

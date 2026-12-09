@@ -493,7 +493,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7607207927647471224}
-  - component: {fileID: 3012699953993789850}
   m_Layer: 0
   m_Name: Resorte
   m_TagString: Untagged
@@ -517,19 +516,6 @@ Transform:
   - {fileID: 4636908895582735330}
   m_Father: {fileID: 4202134301247345863}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3012699953993789850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6172730033109343960}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5d927cc9114e4715b5a2a4e8a1037f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LargoPieza
-  largo: 0.086637735
 --- !u!1 &6298470666105920777
 GameObject:
   m_ObjectHideFlags: 0

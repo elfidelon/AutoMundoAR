@@ -1644,7 +1644,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8507439919902241926}
-  - component: {fileID: 4692071494378485542}
   m_Layer: 0
   m_Name: Desarme
   m_TagString: Untagged
@@ -1681,19 +1680,6 @@ Transform:
   - {fileID: 6189707032767779649}
   m_Father: {fileID: 8847690187763457156}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4692071494378485542
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1875696209412017211}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5d927cc9114e4715b5a2a4e8a1037f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LargoPieza
-  largo: 0.17543459
 --- !u!1 &1999861560766041225
 GameObject:
   m_ObjectHideFlags: 0

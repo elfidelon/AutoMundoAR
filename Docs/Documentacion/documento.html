@@ -186,7 +186,7 @@ svg text { font-family: "Barlow", sans-serif; }
 
 <h2 id="c1-2">1.2 La experiencia de realidad aumentada</h2>
 <p>La revista tiene 18 páginas tamaño Carta horizontal. Las páginas 4 a 13 son las diez secciones temáticas; cada una lleva una imagen de 18 × 12 cm que funciona como Image Target de Vuforia, marcada con el sello «Escanea aquí · Modelo 3D en la app». La contraportada (página 18) es un undécimo marcador sin sello: es el secreto de la revista. La revista se entrega en digital y se lee en la pantalla de la computadora; por eso el modelo no sale de la pantalla: aparece abajo de la imagen, parado sobre el teclado. Las páginas 14 y 15 están dedicadas a la evaluación y al progreso, de modo que la revista explica también las reglas del juego.</p>
-<p>La aplicación tiene tres escenas de Unity (Menú, Revista y Examen) y un objeto global que vive en todas ellas (música, efectos, avisos, configuración y diálogos). Al reconocer una página, la cámara muestra el modelo correspondiente con una fila de cuatro botones redondos —<b>Rotar, Zoom, Color y Sonido</b>—, un botón de información que abre la ficha técnica y un botón grande con la acción propia de ese modelo. Todas las interacciones se hacen con botones de la interfaz, sin gestos táctiles directos, como pide la rúbrica de Realidad Aumentada.</p>
+<p>La aplicación tiene una sola escena de Unity con todas sus pantallas (menú, revista, cámara, galería, examen y logros), la música, los efectos, los avisos, la configuración y los diálogos. Al reconocer una página, la cámara muestra el modelo correspondiente con una fila de cuatro botones redondos —<b>Rotar, Zoom, Color y Sonido</b>—, un botón de información que abre la ficha técnica y un botón grande con la acción propia de ese modelo. Todas las interacciones se hacen con botones de la interfaz, sin gestos táctiles directos, como pide la rúbrica de Realidad Aumentada.</p>
 <table>
   <caption>Las diez secciones con realidad aumentada</caption>
   <thead><tr><th>Pág.</th><th>Sección</th><th>Modelo 3D</th><th>Acción del botón grande</th></tr></thead>
@@ -499,7 +499,7 @@ svg text { font-family: "Barlow", sans-serif; }
 <h1 class="capitulo" id="c4"><small>CAPÍTULO 4</small>Proceso de diseño visual y de interfaces</h1>
 
 <h2 id="c4-1">4.1 Bocetaje y evolución de las interfaces</h2>
-<p>El diseño pasó por tres momentos: los bocetos del documento preliminar (7 de octubre), el boceto digital de 13 pantallas del primer avance (4 de noviembre) y la implementación final en Unity con las tres escenas (28 de noviembre). En cada interfaz se presenta el boceto digital, los cambios y la captura final, tomada en Unity con la app en ejecución.</p>
+<p>El diseño pasó por tres momentos: los bocetos del documento preliminar (7 de octubre), el boceto digital de 13 pantallas del primer avance (4 de noviembre) y la implementación final en Unity (28 de noviembre). En cada interfaz se presenta el boceto digital, los cambios y la captura final, tomada en Unity con la app en ejecución.</p>
 <figure class="fig">
   <img class="media" src="img/preliminar-p3.jpg" style="width:62%">
   <figcaption>Primer boceto (documento preliminar, 7 de octubre): menú de cuatro botones, cámara con botones R Z C S y examen de 8 preguntas.</figcaption>
@@ -510,7 +510,7 @@ svg text { font-family: "Barlow", sans-serif; }
   <div class="telefonos"><div><img src="img/boceto-02-menu.jpg"><span>Boceto (4 nov)</span></div><div><img src="cap/05_menu_principal.jpg"><span>Final en Unity</span></div><div><img src="cap/45_menu_final.jpg"><span>Final, con progreso</span></div></div>
   <figcaption>Menú principal: del boceto con cuatro accesos a las seis opciones que pide la rúbrica.</figcaption>
 </figure>
-<p><b>Cambios:</b> el boceto tenía «Escanear revista» como botón principal y cuatro accesos (Logros, Configuración, Créditos, Salir). La versión final sigue la rúbrica: Iniciar nueva experiencia, Continuar, Logros, Configuración, Créditos y Salir. Escanear pasó a la portada de la revista dentro de la app (escena Revista). Se agregó el resumen «Logros: n/8 · Examen» bajo la barra de páginas, y el saludo usa el nombre del usuario.</p>
+<p><b>Cambios:</b> el boceto tenía «Escanear revista» como botón principal y cuatro accesos (Logros, Configuración, Créditos, Salir). La versión final sigue la rúbrica: Iniciar nueva experiencia, Continuar, Logros, Configuración, Créditos y Salir. Escanear pasó a la portada de la revista dentro de la app (pantalla Revista). Se agregó el resumen «Logros: n/8 · Examen» bajo la barra de páginas, y el saludo usa el nombre del usuario.</p>
 
 <h3>Exploración en realidad aumentada</h3>
 <figure class="fig">
@@ -599,7 +599,7 @@ svg text { font-family: "Barlow", sans-serif; }
   <dt>Descripción</dt><dd>Barra ámbar con contador «x/10» de páginas descubiertas; una segunda barra mide los logros (n/8) y otra el avance dentro del examen (n/15).</dd>
   <dt>Dónde aparece</dt><dd>Menú principal, portada de la revista en la app, galería, tabla de logros, examen y cámara (diez puntos).</dd>
   <dt>Motivación</dt><dd>Sensación de avance y meta visible (Desarrollo y logro, Octalysis 2).</dd>
-  <dt>Implementación</dt><dd><code>Barra.Fijar(avance)</code> estira el relleno; cada pantalla la actualiza en <code>AlEntrar()</code> con <code>Progreso.Descubiertos</code>.</dd>
+  <dt>Implementación</dt><dd><code>Interfaz.Llenar(relleno, avance)</code> estira el relleno; <code>Interfaz</code> actualiza todas las barras de páginas con <code>Datos.Descubiertos</code> cada vez que cambia el progreso.</dd>
   <dt>Persistencia</dt><dd>Claves <code>descubierto_&lt;modelo&gt;</code> en PlayerPrefs.</dd>
 </dl></div>
 
@@ -607,14 +607,14 @@ svg text { font-family: "Barlow", sans-serif; }
   <dt>Descripción</dt><dd>+20 por página nueva, +10 por interacción nueva en cada modelo, +50 al aprobar el examen (una vez).</dd>
   <dt>Motivación</dt><dd>Refuerzo positivo inmediato; empuja a probar interacciones nuevas en lugar de repetir.</dd>
   <dt>Feedback</dt><dd>Aviso «+20 pts · Auto deportivo descubierto», «+10 pts · Nueva interacción» con sonido de logro; la pastilla de puntos cambia en todas las pantallas.</dd>
-  <dt>Implementación</dt><dd><code>Progreso.Descubrir</code>, <code>Progreso.Interactuar</code> y <code>Progreso.AprobarExamen</code>; el evento <code>Progreso.AlCambiar</code> refresca los contadores.</dd>
+  <dt>Implementación</dt><dd><code>Datos.Descubrir</code>, <code>Datos.Interactuar</code> y <code>Datos.AprobarExamen</code>; el evento <code>Datos.AlCambiar</code> refresca los contadores.</dd>
   <dt>Persistencia</dt><dd>Clave <code>puntos</code> y una clave por interacción: <code>interaccion_&lt;modelo&gt;_&lt;acción&gt;</code>.</dd>
 </dl></div>
 
 <div class="ficha"><header><img src="img/ic_check.png" style="background:#1FA971;border-radius:50%;padding:4pt"><div><small>Sistema</small><h4>Retroalimentación</h4></div></header><dl>
   <dt>Descripción</dt><dd>Avisos flotantes en cola, siete efectos de sonido (clic, deslizar, página encontrada, logro, error, claxon, motor), vibración en los easter eggs, colores verde y rojo en el examen.</dd>
   <dt>Motivación</dt><dd>Que cada acción tenga respuesta en menos de un segundo (flujo).</dd>
-  <dt>Implementación</dt><dd><code>AvisoPuntos.Mostrar</code> (cola con fundido), <code>Sonidos.Instancia</code>, <code>Sonidos.Vibrar()</code>.</dd>
+  <dt>Implementación</dt><dd><code>Interfaz.Avisar</code> (cola con fundido), <code>Sonidos.Logro()</code>, <code>Sonidos.Vibrar()</code>.</dd>
   <dt>Persistencia</dt><dd>No aplica; el volumen de los efectos sí se guarda (<code>volumen_efectos</code>).</dd>
 </dl></div>
 
@@ -622,7 +622,7 @@ svg text { font-family: "Barlow", sans-serif; }
   <dt>Descripción</dt><dd>15 preguntas de opción múltiple, al menos una por sección, con tres opciones A/B/C. Se responde con botones.</dd>
   <dt>Condición</dt><dd>Aprobar con 12; 15 de 15 abre el secreto de la pintura de oro.</dd>
   <dt>Feedback</dt><dd>En cada pregunta: verde o rojo, «¡Correcto!» o «Casi.» con la explicación. Al final: porcentaje, correctas, incorrectas y uno de cinco mensajes.</dd>
-  <dt>Implementación</dt><dd><code>PantallaExamen.Responder</code>, <code>PantallaResultado.AlEntrar</code>, <code>Revista.Calificar</code>.</dd>
+  <dt>Implementación</dt><dd><code>Examen.Responder</code>, <code>Examen.MostrarResultado</code>, <code>Revista.Calificar</code>.</dd>
   <dt>Persistencia</dt><dd><code>examen_correctas</code>, <code>examen_incorrectas</code>, <code>examen_porcentaje</code>, <code>examen_mejor</code>, <code>examen_intentos</code>.</dd>
 </dl></div>
 
@@ -635,14 +635,14 @@ svg text { font-family: "Barlow", sans-serif; }
   <caption>Catálogo de logros (campos obligatorios)</caption>
   <thead><tr><th style="width:12%">Logro</th><th style="width:15%">Condición exacta</th><th style="width:13%">Tipo de jugador</th><th style="width:14%">Motivación</th><th style="width:15%">Feedback</th><th style="width:18%">Implementación</th><th>Persistencia</th></tr></thead>
   <tbody>
-    <tr><td><b>Primera vuelta</b><br>Primera página escaneada</td><td>Reconocer cualquier página por primera vez</td><td>Bartle: triunfador · HEXAD: jugador</td><td>Victoria temprana que enseña el sistema</td><td>Aviso «Logro desbloqueado · Primera vuelta» + sonido</td><td><code>PantallaCamara.Mostrar</code> → <code>Progreso.Descubrir</code></td><td><code>logro_primera</code></td></tr>
-    <tr><td><b>Coleccionista</b><br>Revista completa</td><td>Escanear las 10 páginas con sello</td><td>Bartle: explorador y triunfador</td><td>Recorrer toda la revista</td><td>Aviso + insignia a color; «Te faltan n páginas» mientras tanto</td><td><code>Progreso.Coleccionista</code> (10 claves <code>descubierto_</code>)</td><td><code>logro_coleccionista</code></td></tr>
+    <tr><td><b>Primera vuelta</b><br>Primera página escaneada</td><td>Reconocer cualquier página por primera vez</td><td>Bartle: triunfador · HEXAD: jugador</td><td>Victoria temprana que enseña el sistema</td><td>Aviso «Logro desbloqueado · Primera vuelta» + sonido</td><td><code>CamaraAR.Mostrar</code> → <code>Datos.Descubrir</code></td><td><code>logro_primera</code></td></tr>
+    <tr><td><b>Coleccionista</b><br>Revista completa</td><td>Escanear las 10 páginas con sello</td><td>Bartle: explorador y triunfador</td><td>Recorrer toda la revista</td><td>Aviso + insignia a color; «Te faltan n páginas» mientras tanto</td><td><code>Datos.Descubiertos</code> (10 claves <code>descubierto_</code>)</td><td><code>logro_coleccionista</code></td></tr>
     <tr><td><b>Curioso</b><br>Lector de fichas</td><td>Abrir la ficha (i) de los 10 modelos</td><td>Kim: explorar · HEXAD: espíritu libre</td><td>Leer los datos que luego pregunta el examen</td><td>Aviso; «Llevas n de 10 fichas»</td><td><code>Logros.LeerFicha</code> en <code>Ficha.Abrir</code></td><td><code>logro_curioso</code>, <code>ficha_&lt;id&gt;</code></td></tr>
-    <tr><td><b>Mecánico</b><br>Motor desarmado</td><td>Tocar «Desarmar» en el motor V8</td><td>Bartle: explorador</td><td>Ver la vista explosionada del motor</td><td>Aviso + animación de las piezas separándose</td><td><code>PantallaCamara.AccionDelModelo</code></td><td><code>logro_mecanico</code></td></tr>
-    <tr><td><b>Piloto</b><br>Examen aprobado</td><td>12 o más aciertos de 15</td><td>Bartle: triunfador · HEXAD: triunfador</td><td>Demostrar lo aprendido</td><td>«Aprobado · insignia Piloto», +50 pts</td><td><code>Progreso.AprobarExamen</code> en <code>PantallaResultado</code></td><td><code>logro_piloto</code></td></tr>
-    <tr><td><b>Claxon secreto</b> (secreto)</td><td>5 toques seguidos a «Tocar claxon» del clásico, con menos de 2 s entre toques</td><td>Bartle: explorador · HEXAD: disruptor</td><td>Premiar la curiosidad</td><td>El auto despega y da dos vueltas; vibración; «¡Easter egg! Encontraste el claxon secreto»</td><td><code>PantallaCamara.ClaxonSecreto</code></td><td><code>logro_claxon</code></td></tr>
-    <tr><td><b>Copa escondida</b> (secreto)</td><td>Escanear la contraportada (pág. 18), que no lleva sello AR</td><td>Bartle: explorador</td><td>Mirar la revista con atención</td><td>Aparece la Copa AutoMundo; vibración; aviso de easter egg</td><td><code>PantallaCamara.Mostrar</code> con <code>Revista.ModeloSecreto</code></td><td><code>logro_copa</code></td></tr>
-    <tr><td><b>Pintura de oro</b> (secreto)</td><td>15 de 15 en el examen</td><td>HEXAD: triunfador · Kim: expresar</td><td>Reto máximo de dominio</td><td>Vibración, aviso, y se abre el sexto color dorado en todos los modelos</td><td><code>PantallaResultado.AlEntrar</code>, <code>ControlesModelo.ElegirColor</code></td><td><code>logro_oro</code></td></tr>
+    <tr><td><b>Mecánico</b><br>Motor desarmado</td><td>Tocar «Desarmar» en el motor V8</td><td>Bartle: explorador</td><td>Ver la vista explosionada del motor</td><td>Aviso + animación de las piezas separándose</td><td><code>CamaraAR.AccionDelModelo</code></td><td><code>logro_mecanico</code></td></tr>
+    <tr><td><b>Piloto</b><br>Examen aprobado</td><td>12 o más aciertos de 15</td><td>Bartle: triunfador · HEXAD: triunfador</td><td>Demostrar lo aprendido</td><td>«Aprobado · insignia Piloto», +50 pts</td><td><code>Datos.AprobarExamen</code> en <code>Examen.MostrarResultado</code></td><td><code>logro_piloto</code></td></tr>
+    <tr><td><b>Claxon secreto</b> (secreto)</td><td>5 toques seguidos a «Tocar claxon» del clásico, con menos de 2 s entre toques</td><td>Bartle: explorador · HEXAD: disruptor</td><td>Premiar la curiosidad</td><td>El auto despega y da dos vueltas; vibración; «¡Easter egg! Encontraste el claxon secreto»</td><td><code>CamaraAR.ClaxonSecreto</code></td><td><code>logro_claxon</code></td></tr>
+    <tr><td><b>Copa escondida</b> (secreto)</td><td>Escanear la contraportada (pág. 18), que no lleva sello AR</td><td>Bartle: explorador</td><td>Mirar la revista con atención</td><td>Aparece la Copa AutoMundo; vibración; aviso de easter egg</td><td><code>CamaraAR.Mostrar</code> con <code>Revista.ModeloSecreto</code></td><td><code>logro_copa</code></td></tr>
+    <tr><td><b>Pintura de oro</b> (secreto)</td><td>15 de 15 en el examen</td><td>HEXAD: triunfador · Kim: expresar</td><td>Reto máximo de dominio</td><td>Vibración, aviso, y se abre el sexto color dorado en todos los modelos</td><td><code>Examen.MostrarResultado</code>, <code>ControlesModelo.ElegirColor</code></td><td><code>logro_oro</code></td></tr>
   </tbody>
 </table>
 <figure class="fig">
@@ -656,8 +656,8 @@ svg text { font-family: "Barlow", sans-serif; }
   <thead><tr><th style="width:24%">Situación</th><th style="width:40%">Mensaje</th><th>Cómo se decide</th></tr></thead>
   <tbody>
     <tr><td>Primer registro</td><td>«¡Hola, Fidel! Te damos la bienvenida.»</td><td>Al guardar un nombre válido en la bienvenida.</td></tr>
-    <tr><td>Página nueva</td><td>«+20 pts · Auto deportivo descubierto»</td><td><code>Progreso.Descubrir</code> devuelve verdadero solo la primera vez.</td></tr>
-    <tr><td>Interacción nueva</td><td>«+10 pts · Nueva interacción»</td><td><code>Progreso.Interactuar</code> por modelo y tipo de botón.</td></tr>
+    <tr><td>Página nueva</td><td>«+20 pts · Auto deportivo descubierto»</td><td><code>Datos.Descubrir</code> devuelve verdadero solo la primera vez.</td></tr>
+    <tr><td>Interacción nueva</td><td>«+10 pts · Nueva interacción»</td><td><code>Datos.Interactuar</code> por modelo y tipo de botón.</td></tr>
     <tr><td>Logro</td><td>«Logro desbloqueado · Coleccionista»</td><td><code>Logros.Desbloquear</code> solo la primera vez.</td></tr>
     <tr><td>Easter egg</td><td>«¡Easter egg! Encontraste el claxon secreto» / «…la página secreta» / «…la pintura de oro»</td><td>Condición propia de cada secreto, con vibración.</td></tr>
     <tr><td>Color bloqueado</td><td>«Color secreto · Una vuelta sin errores brilla en dorado.»</td><td>Al tocar el dorado sin el logro de oro; suena el error.</td></tr>
@@ -692,7 +692,7 @@ svg text { font-family: "Barlow", sans-serif; }
   <dt>Recompensa</dt><dd>El auto despega, da dos vueltas en el aire y aterriza; logro Claxon secreto; vibración.</dd>
   <dt>Funcionamiento</dt><dd>Contador de toques que se reinicia si pasan más de 2 s o si cambia el modelo.</dd>
 </dl></div>
-<!--CODIGO PantallaCamara.cs|private bool ClaxonSecreto()-->
+<!--CODIGO CamaraAR.cs|private bool ClaxonSecreto()-->
 <div class="ficha"><header><img src="img/ins_copa.png"><div><small>Easter egg 2</small><h4>Copa escondida</h4></div></header><dl>
   <dt>Propósito</dt><dd>Hacer que el lector mire la revista con atención, no solo las páginas marcadas.</dd>
   <dt>Pista</dt><dd>Contraportada: «AHORA MIRA MÁS DE CERCA» y «Pssst… esta página también tiene algo.»</dd>
@@ -700,7 +700,7 @@ svg text { font-family: "Barlow", sans-serif; }
   <dt>Recompensa</dt><dd>Aparece la Copa AutoMundo (modelada por el equipo); «Levantar la copa» la eleva y la gira; logro Copa escondida.</dd>
   <dt>Funcionamiento</dt><dd>El target secreto usa el índice 10 (<code>Revista.ModeloSecreto</code>), fuera de las 10 páginas: no suma a la barra ni a la galería.</dd>
 </dl></div>
-<!--CODIGO PantallaCamara.cs|private void Mostrar(int modelo, ControladorModelo controlador)-->
+<!--CODIGO CamaraAR.cs|private void Mostrar(int modelo, ControladorModelo controlador)-->
 <div class="ficha"><header><img src="img/ins_oro.png"><div><small>Easter egg 3</small><h4>Pintura de oro</h4></div></header><dl>
   <dt>Propósito</dt><dd>Dar un reto final a quien ya aprobó.</dd>
   <dt>Pista</dt><dd>Página 14 (fila 15/15 de la tabla de evaluación) y el aviso al tocar el color con candado.</dd>
@@ -717,46 +717,44 @@ svg text { font-family: "Barlow", sans-serif; }
 <svg viewBox="0 0 700 250" width="100%">
   <g font-size="11" text-anchor="middle">
     <rect x="10" y="10" width="680" height="62" rx="10" fill="#0B2A5E"/>
-    <text x="350" y="32" fill="#F5C211" font-weight="600">Global (Resources/Global.prefab) · se crea solo al abrir la app y vive en las tres escenas</text>
-    <text x="350" y="52" fill="#fff">Música · Sonidos · AvisoPuntos · PanelAjustes (engrane) · Diálogo · fundido entre escenas</text>
-    <rect x="10" y="88" width="215" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="117" y="110" font-weight="600" fill="#0B2A5E">Escena Menu</text><text x="117" y="127">Inicio · Bienvenida · Menú</text><text x="117" y="142">Logros · Créditos</text>
-    <rect x="242" y="88" width="215" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="349" y="110" font-weight="600" fill="#0B2A5E">Escena Revista</text><text x="349" y="127">Portada · Cámara AR (11 targets)</text><text x="349" y="142">Galería · Visor 3D · Cómo usar</text>
-    <rect x="474" y="88" width="216" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="582" y="110" font-weight="600" fill="#0B2A5E">Escena Examen</text><text x="582" y="127">15 preguntas</text><text x="582" y="142">Resultado</text>
-    <rect x="10" y="170" width="160" height="40" rx="8" fill="#1F4E9C"/><text x="90" y="194" fill="#fff">Usuario (nombre, audio)</text>
-    <rect x="183" y="170" width="160" height="40" rx="8" fill="#1F4E9C"/><text x="263" y="194" fill="#fff">Progreso (puntos, examen)</text>
-    <rect x="356" y="170" width="160" height="40" rx="8" fill="#1F4E9C"/><text x="436" y="194" fill="#fff">Logros (8 logros)</text>
-    <rect x="529" y="170" width="161" height="40" rx="8" fill="#1F4E9C"/><text x="609" y="194" fill="#fff">Revista (contenido)</text>
+    <text x="350" y="32" fill="#F5C211" font-weight="600">Escena AutoMundoAR · objeto AutoMundoAR con los scripts de la app</text>
+    <text x="350" y="52" fill="#fff">Navegador · Menu · CamaraAR · Galeria · Examen · Ventanas · Interfaz · Sonidos</text>
+    <rect x="10" y="88" width="215" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="117" y="110" font-weight="600" fill="#0B2A5E">Menú</text><text x="117" y="127">Inicio · Bienvenida · Menú</text><text x="117" y="142">Logros · Créditos</text>
+    <rect x="242" y="88" width="215" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="349" y="110" font-weight="600" fill="#0B2A5E">Revista</text><text x="349" y="127">Portada · Cámara AR (11 targets)</text><text x="349" y="142">Galería · Visor 3D · Cómo usar</text>
+    <rect x="474" y="88" width="216" height="66" rx="10" fill="#E8EEF8" stroke="#0B2A5E"/><text x="582" y="110" font-weight="600" fill="#0B2A5E">Examen</text><text x="582" y="127">15 preguntas</text><text x="582" y="142">Resultado</text>
+    <rect x="10" y="170" width="333" height="40" rx="8" fill="#1F4E9C"/><text x="176" y="194" fill="#fff">Datos (nombre, audio, puntos, examen, logros)</text>
+    <rect x="357" y="170" width="333" height="40" rx="8" fill="#1F4E9C"/><text x="523" y="194" fill="#fff">Revista (modelos, preguntas, lista de logros)</text>
     <rect x="183" y="222" width="333" height="24" rx="6" fill="#F5C211"/><text x="350" y="239" fill="#0B2A5E" font-weight="600">PlayerPrefs del teléfono</text>
-    <path d="M90 210 V222 H183 M263 210 V222 M436 210 V222 M436 222 H516" stroke="#0B2A5E" stroke-width="1.5" fill="none"/>
+    <path d="M176 210 V222 H183" stroke="#0B2A5E" stroke-width="1.5" fill="none"/>
   </g>
 </svg>
-  <figcaption>Arquitectura: tres escenas, un objeto global persistente y cuatro clases estáticas que guardan en PlayerPrefs.</figcaption>
+  <figcaption>Arquitectura: una sola escena con 12 pantallas, un objeto con los scripts de la app y dos clases estáticas (Datos guarda en PlayerPrefs; Revista trae el contenido).</figcaption>
 </figure>
 
 <h2 id="c6-1">6.1 Progreso de actividades y actualización de la UI</h2>
 <div class="dos evitar">
-  <div><p><b>Descripción funcional.</b> Cada vez que la cámara reconoce una página se llama a <code>Progreso.Descubrir(modelo)</code>. Si la página es nueva, se guarda, se suman 20 puntos y se avisa a la interfaz. Las pantallas leen <code>Progreso.Descubiertos</code> al entrar y fijan su barra.</p>
-  <p><b>Implementación técnica.</b> Clase estática <code>Progreso</code> (sin componente); evento <code>AlCambiar</code> al que se suscriben los contadores de puntos; componente <code>Barra</code> con un <code>RectTransform relleno</code> cuyo <code>anchorMax.x</code> es el avance; constantes <code>Revista.TotalTargets = 10</code> y <code>PuntosTarget = 20</code>.</p></div>
+  <div><p><b>Descripción funcional.</b> Cada vez que la cámara reconoce una página se llama a <code>Datos.Descubrir(modelo)</code>. Si la página es nueva, se guarda, se suman 20 puntos y se avisa a la interfaz. <code>Interfaz</code> actualiza al momento el contador y la barra de las cuatro pantallas que los muestran.</p>
+  <p><b>Implementación técnica.</b> Clase estática <code>Datos</code> (sin componente); evento <code>AlCambiar</code> al que se suscriben <code>Interfaz</code> y <code>Sonidos</code>; cada barra es un <code>RectTransform</code> de relleno cuyo <code>anchorMax.x</code> es el avance; constantes <code>Revista.TotalTargets = 10</code> y <code>PuntosTarget = 20</code>.</p></div>
   <div class="telefonos"><div><img src="cap/10_portada_revista.jpg"><span>0 de 10</span></div><div><img src="cap/30_portada_10_de_10.jpg"><span>10 de 10</span></div></div>
 </div>
-<!--CODIGO Progreso.cs|public static bool Descubrir(int modelo)-->
-<!--CODIGO Barra.cs|public void Fijar(float avance)-->
-<p><b>Explicación del código.</b> <code>Descubrir</code> devuelve <code>true</code> solo la primera vez: si el modelo ya estaba desbloqueado (o es la contraportada, índice 10), sale sin cambiar nada. Así la cámara puede llamarlo cada vez que ve una página sin duplicar puntos. <code>Fijar</code> oculta el relleno cuando el avance es cero y lo estira proporcionalmente; el usuario recibe la retroalimentación con el aviso «+20 pts» y la barra más larga.</p>
+<!--CODIGO Datos.cs|public static bool Descubrir(int modelo)-->
+<!--CODIGO Interfaz.cs|public static void Llenar(RectTransform relleno, float avance)-->
+<p><b>Explicación del código.</b> <code>Descubrir</code> devuelve <code>true</code> solo la primera vez: si el modelo ya estaba desbloqueado (o es la contraportada, índice 10), sale sin cambiar nada. Así la cámara puede llamarlo cada vez que ve una página sin duplicar puntos. <code>Llenar</code> oculta el relleno cuando el avance es cero y lo estira proporcionalmente; el usuario recibe la retroalimentación con el aviso «+20 pts» y la barra más larga.</p>
 
 <h2 id="c6-2">6.2 Condiciones y desbloqueo de logros</h2>
-<p><b>Descripción funcional.</b> Los logros se comprueban en el lugar donde ocurre la acción (la cámara, la ficha, el resultado del examen) y se desbloquean con un único método. <b>Implementación técnica.</b> Clase estática <code>Logros</code> con el catálogo <code>Logro[] Todos</code> (id, nombre, condición, insignia, secreto y pista); pantalla <code>PantallaLogros</code> que muestra cada fila con su sprite a color o gris.</p>
-<!--CODIGO Logros.cs|public static bool Desbloquear(string id)-->
+<p><b>Descripción funcional.</b> Los logros se comprueban en el lugar donde ocurre la acción (la cámara, la ficha, el resultado del examen) y se desbloquean con un único método. <b>Implementación técnica.</b> El catálogo <code>Logro[] Logros</code> (id, nombre, condición, secreto y pista) está en <code>Revista</code>; <code>Datos</code> guarda cuáles ya se ganaron; <code>Menu.EntrarLogros</code> muestra cada fila con su sprite a color o gris.</p>
+<!--CODIGO Datos.cs|public static bool Desbloquear(string logro)-->
 <p><b>Explicación del código.</b> Primero comprueba si el logro ya existe para no repetir la recompensa; después guarda <code>logro_&lt;id&gt;</code> con valor 1, fuerza el guardado y muestra el aviso. Devuelve <code>true</code> solo la primera vez, lo que permite encadenar recompensas únicas (por ejemplo, los +50 pts de Piloto).</p>
-<!--CODIGO Logros.cs|public static void LeerFicha(int modelo)-->
+<!--CODIGO Datos.cs|public static void LeerFicha(int modelo)-->
 <p>El logro Curioso cuenta las fichas leídas con claves <code>ficha_&lt;id&gt;</code> y se desbloquea al llegar a diez. La pantalla de logros calcula para cada logro pendiente cuánto falta:</p>
-<!--CODIGO PantallaLogros.cs|private void Mostrar(int indice, Logros.Logro logro)-->
+<!--CODIGO Menu.cs|public void EntrarLogros()-->
 
 <h2 id="c6-3">6.3 Recompensas y mensajes de retroalimentación</h2>
-<p><b>Descripción funcional.</b> Cada botón de interacción registra su uso; la primera vez por modelo da +10 pts y un aviso. Los avisos se encolan para que no se encimen cuando varias recompensas llegan juntas (por ejemplo, página nueva + Primera vuelta). <b>Implementación técnica.</b> <code>ControlesModelo</code> (botones R Z C S compartidos por la cámara y el visor), <code>Progreso.Interactuar</code> y el componente <code>AvisoPuntos</code> con una <code>Queue&lt;string&gt;</code> y una corrutina de fundido.</p>
+<p><b>Descripción funcional.</b> Cada botón de interacción registra su uso; la primera vez por modelo da +10 pts y un aviso. Los avisos se encolan para que no se encimen cuando varias recompensas llegan juntas (por ejemplo, página nueva + Primera vuelta). <b>Implementación técnica.</b> <code>ControlesModelo</code> (botones R Z C S compartidos por la cámara y el visor), <code>Datos.Interactuar</code> y <code>Interfaz</code>, que guarda los avisos en una <code>Queue&lt;string&gt;</code> y los muestra con una corrutina de fundido.</p>
 <!--CODIGO ControlesModelo.cs|public void Registrar(string accion)-->
-<!--CODIGO Progreso.cs|public static bool Interactuar(int modelo, string accion)-->
-<!--CODIGO AvisoPuntos.cs|private IEnumerator Reproducir()-->
-<p><b>Explicación del código.</b> La clave combina el modelo y la acción (<code>interaccion_v8_accion</code>), de modo que tocar «Rotar» en diez modelos distintos son diez recompensas, pero tocarlo diez veces en el mismo es una. <code>Reproducir</code> saca los mensajes uno por uno: aparece con fundido, se queda 1.6 s y desaparece; suena el efecto de logro con cada aviso.</p>
+<!--CODIGO Datos.cs|public static bool Interactuar(int modelo, string accion)-->
+<!--CODIGO Interfaz.cs|private IEnumerator MostrarAvisos()-->
+<p><b>Explicación del código.</b> La clave combina el modelo y la acción (<code>interaccion_v8_accion</code>), de modo que tocar «Rotar» en diez modelos distintos son diez recompensas, pero tocarlo diez veces en el mismo es una. <code>MostrarAvisos</code> saca los mensajes uno por uno: aparece con fundido, se queda 1.6 s y desaparece; suena el efecto de logro con cada aviso.</p>
 
 <h2 id="c6-4">6.4 Easter eggs y su activación</h2>
 <p>Los fragmentos de activación del claxon, la contraportada y la pintura de oro están en el apartado 5.3. Falta la parte que entrega la recompensa del claxon (la animación del despegue) y la del oro en el resultado:</p>
@@ -766,27 +764,27 @@ svg text { font-family: "Barlow", sans-serif; }
 <h2 id="c6-5">6.5 Examen: comprobación de respuestas y cálculo de resultados</h2>
 <div class="dos evitar">
   <div><p><b>Descripción funcional.</b> Al tocar una opción se compara con la respuesta correcta de <code>Revista.Preguntas</code>, se suman los aciertos, se colorean las opciones, se bloquean los botones y aparece la explicación con el botón Siguiente. Al terminar, la pantalla de resultado guarda el intento y decide el mensaje, el logro Piloto y el secreto de oro.</p>
-  <p><b>Implementación técnica.</b> <code>PantallaExamen</code> con arreglos de botones, fondos, textos y marcas; <code>PantallaResultado</code>; <code>Revista.Calificar</code> con los cinco niveles; <code>Progreso.GuardarExamen</code>.</p></div>
+  <p><b>Implementación técnica.</b> <code>Examen</code> (preguntas y resultado en un solo script) con arreglos de botones, fondos, textos y marcas; <code>Revista.Calificar</code> con los cinco niveles; <code>Datos.GuardarExamen</code>.</p></div>
   <div class="telefonos"><div><img src="cap/37_examen_incorrecta.jpg"><span>Error con explicación</span></div><div><img src="cap/38_resultado_11_de_15.jpg"><span>Resultado</span></div></div>
 </div>
-<!--CODIGO PantallaExamen.cs|public void Responder(int opcion)-->
-<!--CODIGO Progreso.cs|public static void GuardarExamen(int correctas)-->
-<!--CODIGO PantallaResultado.cs|public override void AlEntrar()-->
-<p><b>Explicación del código.</b> El porcentaje se redondea a entero (<code>Mathf.RoundToInt(100f * correctas / 15)</code>, así 11/15 = 73 %). <code>GuardarExamen</code> guarda el último intento, conserva el mejor porcentaje con <code>Mathf.Max</code> y suma un intento. El resultado se guarda una sola vez aunque se regrese a la pantalla (bandera <code>guardado</code>). Si es 15/15 y aún no se tiene el oro, vibra, avisa y desbloquea el logro.</p>
+<!--CODIGO Examen.cs|public void Responder(int opcion)-->
+<!--CODIGO Datos.cs|public static void GuardarExamen(int correctas)-->
+<!--CODIGO Examen.cs|private void MostrarResultado()-->
+<p><b>Explicación del código.</b> El porcentaje se redondea a entero (<code>Mathf.RoundToInt(100f * correctas / 15)</code>, así 11/15 = 73 %). <code>GuardarExamen</code> guarda el último intento, conserva el mejor porcentaje con <code>Mathf.Max</code> y suma un intento. El resultado se calcula y se guarda una sola vez, al responder la última pregunta, antes de pasar a la pantalla de resultado. Si es 15/15 y aún no se tiene el oro, vibra, avisa y desbloquea el logro.</p>
 
 <h2 id="c6-6">6.6 Persistencia con PlayerPrefs</h2>
-<p><b>Descripción funcional.</b> Todo se guarda en el teléfono: nombre, volúmenes y música, páginas, interacciones, fichas, puntos, examen y logros. «Iniciar nueva experiencia» lo borra todo después de pedir confirmación. <b>Implementación técnica.</b> Clases estáticas <code>Usuario</code>, <code>Progreso</code> y <code>Logros</code>; la lista completa de claves está en el Anexo A.</p>
-<!--CODIGO Usuario.cs|public static void BorrarTodo()-->
-<!--CODIGO PantallaMenu.cs|public void NuevaExperiencia()-->
-<p><b>Explicación del código.</b> <code>PlayerPrefs.DeleteAll()</code> borra todas las claves de la app; después se disparan los eventos para que el saludo, el audio y los contadores se actualicen al momento. Antes de borrar se pregunta «¿Empezar de cero?»; si todavía no hay partida (sin nombre), se empieza directamente. Los deslizadores de volumen escriben en memoria mientras se arrastran y se guardan en disco al cerrar la Configuración, para no escribir decenas de veces por segundo.</p>
+<p><b>Descripción funcional.</b> Todo se guarda en el teléfono: nombre, volúmenes y música, páginas, interacciones, fichas, puntos, examen y logros. «Iniciar nueva experiencia» lo borra todo después de pedir confirmación. <b>Implementación técnica.</b> Clase estática <code>Datos</code>; la lista completa de claves está en el Anexo A.</p>
+<!--CODIGO Datos.cs|public static void BorrarTodo()-->
+<!--CODIGO Menu.cs|public void NuevaExperiencia()-->
+<p><b>Explicación del código.</b> <code>PlayerPrefs.DeleteAll()</code> borra todas las claves de la app; después se dispara el evento <code>AlCambiar</code> para que el saludo, el audio y los contadores se actualicen al momento. Antes de borrar se pregunta «¿Empezar de cero?»; si todavía no hay partida (sin nombre), se empieza directamente. Los deslizadores de volumen escriben en memoria mientras se arrastran y se guardan en disco al cerrar la Configuración, para no escribir decenas de veces por segundo.</p>
 
 <h2 id="c6-7">6.7 Otras mecánicas: navegación y configuración global</h2>
-<p>Además de los sistemas que pide el lineamiento, la experiencia depende de dos mecánicas de apoyo: el cambio entre escenas, que puede abrir una pantalla concreta (por ejemplo, Logros desde la revista), y la configuración disponible en todas las pantallas con el engrane.</p>
+<p>Además de los sistemas que pide el lineamiento, la experiencia depende de dos mecánicas de apoyo: el cambio entre pantallas, con un historial para que el botón de regresar vuelva a donde estaba el usuario (por ejemplo, de Logros a la revista), y la configuración disponible en todas las pantallas con el engrane.</p>
 <figure class="fig">
   <div class="telefonos compacta"><div><img src="cap/07_configuracion.jpg"><span>Configuración</span></div><div><img src="cap/08_configuracion_musica_apagada.jpg"><span>Música apagada</span></div><div><img src="cap/09_dialogo_nueva_experiencia.jpg"><span>Confirmar borrado</span></div><div><img src="cap/48_dialogo_salir.jpg"><span>Salir</span></div></div>
   <figcaption>Configuración global (volumen de música, de efectos, música sí/no y nombre) y diálogos de confirmación.</figcaption>
 </figure>
-<!--CODIGO Escenas.cs|public static void Cargar(string escena, string pantalla = null)-->
+<!--CODIGO Navegador.cs|public void Regresar()-->
 
 <h2 id="c6-8">6.8 Acciones propias de cada modelo</h2>
 <p><b>Descripción funcional.</b> El botón grande de la cámara ejecuta una acción distinta en cada modelo: el deportivo abre sus puertas, el F1 arranca, el eléctrico levanta la carrocería para mostrar la batería, el V8 se desarma, y así hasta el turbo. La primera vez por modelo cuenta como interacción nueva (+10 pts). <b>Implementación técnica.</b> Cada acción es un clip de animación (<code>.anim</code>) con su Animator Controller en <code>Assets/AutoMundo/Animaciones</code>, como en las prácticas de AR: un estado <code>Quieto</code> y un estado <code>Accion</code> que regresa solo a Quieto al terminar. Girar, saltar y el despegue del claxon también son clips, en el Animator del modelo (capas Giro y Salto). Los modelos se preparan en Blender con el papel de cada parte en su nombre (<code>Gira_</code>, <code>Puerta_</code>, <code>Sube_</code>, <code>Bateria_</code>) y en Unity cada parte quedó en su propio nodo con el pivote en su lugar (por ejemplo, la bisagra de cada puerta), para que el clip la mueva desde ahí.</p>
@@ -834,6 +832,7 @@ svg text { font-family: "Barlow", sans-serif; }
     <tr><td>6 dic</td><td>Pruebas</td><td>No había una prueba repetible del recorrido completo.</td><td>Recorrido automático con comprobaciones (7.1).</td><td>Todas las comprobaciones se registran en el documento.</td></tr>
     <tr><td>8 dic</td><td>Acciones</td><td>«Abrir puertas» y «Ver batería» solo hacían saltar al modelo: las puertas separadas y la batería modelada en Blender aún no estaban en la app.</td><td>Se exportaron de Blender con su papel en el nombre (<code>Puerta_</code>, <code>Sube_</code>, <code>Bateria_</code>) y se les hizo su animación de abrir puertas y de ver batería.</td><td>Los diez modelos tienen una acción propia; comprobado en el recorrido automático.</td></tr>
     <tr><td>9 dic</td><td>Animaciones</td><td>Las acciones se movían por código y, con la revista abierta en la computadora, el modelo salía de la pantalla.</td><td>Cada acción pasó a un clip de animación con su Animator (Quieto → Accion) y el modelo aparece parado sobre el teclado.</td><td>Las animaciones se pueden abrir y editar en la ventana Animation de Unity; scripts más cortos.</td></tr>
+    <tr><td>9 dic</td><td>Escenas y scripts</td><td>La app estaba repartida en tres escenas, con un objeto global y 37 scripts.</td><td>Todas las pantallas quedaron en una sola escena y los scripts se juntaron en 12.</td><td>El proyecto se revisa más fácil: una escena y menos scripts, igual de simples.</td></tr>
     <tr><td>9 dic</td><td>Examen</td><td>Cinco preguntas decían «escanea la página» o «toca la pieza», aunque en el examen solo se elige una opción.</td><td>Las 15 quedaron como preguntas de opción múltiple, cada una con el dibujo de su sección.</td><td>Examen más claro; se sigue desbloqueando la pintura de oro con 15 de 15.</td></tr>
   </tbody>
 </table>
@@ -852,7 +851,7 @@ svg text { font-family: "Barlow", sans-serif; }
 <h3>¿Qué elementos funcionaron de acuerdo con los objetivos?</h3>
 <p>La barra de progreso en varias pantallas, la recompensa única por interacción (empuja a probar todos los botones), la explicación en cada pregunta del examen y los easter eggs ligados a la revista. Todos se comprobaron en la prueba automatizada.</p>
 <h3>¿Qué decisiones visuales o técnicas se modificaron?</h3>
-<p>Se quitaron los gestos para cumplir la rúbrica y se rehízo el menú con las seis opciones; se pasó de una escena a tres con un objeto global; el examen creció de 8 a 15 preguntas y los logros de 3 a 8; la portada dejó de ser marcador; la plataforma final fue iPhone en lugar de Android.</p>
+<p>Se quitaron los gestos para cumplir la rúbrica y se rehízo el menú con las seis opciones; todas las pantallas quedaron en una sola escena con 12 scripts; el examen creció de 8 a 15 preguntas y los logros de 3 a 8; la portada dejó de ser marcador; la plataforma final fue iPhone en lugar de Android.</p>
 <h3>¿Qué limitaciones presenta el sistema de gamificación?</h3>
 <p>No tiene dimensión social ni competencia entre usuarios; los puntos no se pueden gastar, así que pierden valor una vez completada la revista; el examen siempre presenta las mismas preguntas en el mismo orden, lo que facilita memorizarlo; y el progreso vive solo en el teléfono, sin respaldo en la nube.</p>
 <h3>¿Qué aprendimos más allá de implementar recompensas?</h3>
