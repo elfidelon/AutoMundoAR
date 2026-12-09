@@ -142,7 +142,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8894074313770400896}
-  - component: {fileID: 2099295662954617608}
+  - component: {fileID: 8182451477894367846}
   m_Layer: 0
   m_Name: electrico
   m_TagString: Untagged
@@ -169,18 +169,28 @@ Transform:
   - {fileID: 4668220183904488783}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2099295662954617608
-MonoBehaviour:
+--- !u!95 &8182451477894367846
+Animator:
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3058878151121621816}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca30a72dea6f8445197c2099070e4f6e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AccionBateria
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b865d9af0089040b1aae71dc1787dc6d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &3552863150433199660
 GameObject:
   m_ObjectHideFlags: 0

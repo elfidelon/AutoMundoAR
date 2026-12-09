@@ -5,7 +5,7 @@
 # - Al empezar cada sección se detiene la imagen 1.8 s para leer el título.
 # - Sonidos de la app (Assets/AutoMundo/Audio) en el cuadro exacto de cada toque, con la música de fondo.
 # - Si existe Docs/Video/iphone_ar.mov (o .mp4), se inserta después del título de realidad aumentada:
-#   es la grabación de pantalla del iPhone escaneando la revista impresa.
+#   es la grabación de pantalla del iPhone escaneando la revista en la computadora.
 import subprocess, wave
 from pathlib import Path
 
@@ -28,7 +28,7 @@ TEL_X, TEL_Y = 250, (ALTO - TEL_ALTO) // 2
 titulo_f = lambda t: ImageFont.truetype(str(FUENTES / "BarlowCondensed-BoldItalic.ttf"), t)
 texto_f = lambda t, peso="Regular": ImageFont.truetype(str(FUENTES / f"Barlow-{peso}.ttf"), t)
 
-NOTA_AR = "Grabado en Unity con «Simular página». En el iPhone se escanea la revista impresa."
+NOTA_AR = "Grabado en Unity con «Simular página». En el iPhone se escanea la revista en la computadora."
 SUBTITULOS = {
     "Inicio de la aplicación": "Logo, bienvenida y nombre del lector: se guarda con PlayerPrefs y se usa en toda la app.",
     "Menú principal": "Iniciar nueva experiencia · Continuar · Logros · Configuración · Créditos · Salir.",
@@ -198,7 +198,7 @@ def main():
             seccion = fondos[titulo]
             escribir(con_telefono(seccion, pantalla), PAUSA)
             if clip and titulo.startswith("Realidad aumentada"):
-                fondo_clip = fondo_seccion(numero, "En el iPhone, con la revista impresa", "La cámara reconoce la página y coloca el modelo 3D encima.", None)
+                fondo_clip = fondo_seccion(numero, "En el iPhone, con la revista en la computadora", "La cámara reconoce la página y pone el modelo 3D sobre el teclado.", None)
                 for pantalla_clip in cuadros_de_clip(clip):
                     escribir(con_telefono(fondo_clip, pantalla_clip))
         origen_a_salida[i] = salida

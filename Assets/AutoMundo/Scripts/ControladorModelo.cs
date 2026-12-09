@@ -1,91 +1,70 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
-// El modelo 3D: giro, zoom, color de pintura y sonido del motor.
-// Se usa igual sobre el Image Target, en la simulación y en el Visor.
+// El modelo 3D de cada página: girar, saltar, acción, zoom, color y sonido del motor.
+// Girar, saltar, despegar y la acción de cada pieza son clips de animación
+// (Assets/AutoMundo/Animaciones). Aquí solo se disparan sus parámetros.
 public class ControladorModelo : MonoBehaviour
 {
     public const float ZoomMinimo = 0.6f;
     public const float ZoomMaximo = 1.8f;
 
-    private const float velocidadGiro = 45f;
-    private const float alturaSalto = 0.03f;
-    private const float duracionSalto = 0.45f;
-    private const float alturaVuelo = 0.22f;
-    private const float duracionVuelo = 2.4f;
-
-    [SerializeField] private Transform nodoGiro;
+    [SerializeField] private Animator animador;
     [SerializeField] private Transform nodoEscala;
     [SerializeField] private Transform nodoSalto;
+    [SerializeField] private GameObject autoOriginal;
     [SerializeField] private Renderer[] carroceria;
     [SerializeField] private Color colorOriginal = Color.white;
     [SerializeField] private AudioSource motor;
 
-    private MaterialPropertyBlock propiedades;
-    private float giroInicial;
-    private readonly Dictionary<int, GameObject> variantes = new Dictionary<int, GameObject>();
-    private GameObject contenidoOriginal;
-    private GameObject varianteActual;
-    private Renderer[] carroceriaOriginal;
-    private Color pinturaOriginal;
-    private int modeloElegido = -1;
+    private GameObject[] piezas;
+    private GameObject piezaActual;
 
-    public bool UsaModeloImportado => varianteActual != null;
+    public bool Rotando => animador.GetBool("Girando");
+    public float Zoom => nodoEscala.localScale.x;
+    public bool SonidoEncendido => motor.isPlaying;
 
-    // La misma cámara y el mismo visor conservan sus controles. Cada página elige
-    // su propio prefab normalizado a 16 cm; los modelos pendientes usan el original.
+    // Muestra el modelo de la página (Resources/Modelos/<id>). Cada uno se crea una sola vez.
     public void SeleccionarModelo(int indice)
     {
-        if (indice < 0 || indice >= Revista.Modelos.Length || modeloElegido == indice)
+        if (piezas == null)
         {
-            return;
+            piezas = new GameObject[Revista.Modelos.Length];
         }
-        if (contenidoOriginal == null)
+        if (piezaActual != null)
         {
-            Transform original = nodoSalto.Find("Auto");
-            if (original == null)
+            piezaActual.SetActive(false);
+        }
+        if (piezas[indice] == null)
+        {
+            GameObject prefab = Resources.Load<GameObject>("Modelos/" + Revista.Modelos[indice].id);
+            piezas[indice] = prefab != null ? Instantiate(prefab, nodoSalto, false) : autoOriginal;
+        }
+        piezaActual = piezas[indice];
+        piezaActual.SetActive(true);
+        if (piezaActual != autoOriginal)
+        {
+            autoOriginal.SetActive(false);
+        }
+        BuscarPintura();
+    }
+
+    // Las mallas con material «Carroceria...» son las que se pintan.
+    private void BuscarPintura()
+    {
+        var conPintura = new System.Collections.Generic.List<Renderer>();
+        foreach (Renderer pieza in piezaActual.GetComponentsInChildren<Renderer>(true))
+        {
+            foreach (Material material in pieza.sharedMaterials)
             {
-                Debug.LogWarning("El controlador no tiene su contenido original.", this);
-                return;
+                if (EsPintura(material))
+                {
+                    conPintura.Add(pieza);
+                    colorOriginal = material.GetColor("_BaseColor");
+                    break;
+                }
             }
-            contenidoOriginal = original.gameObject;
-            carroceriaOriginal = carroceria;
-            pinturaOriginal = colorOriginal;
         }
-        if (varianteActual != null)
-        {
-            if (varianteActual.TryGetComponent(out AccionPieza anterior))
-            {
-                anterior.Detener();
-            }
-            varianteActual.SetActive(false);
-        }
-        varianteActual = null;
-        GameObject prefab = Resources.Load<GameObject>("Modelos/" + Revista.Modelos[indice].id);
-        contenidoOriginal.SetActive(prefab == null);
-        carroceria = carroceriaOriginal;
-        colorOriginal = pinturaOriginal;
-        modeloElegido = indice;
-        if (prefab == null)
-        {
-            return;
-        }
-        if (!variantes.TryGetValue(indice, out varianteActual))
-        {
-            varianteActual = Instantiate(prefab, nodoSalto, false);
-            varianteActual.name = "Blendkit_" + Revista.Modelos[indice].id;
-            variantes.Add(indice, varianteActual);
-        }
-        varianteActual.SetActive(true);
-        carroceria = varianteActual.GetComponentsInChildren<Renderer>(true)
-            .Where(pieza => pieza.sharedMaterials.Any(EsPintura)).ToArray();
-        Material pintura = carroceria.SelectMany(pieza => pieza.sharedMaterials).FirstOrDefault(EsPintura);
-        if (pintura != null && pintura.HasProperty("_BaseColor"))
-        {
-            colorOriginal = pintura.GetColor("_BaseColor");
-        }
+        carroceria = conPintura.ToArray();
     }
 
     private static bool EsPintura(Material material)
@@ -93,48 +72,20 @@ public class ControladorModelo : MonoBehaviour
         return material != null && material.name.StartsWith("Carroceria");
     }
 
-    public bool Rotando { get; private set; }
-    public float Zoom { get; private set; } = 1f;
-    public bool SonidoEncendido => motor != null && motor.isPlaying;
-
-    private void Awake()
-    {
-        propiedades = new MaterialPropertyBlock();
-        giroInicial = nodoGiro.localEulerAngles.y;
-    }
-
-    private void Update()
-    {
-        if (Rotando)
-        {
-            nodoGiro.Rotate(0f, velocidadGiro * Time.deltaTime, 0f, Space.Self);
-        }
-    }
-
     public void AlternarRotacion()
     {
-        Rotando = !Rotando;
-    }
-
-    public void GirarManual(float grados)
-    {
-        nodoGiro.Rotate(0f, grados, 0f, Space.Self);
+        animador.SetBool("Girando", !Rotando);
     }
 
     public void CambiarZoom(float valor)
     {
-        Zoom = Mathf.Clamp(valor, ZoomMinimo, ZoomMaximo);
-        nodoEscala.localScale = Vector3.one * Zoom;
+        nodoEscala.localScale = Vector3.one * Mathf.Clamp(valor, ZoomMinimo, ZoomMaximo);
     }
 
-    // El oro (easter egg del examen) brilla como metal; los demás colores dejan el acabado del material.
+    // El oro (easter egg del examen) brilla como metal.
     public void Pintar(Color color, bool metalico = false)
     {
-        if (propiedades == null)
-        {
-            propiedades = new MaterialPropertyBlock();
-        }
-        propiedades.Clear();
+        var propiedades = new MaterialPropertyBlock();
         propiedades.SetColor("_BaseColor", color);
         if (metalico)
         {
@@ -143,7 +94,7 @@ public class ControladorModelo : MonoBehaviour
         }
         foreach (Renderer pieza in carroceria)
         {
-            // Conserva vidrio, llantas y cromos cuando una malla tiene varios materiales.
+            // Solo el material de pintura; vidrios, llantas y cromos se quedan igual.
             Material[] materiales = pieza.sharedMaterials;
             for (int i = 0; i < materiales.Length; i++)
             {
@@ -157,10 +108,6 @@ public class ControladorModelo : MonoBehaviour
 
     public void AlternarSonido()
     {
-        if (motor == null)
-        {
-            return;
-        }
         if (motor.isPlaying)
         {
             motor.Stop();
@@ -172,75 +119,37 @@ public class ControladorModelo : MonoBehaviour
         }
     }
 
-    // Botón de acción: las piezas mecánicas traen su propia animación (AccionPieza);
-    // los autos que todavía no la tienen dan un salto.
+    // Botón de acción: cada pieza trae su clip «Accion» (puertas, batería, motor...)
+    // y el auto que no tiene uno da un salto.
     public void Accion()
     {
-        AccionPieza pieza = varianteActual != null ? varianteActual.GetComponent<AccionPieza>() : null;
-        if (pieza != null)
+        Animator animadorPieza = piezaActual.GetComponent<Animator>();
+        if (animadorPieza != null)
         {
-            pieza.Reproducir();
+            animadorPieza.SetTrigger("Accion");
         }
         else
         {
-            Saltar();
+            animador.SetTrigger("Saltar");
         }
-    }
-
-    public void Saltar()
-    {
-        StopAllCoroutines();
-        StartCoroutine(AnimarSalto());
     }
 
     // Easter egg del claxon: el auto despega, da dos vueltas en el aire y aterriza.
     public void Despegar()
     {
-        StopAllCoroutines();
-        StartCoroutine(AnimarVuelo());
+        animador.SetTrigger("Despegar");
     }
 
+    // Regresa todo a como empezó: animaciones quietas, tamaño, color y sin sonido.
     public void Restablecer()
     {
-        StopAllCoroutines();
-        if (varianteActual != null && varianteActual.TryGetComponent(out AccionPieza pieza))
+        animador.Rebind();
+        if (piezaActual != null && piezaActual.TryGetComponent(out Animator animadorPieza))
         {
-            pieza.Detener();
+            animadorPieza.Rebind();
         }
-        nodoSalto.localPosition = Vector3.zero;
-        nodoSalto.localRotation = Quaternion.identity;
-        Rotando = false;
-        if (motor != null)
-        {
-            motor.Stop();
-        }
+        motor.Stop();
         CambiarZoom(1f);
-        nodoGiro.localRotation = Quaternion.Euler(0f, giroInicial, 0f);
         Pintar(colorOriginal);
-    }
-
-    private IEnumerator AnimarSalto()
-    {
-        for (float t = 0f; t < duracionSalto; t += Time.deltaTime)
-        {
-            nodoSalto.localPosition = Vector3.up * alturaSalto * Mathf.Sin(Mathf.PI * t / duracionSalto);
-            yield return null;
-        }
-        nodoSalto.localPosition = Vector3.zero;
-    }
-
-    private IEnumerator AnimarVuelo()
-    {
-        for (float t = 0f; t < duracionVuelo; t += Time.deltaTime)
-        {
-            float avance = t / duracionVuelo;
-            float giro = 720f * Mathf.SmoothStep(0f, 1f, avance);
-            float inclinacion = 25f * Mathf.Sin(Mathf.PI * avance);
-            nodoSalto.localPosition = Vector3.up * alturaVuelo * Mathf.Sin(Mathf.PI * avance);
-            nodoSalto.localRotation = Quaternion.Euler(inclinacion, giro, 0f);
-            yield return null;
-        }
-        nodoSalto.localPosition = Vector3.zero;
-        nodoSalto.localRotation = Quaternion.identity;
     }
 }

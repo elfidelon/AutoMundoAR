@@ -211,9 +211,9 @@ public class Demostracion : MonoBehaviour
         yield return Tocar("Cerrar", 0.5f);
         yield return Tocar("Accion", 1.2f);
         Foto("18_abrir_puertas");
-        AccionPuertas puertas = FindFirstObjectByType<AccionPuertas>();
-        Comprobar("Acciones", "«Abrir puertas» abre las dos puertas del deportivo", puertas != null && puertas.Abierto > 0.9f,
-            "apertura = " + (puertas != null ? puertas.Abierto.ToString("0.00") : "sin acción"));
+        float apertura = GiroDePuerta(PiezaAnimando("deportivo"));
+        Comprobar("Acciones", "«Abrir puertas» abre las dos puertas del deportivo (clip de animación)", apertura > 55f,
+            "puerta abierta = " + apertura.ToString("0") + "°");
         yield return Esperar(1.0f);
 
         Titulo("Easter egg 1: cinco toques al claxon del clásico");
@@ -245,9 +245,10 @@ public class Demostracion : MonoBehaviour
             Foto(fotosAccion[modelo]);
             if (modelo == 3)
             {
-                AccionBateria bateria = FindFirstObjectByType<AccionBateria>();
-                Comprobar("Acciones", "«Ver batería» levanta la carrocería y muestra la batería", bateria != null && bateria.BateriaVisible,
-                    "batería visible = " + (bateria != null && bateria.BateriaVisible));
+                Transform electrico = PiezaAnimando("electrico");
+                bool bateriaVisible = electrico != null && electrico.Find("Bateria").gameObject.activeSelf;
+                Comprobar("Acciones", "«Ver batería» levanta la carrocería y muestra la batería (clip de animación)", bateriaVisible,
+                    "batería visible = " + bateriaVisible);
             }
             yield return Esperar(modelo == 4 || modelo == 2 ? 1.6f : 0.8f);
         }
@@ -610,6 +611,30 @@ public class Demostracion : MonoBehaviour
         {
             fotoPendiente = nombre;
         }
+    }
+
+    // La pieza en pantalla que está reproduciendo su estado «Accion» del Animator.
+    private static Transform PiezaAnimando(string id)
+    {
+        foreach (Animator animador in FindObjectsByType<Animator>())
+        {
+            if (animador.name.StartsWith(id) && animador.isActiveAndEnabled && animador.GetCurrentAnimatorStateInfo(0).IsName("Accion"))
+            {
+                return animador.transform;
+            }
+        }
+        return null;
+    }
+
+    // Grados que giró la puerta izquierda respecto a como viene en el prefab.
+    private static float GiroDePuerta(Transform deportivo)
+    {
+        if (deportivo == null)
+        {
+            return 0f;
+        }
+        Transform cerrada = Resources.Load<GameObject>("Modelos/deportivo").transform.Find("Pieza/PuertaIzq");
+        return Quaternion.Angle(deportivo.Find("Pieza/PuertaIzq").localRotation, cerrada.localRotation);
     }
 
     private void Comprobar(string sistema, string prueba, bool ok, string obtenido)

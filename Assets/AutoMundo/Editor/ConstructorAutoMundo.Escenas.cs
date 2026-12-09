@@ -104,7 +104,11 @@ public static partial class ConstructorAutoMundo
         camaraAR.clearFlags = CameraClearFlags.SolidColor;
 
         // Un solo modelo AR: la pantalla de cámara lo pasa a la página que se detecte.
+        // La revista se ve en la pantalla de la compu: el modelo sale abajo de la página y hacia
+        // afuera, parado sobre el teclado (la pantalla está inclinada unos 15° hacia atrás).
         ControladorModelo modeloTarget = CrearModelo("Modelo", targets[0].transform);
+        modeloTarget.transform.localPosition = new Vector3(0f, 0.08f, -0.12f);
+        modeloTarget.transform.localRotation = Quaternion.Euler(75f, 0f, 0f);
         ControladorModelo modeloSimulado = CrearModelo("ModeloSimulado", camaraAR.transform);
         modeloSimulado.transform.localPosition = new Vector3(0f, 0.01f, 0.6f);
         modeloSimulado.transform.localRotation = Quaternion.Euler(-16f, 0f, 0f);

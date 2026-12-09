@@ -60,7 +60,7 @@ def fragmento(archivo, firma):
     bloque = lineas[inicio:fin + 1]
     sangria = min(len(l) - len(l.lstrip()) for l in bloque if l.strip())
     texto = "\n".join(l[sangria:] for l in bloque)
-    clase = archivo.replace(".cs", "")
+    clase = Path(archivo).stem
     larga = " larga" if len(bloque) > 16 else ""
     return (f'<figure class="codigo{larga}"><figcaption><span>{clase}.cs</span>'
             f'<span class="linea">líneas {inicio + 1}–{fin + 1}</span></figcaption>'

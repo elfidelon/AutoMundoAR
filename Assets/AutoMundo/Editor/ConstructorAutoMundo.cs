@@ -216,7 +216,9 @@ public static partial class ConstructorAutoMundo
         }
     }
 
-    // Jerarquía: Modelo (ControladorModelo) > Giro > Escala > Salto > Auto, y Escala > SombraPiso.
+    private static UnityEditor.Animations.AnimatorController animadorModelo;
+
+    // Jerarquía: Modelo (Animator + ControladorModelo) > Giro > Escala > Salto > Auto, y Escala > SombraPiso.
     private static ControladorModelo CrearModelo(string nombre, Transform padre)
     {
         Transform raizModelo = NuevoNodo(nombre, null);
@@ -258,11 +260,20 @@ public static partial class ConstructorAutoMundo
         motor.playOnAwake = false;
         motor.spatialBlend = 0f;
 
+        // Girar, saltar y despegar: un solo Animator Controller para los tres modelos.
+        if (animadorModelo == null)
+        {
+            animadorModelo = AnimacionesPiezas.CrearAnimadorModelo(raizModelo, nodoGiro, nodoSalto);
+        }
+        var animador = raizModelo.gameObject.AddComponent<Animator>();
+        animador.runtimeAnimatorController = animadorModelo;
+
         var controlador = raizModelo.gameObject.AddComponent<ControladorModelo>();
         Material carroceria = piezas.SelectMany(p => p.sharedMaterials).First(m => m != null && m.name == "Carroceria");
-        Asignar(controlador, "nodoGiro", nodoGiro);
+        Asignar(controlador, "animador", animador);
         Asignar(controlador, "nodoEscala", nodoEscala);
         Asignar(controlador, "nodoSalto", nodoSalto);
+        Asignar(controlador, "autoOriginal", nodoAuto.gameObject);
         AsignarLista(controlador, "carroceria", piezas.Where(p => p.sharedMaterials.Contains(carroceria)).ToArray<Object>());
         AsignarColor(controlador, "colorOriginal", rojo);
         Asignar(controlador, "motor", motor);

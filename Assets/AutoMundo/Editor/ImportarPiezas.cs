@@ -14,7 +14,7 @@ using UnityEngine.Rendering.Universal;
 // Docs/../work/blendkit/convertir_piezas.py (y autos_con_partes_blender.py para los dos autos) a FBX + materials.json
 // en Modelo/Piezas/<pieza>/.
 // Cada objeto trae en su nombre su papel en la animación (Gira_, Arriba_, Resorte_, Portador_, ...):
-// aquí se agrupan en nodos que las acciones de la app mueven (AccionLlanta, AccionFrenos, ...).
+// aquí se agrupan en nodos que mueven sus clips de animación (AnimacionesPiezas).
 public static class ImportarPiezas
 {
     private const string fuente = "Assets/AutoMundo/Modelo/Piezas/";
@@ -143,44 +143,34 @@ public static class ImportarPiezas
         {
             case "deportivo":
                 ArmarDeportivo(raiz.transform, nodo, partes);
-                raiz.AddComponent<AccionPuertas>();
                 break;
             case "electrico":
                 ArmarElectrico(raiz.transform, partes);
-                raiz.AddComponent<AccionBateria>();
                 break;
             case "f1":
                 ArmarF1(raiz.transform, nodo, partes);
-                raiz.AddComponent<AccionF1>();
                 break;
             case "v8":
                 ArmarMotor(raiz.transform, partes);
-                raiz.AddComponent<AccionMotor>();
                 break;
             case "llantas":
                 Agrupar(raiz.transform, "Gira", Nombres(partes, "Gira"));
-                raiz.AddComponent<AccionLlanta>();
                 break;
             case "frenos":
                 Agrupar(raiz.transform, "Gira", Nombres(partes, "Gira"));
-                raiz.AddComponent<AccionFrenos>();
                 break;
             case "suspension":
                 ArmarSuspension(raiz.transform, partes);
-                raiz.AddComponent<AccionSuspension>();
                 break;
             case "transmision":
                 ArmarPlanetario(raiz.transform, partes);
-                raiz.AddComponent<AccionTransmision>();
                 break;
             case "turbo":
                 Agrupar(raiz.transform, "Gira", Nombres(partes, "Gira"));
                 ArmarRutas(raiz.transform, carpeta);
-                raiz.AddComponent<AccionTurbo>();
                 break;
             case "copa":
                 ArmarCopa(raiz.transform, partes);
-                raiz.AddComponent<AccionCopa>();
                 break;
         }
 
@@ -193,6 +183,7 @@ public static class ImportarPiezas
             throw new System.Exception("Sin material de pintura en " + pieza);
         }
         Debug.Log("PIEZA IMPORTADA " + pieza + " · " + partes.Sum(p => p.GetComponent<MeshFilter>().sharedMesh.triangles.Length / 3) + " triángulos");
+        AnimacionesPiezas.Crear(raiz, pieza);
         PrefabUtility.SaveAsPrefabAsset(raiz, prefabs + pieza + ".prefab");
         Object.DestroyImmediate(raiz);
     }
@@ -232,7 +223,7 @@ public static class ImportarPiezas
     }
 
     // Cada llanta en su nodo (gira en Z local), la aleta del DRS en otro y la dirección de la nariz.
-    // Todo queda dentro de "Pieza" para que AccionF1 lo lance hacia adelante junto.
+    // Todo queda dentro de "Pieza" para que su animación lo lance hacia adelante junto.
     private static void ArmarF1(Transform raiz, Transform pieza, Renderer[] partes)
     {
         string[] ruedas = { "DI", "DD", "TI", "TD" };
@@ -410,7 +401,7 @@ public static class ImportarPiezas
     }
 
     // Los vacíos RutaAire_n / RutaGases_n de Blender se ordenan bajo un nodo por ruta,
-    // y se agregan las partículas (apagadas) que AccionTurbo mueve por ellas.
+    // y se agregan las partículas (apagadas) que su animación mueve por ellas.
     private static void ArmarRutas(Transform raiz, string carpeta)
     {
         Material aire = MaterialSimple(carpeta + "turbo_AireFrio.mat", new Color32(0x8E, 0xC5, 0xFF, 0xFF));
@@ -616,46 +607,15 @@ public static class ImportarPiezas
         {
             var modelo = (GameObject)Object.Instantiate(Resources.Load<GameObject>("Modelos/" + pieza));
             Foto(camara, Path.Combine(salida, pieza + ".png"));
-            // Segunda foto a media acción, para revisar pivotes y ejes sin entrar a Play.
-            var accion = modelo.GetComponent<AccionPieza>();
-            if (accion != null)
+            // Segunda foto a media acción (su clip «Accion»), para revisar pivotes y ejes sin entrar a Play.
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/AutoMundo/Animaciones/" + pieza + "_Accion.anim");
+            if (clip != null)
             {
-                Invocar(accion, "Buscar");
-                switch (accion)
-                {
-                    case AccionTransmision _: Invocar(accion, "Colocar", 30f); break;
-                    case AccionPuertas _: Invocar(accion, "Colocar", 1f); break;
-                    case AccionBateria _: Invocar(accion, "Colocar", 1f, 1f); break;
-                    case AccionMotor _: Invocar(accion, "Colocar", 1f); break;
-                    case AccionF1 _: modelo.transform.Find("Pieza/DRS").Rotate(0f, 0f, 28f, Space.Self); break;
-                    case AccionCopa _:
-                        modelo.transform.Find("Copa").localPosition += modelo.transform.Find("Arriba").localPosition;
-                        modelo.transform.Find("Copa").Rotate(0f, 40f, 0f, Space.Self);
-                        break;
-                    case AccionSuspension _: Invocar(accion, "Hundir", 0.22f); break;
-                    case AccionTurbo _:
-                        Invocar(accion, "Mostrar", true);
-                        foreach (string ruta in new[] { "aire", "gases" })
-                        {
-                            var campo = typeof(AccionTurbo).GetField(ruta, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-                            var puntos = typeof(AccionTurbo).GetField(ruta == "aire" ? "rutaAire" : "rutaGases", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-                            typeof(AccionTurbo).GetMethod("Mover", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)
-                                .Invoke(null, new[] { campo.GetValue(accion), puntos.GetValue(accion), (object)0.5f });
-                        }
-                        modelo.transform.Find("Gira").Rotate(0f, 0f, 60f, Space.Self);
-                        break;
-                    default: modelo.transform.Find("Gira").Rotate(0f, 0f, 60f, Space.Self); break;
-                }
+                clip.SampleAnimation(modelo, clip.length * 0.45f);
                 Foto(camara, Path.Combine(salida, pieza + "_accion.png"));
             }
             Object.DestroyImmediate(modelo);
         }
-    }
-
-    private static void Invocar(Object objeto, string metodo, params object[] argumentos)
-    {
-        objeto.GetType().GetMethod(metodo, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-            .Invoke(objeto, argumentos);
     }
 
     private static void Foto(Camera camara, string archivo)
