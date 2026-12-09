@@ -1,5 +1,3 @@
-// Contenido de la revista: las 10 páginas con target, su modelo y las 15 preguntas del examen.
-// Después de las diez va el modelo secreto: la copa de la contraportada (easter egg), que no cuenta como página.
 public static class Revista
 {
     public const int TotalTargets = 10;
@@ -10,8 +8,6 @@ public static class Revista
     public const int PuntosInteraccion = 10;
     public const int PuntosAprobar = 50;
 
-    // Los prefabs de Blendkit se comparten entre cámara, simulación y galería.
-    // Los contenidos que aún no tienen recurso conservan su aviso provisional.
     public static bool ModeloProvisional(int modelo)
     {
         return modelo != 0 && (modelo < 0 || modelo >= Modelos.Length ||
@@ -123,7 +119,6 @@ public static class Revista
 
     private const string opcionMultiple = "Opción múltiple";
 
-    // Al menos una pregunta por cada una de las diez secciones de la revista; todas son de opción múltiple.
     public static readonly Pregunta[] Preguntas =
     {
         new Pregunta { tipo = opcionMultiple, modelo = 1, correcta = 1, texto = "¿En qué década salió este auto?", explicacion = "Este clásico es de los años 60.",
@@ -164,7 +159,6 @@ public static class Revista
         public string mensaje;
     }
 
-    // Mensaje según la cantidad de aciertos (la misma tabla está en la página de Evaluación de la revista).
     public static Retroalimentacion Calificar(int aciertos)
     {
         int total = Preguntas.Length;

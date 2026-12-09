@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Cambia de pantalla dentro de una escena con un fundido y recuerda el camino para el botón
-// regresar y el atrás de Android. Si ya no hay a dónde regresar, vuelve a la escena anterior.
 public class Navegador : MonoBehaviour
 {
     private const float duracionEntrada = 0.26f;
@@ -34,7 +32,6 @@ public class Navegador : MonoBehaviour
 
     private void Start()
     {
-        // Otra escena puede pedir una pantalla (por ejemplo, Logros desde la revista).
         actual = Buscar(Escenas.TomarPantallaPedida()) ?? inicial;
         if (actual != inicial && actual != menu && menu != null)
         {
@@ -63,7 +60,6 @@ public class Navegador : MonoBehaviour
         StartCoroutine(Cambiar(destino, 1f));
     }
 
-    // Va a otra pantalla sin dejar la actual en el historial (inicio, resultado).
     public void Reemplazar(Pantalla destino)
     {
         if (!cambiando)

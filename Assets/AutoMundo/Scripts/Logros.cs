@@ -1,8 +1,6 @@
 using System;
 using UnityEngine;
 
-// Catálogo de logros. Cada logro se guarda en PlayerPrefs con la clave "logro_<id>"
-// y solo se desbloquea una vez: la segunda vez no repite el aviso ni la recompensa.
 public static class Logros
 {
     public const string Primera = "primera";
@@ -35,8 +33,6 @@ public static class Logros
             id = Piloto, nombre = "Piloto", insignia = "ins_piloto",
             condicion = "Aprueba el Examen AR con " + Revista.MinimoAprobar + "/" + Revista.Preguntas.Length + ".",
         },
-        // Los tres easter eggs. Hasta ganarlos se ven como «Logro secreto» con su pista,
-        // la misma que viene escondida en la revista impresa.
         new Logro
         {
             id = Claxon, nombre = "Claxon secreto", insignia = "ins_claxon", secreto = true,
@@ -81,7 +77,6 @@ public static class Logros
         return PlayerPrefs.GetInt("logro_" + id, 0) == 1;
     }
 
-    // Devuelve true solo la primera vez: guarda el logro y avisa al jugador.
     public static bool Desbloquear(string id)
     {
         if (Tiene(id))
@@ -102,7 +97,6 @@ public static class Logros
         return Array.Find(Todos, logro => logro.id == id);
     }
 
-    // Curioso: cuenta las fichas abiertas de los modelos que tienen página.
     public static int FichasLeidas
     {
         get

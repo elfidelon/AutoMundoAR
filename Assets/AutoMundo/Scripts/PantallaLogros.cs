@@ -2,7 +2,6 @@ using TMPro;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
-// Puntos, páginas descubiertas, último examen y la tabla de logros con su estado. Los logros secretos no se revelan hasta ganarlos.
 public class PantallaLogros : Pantalla
 {
     private static readonly Color colorGanada = new Color32(0x1F, 0xA9, 0x71, 0xFF);
@@ -54,7 +53,6 @@ public class PantallaLogros : Pantalla
         marcas[indice].color = ganado ? colorGanada : colorPendiente;
     }
 
-    // Cuánto falta, para los logros que se pueden medir.
     private static string Pendiente(string id)
     {
         switch (id)

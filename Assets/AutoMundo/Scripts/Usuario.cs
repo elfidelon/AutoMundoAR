@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 
-// Nombre del lector y configuración de audio. Se guardan en el teléfono con PlayerPrefs.
 public static class Usuario
 {
     public const int LargoMaximo = 14;
@@ -14,30 +13,25 @@ public static class Usuario
     private const string claveMusicaActiva = "musica_activa";
     private const string porDefecto = "Piloto";
 
-    // Cambió el nombre (textos con {nombre}).
     public static event Action AlCambiar;
-    // Cambió la música o los efectos.
     public static event Action AlCambiarAudio;
 
     public static bool TieneNombre => NombreGuardado.Length > 0;
     public static string NombreGuardado => PlayerPrefs.GetString(claveNombre, "").Trim();
     public static string Nombre => TieneNombre ? NombreGuardado : porDefecto;
 
-    // Solo el primer nombre, para los saludos.
     public static string NombreCorto => Nombre.Split(' ')[0];
 
     public static float VolumenMusica => PlayerPrefs.GetFloat(claveVolumenMusica, VolumenMusicaInicial);
     public static float VolumenEfectos => PlayerPrefs.GetFloat(claveVolumenEfectos, VolumenEfectosInicial);
     public static bool MusicaActiva => PlayerPrefs.GetInt(claveMusicaActiva, 1) == 1;
 
-    // Quita espacios de más y corta el nombre al largo máximo.
     public static string Limpiar(string nombre)
     {
         string limpio = string.Join(" ", (nombre ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries));
         return limpio.Length > LargoMaximo ? limpio.Substring(0, LargoMaximo).Trim() : limpio;
     }
 
-    // Cambia {nombre} y {NOMBRE} por el nombre del lector.
     public static string Rellenar(string plantilla)
     {
         return plantilla.Replace("{nombre}", NombreCorto).Replace("{NOMBRE}", NombreCorto.ToUpperInvariant());
@@ -50,7 +44,6 @@ public static class Usuario
         AlCambiar?.Invoke();
     }
 
-    // Los deslizadores cambian el valor muchas veces por segundo: se escribe en disco al cerrar la Configuración.
     public static void CambiarVolumenMusica(float valor)
     {
         PlayerPrefs.SetFloat(claveVolumenMusica, Mathf.Clamp01(valor));
@@ -70,7 +63,6 @@ public static class Usuario
         AlCambiarAudio?.Invoke();
     }
 
-    // Iniciar nueva experiencia: borra TODO lo guardado (nombre, audio, progreso, examen y logros).
     public static void BorrarTodo()
     {
         PlayerPrefs.DeleteAll();

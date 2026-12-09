@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// El modelo 3D de cada página: girar, saltar, acción, zoom, color y sonido del motor.
-// Girar, saltar, despegar y la acción de cada pieza son clips de animación
-// (Assets/AutoMundo/Animaciones). Aquí solo se disparan sus parámetros.
 public class ControladorModelo : MonoBehaviour
 {
     public const float ZoomMinimo = 0.6f;
@@ -23,7 +20,6 @@ public class ControladorModelo : MonoBehaviour
     public float Zoom => nodoEscala.localScale.x;
     public bool SonidoEncendido => motor.isPlaying;
 
-    // Muestra el modelo de la página (Resources/Modelos/<id>). Cada uno se crea una sola vez.
     public void SeleccionarModelo(int indice)
     {
         if (piezas == null)
@@ -48,7 +44,6 @@ public class ControladorModelo : MonoBehaviour
         BuscarPintura();
     }
 
-    // Las mallas con material «Carroceria...» son las que se pintan.
     private void BuscarPintura()
     {
         var conPintura = new System.Collections.Generic.List<Renderer>();
@@ -82,7 +77,6 @@ public class ControladorModelo : MonoBehaviour
         nodoEscala.localScale = Vector3.one * Mathf.Clamp(valor, ZoomMinimo, ZoomMaximo);
     }
 
-    // El oro (easter egg del examen) brilla como metal.
     public void Pintar(Color color, bool metalico = false)
     {
         var propiedades = new MaterialPropertyBlock();
@@ -94,7 +88,6 @@ public class ControladorModelo : MonoBehaviour
         }
         foreach (Renderer pieza in carroceria)
         {
-            // Solo el material de pintura; vidrios, llantas y cromos se quedan igual.
             Material[] materiales = pieza.sharedMaterials;
             for (int i = 0; i < materiales.Length; i++)
             {
@@ -119,8 +112,6 @@ public class ControladorModelo : MonoBehaviour
         }
     }
 
-    // Botón de acción: cada pieza trae su clip «Accion» (puertas, batería, motor...)
-    // y el auto que no tiene uno da un salto.
     public void Accion()
     {
         Animator animadorPieza = piezaActual.GetComponent<Animator>();
@@ -134,13 +125,11 @@ public class ControladorModelo : MonoBehaviour
         }
     }
 
-    // Easter egg del claxon: el auto despega, da dos vueltas en el aire y aterriza.
     public void Despegar()
     {
         animador.SetTrigger("Despegar");
     }
 
-    // Regresa todo a como empezó: animaciones quietas, tamaño, color y sin sonido.
     public void Restablecer()
     {
         animador.Rebind();

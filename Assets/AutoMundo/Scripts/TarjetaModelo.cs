@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
-// Tarjeta de la Galería: a color si ya se descubrió, en silueta y con candado si no.
 public class TarjetaModelo : MonoBehaviour
 {
     private const float duracionSacudida = 0.32f;

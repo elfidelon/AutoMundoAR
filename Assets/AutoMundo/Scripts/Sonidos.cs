@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Efectos de la interfaz. Cualquier script los pide con Sonidos.Instancia.
-// Su volumen es el de "Efectos de sonido" en la Configuración.
 [RequireComponent(typeof(AudioSource))]
 public class Sonidos : MonoBehaviour
 {
@@ -45,7 +43,6 @@ public class Sonidos : MonoBehaviour
     public void Error() => Reproducir(error, 0.7f);
     public void Claxon() => Reproducir(claxon, 0.8f);
 
-    // Vibración corta del teléfono para los easter eggs (en el editor no hace nada).
     public static void Vibrar()
     {
 #if UNITY_IOS || UNITY_ANDROID

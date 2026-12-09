@@ -2,8 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-// Logo con barra de carga. Avanza sola a los 2 segundos (o con un toque):
-// la primera vez pide el nombre; si ya hay nombre, va directo al menú principal.
 public class PantallaInicio : Pantalla, IPointerClickHandler
 {
     private const float duracion = 2f;

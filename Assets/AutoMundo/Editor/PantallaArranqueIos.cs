@@ -4,9 +4,6 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-// Pantalla de arranque del iPhone: Unity deja una imagen gris de 1 × 1 que el storyboard estira.
-// Después de cada build de iOS se cambia por el fondo marino del ícono con el logo blanco al centro,
-// para que la app abra con los mismos colores que su primera pantalla.
 public class PantallaArranqueIos : IPostprocessBuildWithReport
 {
     private static readonly Color fondo = new Color32(0x07, 0x1B, 0x3F, 0xFF);
@@ -36,7 +33,6 @@ public class PantallaArranqueIos : IPostprocessBuildWithReport
             pixeles[i] = fondo;
         }
 
-        // El logo ocupa el 60 % del lado corto, centrado. El storyboard recorta los lados en pantallas altas.
         var imagen = new Texture2D(2, 2);
         imagen.LoadImage(File.ReadAllBytes(logo));
         int anchoLogo = Mathf.RoundToInt(Mathf.Min(ancho, alto) * 0.6f);

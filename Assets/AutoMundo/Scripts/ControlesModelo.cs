@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Fila de botones R Z C S. La comparten la Cámara AR y el Visor.
 public class ControlesModelo : MonoBehaviour
 {
     private static readonly Color colorApagado = new Color32(0x0B, 0x2A, 0x5E, 0xE6);
@@ -72,7 +71,6 @@ public class ControlesModelo : MonoBehaviour
         bool abrir = !panelColor.activeSelf;
         CerrarPaneles();
         panelColor.SetActive(abrir);
-        // El último color (oro) es el premio del easter egg del examen: con candado hasta sacar 15 de 15.
         candadoOro.SetActive(!Logros.Tiene(Logros.Oro));
         ActualizarBotones();
     }
@@ -104,7 +102,6 @@ public class ControlesModelo : MonoBehaviour
         Registrar("color");
     }
 
-    // Suma puntos la primera vez que se usa cada interacción en este modelo.
     public void Registrar(string accion)
     {
         if (Progreso.Interactuar(indiceModelo, accion))

@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 
-// Examen de 15 preguntas. Marca la respuesta en verde o rojo y explica antes de seguir.
 public class PantallaExamen : Pantalla
 {
     private const string pistaInicial = "Observa el modelo y elige una respuesta.";

@@ -3,9 +3,6 @@ using UnityEngine;
 using Vuforia;
 using Image = UnityEngine.UI.Image;
 
-// Cámara AR. Busca páginas de la revista y, al encontrar una, muestra el modelo con sus controles.
-// Aquí viven dos de los tres easter eggs: el claxon secreto del clásico y la copa de la contraportada
-// (un undécimo marcador sin sello AR). El tercero, la pintura de oro, se gana en PantallaResultado.
 public class PantallaCamara : Pantalla
 {
     private const string mensajeBuscar = "Apunta a una página\nde la revista";
@@ -68,7 +65,6 @@ public class PantallaCamara : Pantalla
         return false;
     }
 
-    // Eventos del Image Target (DefaultObserverEventHandler).
     public void TargetEncontrado(int modelo)
     {
         if (enPantalla)
@@ -79,8 +75,6 @@ public class PantallaCamara : Pantalla
         }
     }
 
-    // Hay un solo modelo AR: se pasa a la página que la cámara acaba de ver. Al cambiar de página,
-    // Vuforia ya apagó sus piezas en la anterior, así que se vuelven a prender.
     private void LlevarModelo(int modelo)
     {
         if (modelo >= targets.Length || modeloTarget.transform.parent == targets[modelo])
@@ -102,7 +96,6 @@ public class PantallaCamara : Pantalla
         }
     }
 
-    // Botón de demostración: hace como si la cámara viera la siguiente página.
     public void Simular()
     {
         int modelo = siguienteSimulado;
@@ -120,7 +113,6 @@ public class PantallaCamara : Pantalla
             Sonidos.Instancia.Claxon();
             if (ClaxonSecreto())
             {
-                // Easter egg encontrado: el clásico despega, suena el logro, vibra y se avisa.
                 controles.Modelo.Despegar();
                 Sonidos.Instancia.Logro();
                 Sonidos.Vibrar();
@@ -140,7 +132,6 @@ public class PantallaCamara : Pantalla
         }
     }
 
-    // Easter egg: 5 toques seguidos al claxon del clásico, sin pasar más de 2 s entre uno y otro.
     private bool ClaxonSecreto()
     {
         bool seguido = Time.unscaledTime - ultimoToque <= pausaMaxima;
@@ -198,7 +189,6 @@ public class PantallaCamara : Pantalla
         }
         if (modelo == Revista.ModeloSecreto && !Logros.Tiene(Logros.Copa))
         {
-            // Easter egg: la contraportada también era un marcador.
             Sonidos.Instancia.Logro();
             Sonidos.Vibrar();
             AvisoPuntos.Instancia.Mostrar("¡Easter egg! Encontraste la página secreta");
@@ -206,19 +196,8 @@ public class PantallaCamara : Pantalla
         }
     }
 
-#if UNITY_EDITOR
-    // Solo en el editor: la demostración grabada (Demo/Demostracion.cs) nunca enciende Vuforia ni la webcam.
-    public static bool SinCamaraEnEditor;
-#endif
-
     private void EncenderCamara()
     {
-#if UNITY_EDITOR
-        if (SinCamaraEnEditor)
-        {
-            return;
-        }
-#endif
         if (VuforiaApplication.Instance.IsInitialized)
         {
             VuforiaBehaviour.Instance.enabled = true;

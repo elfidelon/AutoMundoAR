@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Botón que lleva a otra escena (y, si se indica, a una pantalla de esa escena).
 public class IrAEscena : MonoBehaviour
 {
     [SerializeField] private string escena;

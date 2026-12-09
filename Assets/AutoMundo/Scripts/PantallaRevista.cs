@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-// Portada de la revista en la app (escena Revista): escanear, galería 3D, examen, cómo usar y logros.
 public class PantallaRevista : Pantalla
 {
     [SerializeField] private TMP_Text contador;

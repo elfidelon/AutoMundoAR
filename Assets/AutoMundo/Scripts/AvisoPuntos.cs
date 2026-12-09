@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-// Aviso flotante al ganar puntos o insignias. Los avisos salen uno por uno.
 [RequireComponent(typeof(CanvasGroup))]
 public class AvisoPuntos : MonoBehaviour
 {

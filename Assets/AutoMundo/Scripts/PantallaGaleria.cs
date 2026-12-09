@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-// Galería 3D: solo abre los modelos que ya se escanearon.
 public class PantallaGaleria : Pantalla
 {
     [SerializeField] private TMP_Text contador;

@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-// Pastilla de puntos que siempre va arriba a la derecha.
 public class ContadorPuntos : MonoBehaviour
 {
     private const float velocidad = 9f;

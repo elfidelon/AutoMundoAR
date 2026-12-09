@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-// Visor del modelo: escenario 3D propio, sin cámara AR, con los mismos controles.
 public class PantallaVisor : Pantalla
 {
     [SerializeField] private GameObject escenario;

@@ -2,8 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Lo que vive en todas las escenas: música, efectos, avisos, Configuración, diálogos y el fundido
-// entre escenas. Se crea solo al abrir la app desde Resources/Global.prefab y no se destruye.
 public class Global : MonoBehaviour
 {
     private const float duracionFundido = 0.22f;
@@ -19,7 +17,6 @@ public class Global : MonoBehaviour
     public static PanelAjustes Ajustes => instancia != null ? instancia.ajustes : null;
     public static Dialogo Dialogo => instancia != null ? instancia.dialogo : null;
 
-    // Configuración o diálogo abiertos: el botón atrás de Android los cierra primero.
     public static bool CerrarVentana()
     {
         if (Dialogo != null && Dialogo.Abierto)

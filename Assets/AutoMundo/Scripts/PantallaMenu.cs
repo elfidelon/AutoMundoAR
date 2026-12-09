@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEditor;
 #endif
 
-// Menú principal: Iniciar nueva experiencia, Continuar, Logros, Configuración, Créditos y Salir.
 public class PantallaMenu : Pantalla
 {
     [SerializeField] private TMP_Text contador;
@@ -25,7 +24,6 @@ public class PantallaMenu : Pantalla
         etiquetaContinuar.text = hayPartida ? "Continuar" : "Continuar (sin partida)";
     }
 
-    // El atrás de Android en el menú pregunta si quieres salir.
     public override bool AlRegresar()
     {
         Salir();

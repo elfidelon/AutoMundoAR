@@ -1,8 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-// Bienvenida: pide el nombre del lector. La primera vez lleva al menú principal;
-// después de "Iniciar nueva experiencia" entra directo a la revista.
 public class PantallaBienvenida : Pantalla
 {
     private const string textoAyuda = "Lo usaremos para saludarte en toda la app.";
@@ -23,7 +21,6 @@ public class PantallaBienvenida : Pantalla
         MostrarAyuda(textoAyuda, colorAyuda);
     }
 
-    // Botón Arrancar.
     public void Continuar()
     {
         string nombre = Usuario.Limpiar(campoNombre.text);
@@ -46,7 +43,6 @@ public class PantallaBienvenida : Pantalla
         }
     }
 
-    // Tecla "Listo" del teclado del teléfono.
     public void AlEnviar(string texto)
     {
         Continuar();

@@ -2,7 +2,6 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
-// Hoja inferior con los datos del modelo.
 public class Ficha : MonoBehaviour
 {
     private const float duracion = 0.28f;

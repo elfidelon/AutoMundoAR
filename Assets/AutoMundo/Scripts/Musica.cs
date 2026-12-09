@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Música de fondo en lazo. Sigue sonando al cambiar de escena (vive en Global).
-// El volumen y el encendido salen de la Configuración (Usuario).
 [RequireComponent(typeof(AudioSource))]
 public class Musica : MonoBehaviour
 {

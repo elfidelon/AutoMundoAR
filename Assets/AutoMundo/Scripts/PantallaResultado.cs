@@ -2,9 +2,6 @@ using TMPro;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
-// Resultado del examen: correctas, incorrectas, porcentaje y un mensaje según los aciertos.
-// Se guarda con PlayerPrefs (Progreso.GuardarExamen). Con 12 de 15 o más se gana el logro Piloto;
-// con 15 de 15, el logro secreto Pintura de oro.
 public class PantallaResultado : Pantalla
 {
     [SerializeField] private TMP_Text porcentaje;
@@ -55,7 +52,6 @@ public class PantallaResultado : Pantalla
         {
             Sonidos.Instancia.Logro();
         }
-        // Easter egg: una vuelta perfecta desbloquea la pintura de oro para todos los modelos.
         if (aciertos == total && !Logros.Tiene(Logros.Oro))
         {
             Sonidos.Vibrar();

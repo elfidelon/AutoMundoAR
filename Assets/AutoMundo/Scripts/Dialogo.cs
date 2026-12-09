@@ -2,7 +2,6 @@ using System;
 using TMPro;
 using UnityEngine;
 
-// Pregunta de sí o no antes de algo que no se puede deshacer (borrar todo, salir).
 public class Dialogo : Ventana
 {
     [SerializeField] private TMP_Text titulo;

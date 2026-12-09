@@ -3,9 +3,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 
-// Configuración, disponible en todas las pantallas con el engrane de arriba a la derecha:
-// perfil (nombre), volumen de la música, volumen de los efectos y música encendida o apagada.
-// Todo se guarda con PlayerPrefs (Usuario).
 public class PanelAjustes : Ventana
 {
     private const string textoAyuda = "Así te saludamos en la app.";
@@ -62,7 +59,6 @@ public class PanelAjustes : Ventana
     {
         Usuario.CambiarVolumenEfectos(valor);
         MostrarAudio();
-        // Un clic de prueba para escuchar el volumen nuevo, sin saturar mientras se arrastra.
         if (Time.unscaledTime - ultimaPrueba > pausaPrueba)
         {
             ultimaPrueba = Time.unscaledTime;
@@ -76,7 +72,6 @@ public class PanelAjustes : Ventana
         MostrarAudio();
     }
 
-    // Al terminar de escribir en el campo.
     public void GuardarNombre(string texto)
     {
         string nombre = Usuario.Limpiar(texto);

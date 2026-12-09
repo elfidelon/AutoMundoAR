@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Ajusta este RectTransform a la zona libre de la pantalla (recorte de cámara y barra de gestos).
 [RequireComponent(typeof(RectTransform))]
 public class AreaSegura : MonoBehaviour
 {

@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-// Ventana flotante sobre cualquier pantalla (Configuración y diálogos): aparece con un fundido.
 [RequireComponent(typeof(CanvasGroup))]
 public class Ventana : MonoBehaviour
 {

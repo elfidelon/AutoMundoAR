@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Respuesta táctil de todos los botones: se encoge al presionar y suena el clic.
 [RequireComponent(typeof(Button))]
 public class BotonVivo : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
 {

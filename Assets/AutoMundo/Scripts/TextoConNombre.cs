@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-// Texto que lleva el nombre del lector. En la plantilla, {nombre} o {NOMBRE} se cambian por el nombre guardado.
 [RequireComponent(typeof(TMP_Text))]
 public class TextoConNombre : MonoBehaviour
 {
